@@ -1,0 +1,105 @@
+# Analytic Number Theory in Lean 4 + `nanoda_bin`: Problem-by-Problem Archive
+
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
+[![nanoda_bin](https://img.shields.io/badge/Kernel%20Cross--Check-nanoda__bin%20v0.4.32-brightgreen.svg)](https://github.com/ammkrn/nanoda_lib)
+[![Axioms](https://img.shields.io/badge/Axioms-propext%20%7C%20Classical.choice%20%7C%20Quot.sound-success.svg)](#verification-standards--reproducibility)
+[![License: MIT / Apache-2.0](https://img.shields.io/badge/License-MIT%20%2B%20Apache--2.0-yellow.svg)](#license)
+
+[한국어 README (README.ko.md)](./README.ko.md) · [Pritsker Problem 1.4 Report](./lean/pritsker-problem-1-4/REPORT.md) · [RH Barrier Map](./rh-barrier-map/OVERVIEW.md)
+
+This repository organizes Lean 4 formalizations, quantitative improvements, and obstruction analyses in analytic number theory **by problem and verification status**. Every Lean module is compiled against **Lean 4.36.0** (`leanprover/lean4:v4.36.0`) and **Mathlib** (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) with `-DwarningAsError=true`, **zero `sorry`**, **zero custom axioms**, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`, and independent kernel cross-checking via `lean4export` + `nanoda_bin v0.4.32` (`unpermitted_axiom_hard_error: true`).
+
+> **Epistemic Boundary**: Each category below explicitly distinguishes **unconditional machine-checked theorems** (zero unformalized literature hypotheses) from **conditional Lean reductions paired with hand-proved analytic inputs**, **exact rational interval checks**, and **non-formal hand/numerical obstruction analyses**. Nothing in this repository claims a proof of the Riemann Hypothesis.
+
+---
+
+## Category A — New Result (Open Problem)
+
+### Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
+- **Status**: **Hand proof complete · Partial Lean 4 + `nanoda_bin` formalization (analytic inputs explicit) · Publication priority unconfirmed**
+- **Directory**: [`lean/pritsker-problem-1-4/`](./lean/pritsker-problem-1-4/) ([`REPORT.md`](./lean/pritsker-problem-1-4/REPORT.md))
+- **Mathematical Statement**: For all integer polynomial-type weights $w(x) = \prod_{i=1}^k |Q_i(x)|^{a_i}$ on $[0,1]$ ($0 \ne Q_i \in \mathbb{Z}[x]$, $\deg Q_i \le m_i$, $a_i > 0$, $\alpha = \sum a_i m_i$) and weighted capacity $c_w = \exp(-V_w)$,
+  $$\max_w B(w) = B(w_*), \qquad B(w) := \frac{-2\log c_w}{4\alpha + 3}, \qquad 0.9903591821 < \max_w B(w) < 0.9903591823,$$
+  attained by the symmetric Jacobi weight $w_*(x) = [x(1-x)]^{u_*/2}$ ($0.391911620 < u_* < 0.391911621$). As an immediate corollary, this gives a direct potential-theoretic proof of Pritsker eq. (1.14) ($B(w) < 1$) independent of Littlewood's oscillation theorem.
+- **Exact Lean 4 + `nanoda_bin` Scope**:
+  - `PritskerProblem14.lean` (**51,156 decls, 0 typechecker errors**): algebraic reduction via $|R(0)R(1)| \ge 1$ & endpoint factoring (`int_poly_potential_bound_all`), closed-form Selberg/Jacobi energy properties, unconditional rational witness at $u = 2/5$ (`rational_witness_two_fifths`), and conditional bounds (`pritsker_sup_lt_one_rational_witness`, `pritsker_problem_1_4_global_max`).
+  - `PritskerProblem14Full.lean` (**57,630 decls, 0 typechecker errors**): unconditional existence of $u_* \in [3/8, 2/5]$ (`exists_optimal_u_star`), non-vacuous real harmonic maximum principle (`h_max_of_harmonic_max_principle`), conditional combined global bound (`pritsker_problem_1_4_upgraded`), and degree/definitional identity for the explicit Jacobi formula (`pritsker_jacobi_attainment`).
+  - `verify_numeric.py`: zero-dependency exact rational `Fraction` interval check with outward-rounded printing.
+  - **Remaining hand-proved analytic inputs**: Saff–Totik variational inequality `h_var`, Frostman/Jacobi equilibrium potential properties (`hH_cont`, `hH_harm`, `hH_on_S`, boundary limits, $U(0)=U(1)=e_{\mathrm{jac}}(u_*)$), `polyScore`–integral bridge, and $V(u_*) = -\log c_{w_*}$. See [`REPORT.md`](./lean/pritsker-problem-1-4/REPORT.md) for the full line-by-line boundary table.
+
+---
+
+## Category B — Improvements to Existing Lean Formalizations (`lsernau/grh-lean`)
+
+Internal tool-weakening and quantitative strengthenings targeting theorem interfaces from [`lsernau/grh-lean`](https://github.com/lsernau/grh-lean) (Apache-2.0). These modules are **100% unconditional Lean 4 + `nanoda_bin` theorems** (zero unformalized hypotheses) and do not alter the top-level RH/GRH statement.
+
+- **Directory**: [`lean/grh-lean-improvements/`](./lean/grh-lean-improvements/) ([`REPORT.md`](./lean/grh-lean-improvements/REPORT.md))
+
+| Module | Upstream Target | Improvement | `nanoda_bin v0.4.32` Decls |
+|---|---|---|---:|
+| [`PositiveTypeBypass.lean`](./lean/grh-lean-improvements/PositiveTypeBypass.lean) | `PositiveType.card_mul_sum_det_eq_zero_le` | Removes primitive `AddChar`, finite Fourier, `EuclideanSpace`, and `TensorProduct` via subspace intersection + positive-definite Cauchy–Schwarz (same statement as upstream, manually compared). | 36,722 (0 errors) |
+| [`FewTranslatesBypass.lean`](./lean/grh-lean-improvements/FewTranslatesBypass.lean) | `New.isSpread_of_second_moment` | Tightens spread threshold from $\frac{1+\alpha+3\varepsilon}{2}$ to $\varepsilon + \min\bigl(\sqrt{\alpha(1+\varepsilon)},\, \alpha + \sqrt{3\alpha\varepsilon}\bigr)$ (sharp $\alpha$ at $\varepsilon=0$) + drop-in corollary & sharpness witness. | 35,726 (0 errors) |
+| [`TwoStageGreedy.lean`](./lean/grh-lean-improvements/TwoStageGreedy.lean) | Greedy covering step in `FewTranslates.lean` | Two-stage greedy covering tightening leading constant `5/2 → 3/2` ($\delta=16\varepsilon$) and `5/2 → 1` (Poincaré $\varepsilon=9/b^4, \delta=2/b^2$) + `@`-order compatible wrapper. | 36,060 (0 errors) |
+
+---
+
+## Category C — Classical Theorems (Unconditional Lean 4 + `nanoda_bin`)
+
+Every milestone below is a **100% unconditional Lean 4 + `nanoda_bin` formalization** with **zero unformalized literature hypotheses** and only `[propext, Classical.choice, Quot.sound]`.
+
+| # | Milestone | Key Lean Declaration(s) | Mathematical Statement | `nanoda_bin v0.4.32` Checked Decls | Directory |
+|---:|---|---|---|---:|---|
+| 1 | **Newman's Theorem ($\Lambda \ge 0$)** | `Newman.infinitely_many_nonreal_zeros`, `Newman.nonreal_zero_set_infinite`, `Newman.realZeroTimes_nonnegative`, `Newman.newman_conjecture` | For every $t < 0$, $H(t, z)$ has infinitely many non-real zeros (ODE-free proof via vertical Gaussian averages, Bohr phase recurrence, Borel–Carathéodory/Liouville, and Hurwitz transfer). *(Non-vacuous content is in `realZeroTimes_nonnegative` and `infinitely_many_nonreal_zeros`.)* | 60,225 (0 errors) | [`lean/newman-conjecture/`](./lean/newman-conjecture/) |
+| 2 | **Levinson's $\kappa > 1/3$ Theorem (Young 2010)** | `Levinson.proportion_gt_one_third` | $\frac{1}{3} < \liminf_{T\to\infty} N_0(T)/N(T)$ (counted with multiplicity; 23-module formalization via Young's shifted-moment method with $P(u)=u, Q(v)=1-v, R=13/10, \theta=499/1000$). | 70,093 (43 exported decls, 0 errors) | [`lean/levinson-one-third/`](./lean/levinson-one-third/) |
+| 3 | **Matomäki–Radziwiłł (2016, *Annals*) Theorem 1** | `MR2016.theorem_1` | Quantitative short-interval mean-value theorem for all real-valued 1-bounded multiplicative functions $f$ on $[x, x+h]$ ($2 \le h \le X$), with explicit constant $C'=20000$. | 82,089 (sole) / 82,093 (36 roots) | [`lean/mr2016-theorem-1/`](./lean/mr2016-theorem-1/) |
+| 4 | **Ingham Zero-Density Theorem** | `control_ingham_density`, `Fourth.shifted_fourth_moment` | $N(\sigma, T) \ll T^{3(1-\sigma)/(2-\sigma)} (\log T)^5$ for $1/2 \le \sigma \le 1, T \ge 2$ (multiplicity sums over arbitrary finite zero sets), including the shifted fourth moment of $\zeta(1/2+it)$ and Littlewood's formula. | 66,949 (0 errors) | [`lean/ingham-zero-density/`](./lean/ingham-zero-density/) |
+| 5 | **Short-Interval PNT ($\theta > 5/8$)** | `control_ingham_short_primes` | For every $\theta > 5/8$, $\psi(x+x^\theta)-\psi(x) \sim x^\theta$, and for every $\varepsilon > 0$, $p_{n+1} - p_n \le C p_n^{5/8+\varepsilon}$ (Weyl subconvexity, Weyl zero-density, VK zero-free region). | 80,749 (0 errors) | [`lean/short-interval-primes/`](./lean/short-interval-primes/) |
+| 6 | **Conrey–PRZZ Stage 1 (In Progress)** | `Stage1` (`sum_signed_fibers`, `progression_poisson`, `branch_shift_hasSum`) | Signed shift fiber decomposition, $\gcd$-reduced congruence, arithmetic-progression Poisson summation, and absolute AFE shift resummation toward $\kappa > 2/5$. | 57,502 (0 errors) | [`lean/conrey-przz-stage1/`](./lean/conrey-przz-stage1/) |
+
+---
+
+## Category D — RH Barrier Certifications & Obstruction Map
+
+### D-1. Kernel-Certified Barrier Counterexamples (Unconditional Lean 4 + `nanoda_bin`)
+- **Directory**: [`lean/rmap-barriers/`](./lean/rmap-barriers/)
+- **Declarations**: `RMap.f2_zero` (57,279 decls), `B2.continuous_beurling_counterexample` (48,412 decls), `RLang.continuous_beurling_weil_witness` (50,525 decls) — all 0 errors.
+- **Scope**: Off-line zero ($\operatorname{Re}\rho > 2$) of the odd-FE series $f_{\kappa_-}$ ($\kappa_- \approx -3.520$; distinct from classical even Davenport–Heilbronn $f_{\kappa_+}$); continuous positive Beurling prime measure with $\rho = 3/4$; explicit negative Weil witness $Q_{B2.F}(g) = -9/4096 < 0$. *(Note: `RLang.Q` uses `finsum` and is valid only for finite-divisor witnesses like `B2.F`, not $\zeta$.)*
+
+### D-2. Non-Formal RH Obstruction Map (Hand Proofs & Numerical Kill-Tests)
+> **Scope Note**: The documents in `rh-barrier-map/` are **hand analyses and numerical kill-tests (not formal Lean theorems)**. "Excluded" means that specific tested constructions failed their kill-tests.
+
+- **45-Path Barrier Map & 8 Deep-Chains** ([`rh-barrier-map/OVERVIEW.md`](./rh-barrier-map/OVERVIEW.md)): Classical positivity, origin Jensen, Kuznetsov multi-averages, Weil variational flow, $\mathrm{GL}_2$ Eisenstein & Zagier toroidal Krein spaces, Connes–Consani prolate & $S$-adelic Sonin spaces, holomorphic modular cusp-form families, and integrality/Frobenius rank collapse (`Meta-Gap 1`).
+- **10-Round Independent Gate Sweep (`G0`–`Gυ`)** ([`rh-barrier-map/independent-gates-G0-Gupsilon/SUMMARY.md`](./rh-barrier-map/independent-gates-G0-Gupsilon/SUMMARY.md)): Summary of 25 additional tested gates + 2 moonshot families and 7 recurring structural obstructions.
+
+---
+
+## Verification Standards & Reproducibility
+
+All Lean 4 modules in this repository satisfy:
+1. **Strict compilation**: `lean -DwarningAsError=true` (0 errors, 0 warnings).
+2. **Static soundness scan**: 0 occurrences of `axiom`, `sorry`, `admit`, `opaque`, `unsafe`, `partial`, `native_decide`, `implemented_by`, `extern`, `trustCompiler`.
+3. **Axiom audit**: `#print axioms` on every public declaration is a subset of `[propext, Classical.choice, Quot.sound]`.
+4. **Independent kernel cross-check**: `lean4export` + `nanoda_bin v0.4.32` with [`nanoda.json`](./nanoda.json) (`unpermitted_axiom_hard_error: true`, 0 typechecker errors). Binary `.olean` and large `.ndjson` export streams are intentionally omitted from Git; source SHA-256 hashes and reproduction scripts are included instead.
+
+### Quick Verification
+```bash
+# 1. Verify SHA-256 checksums of all Lean source files
+sha256sum -c VERIFIED_CACHE.sha256   # macOS: shasum -a 256 -c VERIFIED_CACHE.sha256
+
+# 2. Fetch pinned Mathlib cache (Lean 4.36.0) & build default Lake target (Newman)
+lake exe cache get
+lake build
+
+# 3. Run static soundness scan + isolated multi-project build & #print axioms check
+sh scripts/verify_all.sh
+
+# 4. Run exact rational interval check for Pritsker Problem 1.4
+python3 -I -O lean/pritsker-problem-1-4/verify_numeric.py
+```
+
+> **Reproducibility Note**: `scripts/verify_all.sh` (calling `scripts/verify_all.py`) is the single canonical, runnable verifier for all projects in this repository. Legacy per-run `env.sh`, `replay.sh`, and `verify.sh` scripts inside `lean/` subdirectories are **archival records from the original workspace layout and are not directly runnable**.
+
+---
+
+## License
+Original repository code, scripts, and documentation are released under the [MIT License](./LICENSE). Adapted or interface-targeting external Lean modules (`lean/ingham-zero-density/stages1-5/`, 55 Salt-derived files in `lean/short-interval-primes/`, and `lean/grh-lean-improvements/` targeting `lsernau/grh-lean`) retain upstream **Apache-2.0** license compliance; see [`lean/ingham-zero-density/stages1-5/licenses/`](./lean/ingham-zero-density/stages1-5/licenses/) and [`lean/grh-lean-improvements/LICENSE`](./lean/grh-lean-improvements/LICENSE).

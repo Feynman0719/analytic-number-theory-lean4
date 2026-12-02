@@ -1,0 +1,24 @@
+import Stage1
+#print axioms Conrey.branch_norm_summable
+#print axioms Conrey.branch_shift_hasSum
+#print axioms Conrey.divide_shift_iff
+#print axioms Conrey.fiber_empty_of_gcd_not_dvd
+#print axioms Conrey.gcd_reduced_congruence
+#print axioms Conrey.inverse_residue_class
+#print axioms Conrey.poisson_unit_period
+#print axioms Conrey.poisson_unit_step
+#print axioms Conrey.progression_five_phase
+#print axioms Conrey.progression_poisson
+#print axioms Conrey.progression_poisson_real_shift
+#print axioms Conrey.reconstruct_coordinate
+#print axioms Conrey.reduced_congruence
+#print axioms Conrey.reduced_fiber_with_support
+#print axioms Conrey.reduced_modulus_one
+#print axioms Conrey.shift_gcd_dvd
+#print axioms Conrey.signedShift
+#print axioms Conrey.six_ten_four
+#print axioms Conrey.six_ten_one
+#print axioms Conrey.six_ten_witnesses
+#print axioms Conrey.sum_diagonal_off_diagonal
+#print axioms Conrey.sum_signed_fibers
+#print axioms Conrey.zero_fiber_iff

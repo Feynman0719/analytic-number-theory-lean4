@@ -1,0 +1,23 @@
+# Lean / Lake build artifacts
+.lake/
+*.olean
+*.olean.server
+*.olean.private
+*.ilean
+*.trace
+*.c
+*.o
+replay.*/
+
+# Large kernel export files
+proofs.ndjson
+*.ndjson
+*.ndjson.gz
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+
+._*

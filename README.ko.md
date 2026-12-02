@@ -1,0 +1,98 @@
+# Lean 4 + `nanoda_bin` 해석적 정수론 문제별 아카이브
+
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
+[![nanoda_bin](https://img.shields.io/badge/Kernel%20Cross--Check-nanoda__bin%20v0.4.32-brightgreen.svg)](https://github.com/ammkrn/nanoda_lib)
+[![Axioms](https://img.shields.io/badge/Axioms-propext%20%7C%20Classical.choice%20%7C%20Quot.sound-success.svg)](#검증-기준-및-재현)
+[![License: MIT / Apache-2.0](https://img.shields.io/badge/License-MIT%20%2B%20Apache--2.0-yellow.svg)](#라이선스)
+
+[English README](./README.md) · [Pritsker 문제 1.4 보고서](./lean/pritsker-problem-1-4/REPORT.md) · [RH 장벽 지도](./rh-barrier-map/OVERVIEW.md)
+
+이 저장소는 해석적 정수론의 Lean 4 형식화, 기존 형식화 개선, 그리고 장애물 분석을 **문제별·검증 상태별(A/B/C/D)**로 정리한 아카이브입니다. 모든 Lean 모듈은 **Lean 4.36.0** · **Mathlib** (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) 환경에서 `-DwarningAsError=true`로 컴파일되며, **`sorry` 0건**, **사용자 공리 0건**, 표준 3대 공리 `[propext, Classical.choice, Quot.sound]`만 사용하고 `lean4export` + `nanoda_bin v0.4.32` 엄격 모드로 독립 교차 검증했습니다.
+
+> **검증 범위 명시**: 아래 각 카테고리는 **무조건 기계 검증 정리**(미형식화 문헌 가설 0건), **조건부 Lean 환원 + 손증명 해석 입력**, **정확한 유리수 구간 검증**, 그리고 **비형식 손증명/수치 장벽 분석**을 엄격히 구분합니다. 이 저장소의 어떤 항목도 리만 가설(RH)의 증명을 주장하지 않습니다.
+
+---
+
+## A. 새 증명 (열린 문제)
+
+### Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
+- **상태**: **손증명 완료 · 부분 Lean 4 + `nanoda_bin` 형식화(해석적 입력 명시) · 출판 우선성 미확정**
+- **경로**: [`lean/pritsker-problem-1-4/`](./lean/pritsker-problem-1-4/) ([`REPORT.md`](./lean/pritsker-problem-1-4/REPORT.md))
+- **수학적 명제**: $[0,1]$ 위의 모든 정수 다항식형 가중치 $w(x) = \prod_{i=1}^k |Q_i(x)|^{a_i}$ ($0 \ne Q_i \in \mathbb{Z}[x]$, $\deg Q_i \le m_i$, $a_i > 0$, $\alpha = \sum a_i m_i$)와 가중 용량 $c_w = \exp(-V_w)$에 대해
+  $$\max_w B(w) = B(w_*), \qquad B(w) := \frac{-2\log c_w}{4\alpha + 3}, \qquad 0.9903591821 < \max_w B(w) < 0.9903591823$$
+  이며, 대칭 Jacobi 가중치 $w_*(x) = [x(1-x)]^{u_*/2}$ ($0.391911620 < u_* < 0.391911621$)에서 달성됩니다. 따름정리로 Littlewood 진동 정리 없이 Pritsker 식 (1.14) ($B(w) < 1$)의 직접 퍼텐셜 증명이 따라옵니다.
+- **Lean 4 + `nanoda_bin` 인증 범위**:
+  - `PritskerProblem14.lean` (**51,156 decls, 타입 오류 0**): $|R(0)R(1)| \ge 1$·끝점 인수분해 대수 환원(`int_poly_potential_bound_all`), 닫힌 식 $V(u)$ 성질, $u=2/5$ 유리수 증인(`rational_witness_two_fifths`), 조건부 상한.
+  - `PritskerProblem14Full.lean` (**57,630 decls, 타입 오류 0**): $u_* \in [3/8, 2/5]$ 무조건 존재(`exists_optimal_u_star`), 비공허 실수 조화 최대원리(`h_max_of_harmonic_max_principle`), 조건부 통합 상한(`pritsker_problem_1_4_upgraded`), 명시적 Jacobi 식의 차수·정의상 등호(`pritsker_jacobi_attainment`).
+  - `verify_numeric.py`: 표준 라이브러리 `fractions.Fraction`만 사용하는 정확한 유리수 구간 검산기.
+  - **손증명 범위(명시적 가설)**: Saff–Totik 변분 부등식 `h_var`, Frostman 등식·Jacobi 평형 퍼텐셜의 연속성·국소 조화성·경계극한, `polyScore`–적분 연결, $V(u_*) = -\log c_{w_*}$ 동일시. 상세 경계표는 [`REPORT.md`](./lean/pritsker-problem-1-4/REPORT.md) 참조.
+
+---
+
+## B. 기존 Lean 형식화 개선 (`lsernau/grh-lean`)
+
+[`lsernau/grh-lean`](https://github.com/lsernau/grh-lean) (Apache-2.0) 내부 보조정리의 도구 약화 및 정량 상수 강화입니다. **100% 무조건 Lean 4 + `nanoda_bin` 정리**이며 최상위 RH/GRH 명제는 변경하지 않습니다.
+
+- **경로**: [`lean/grh-lean-improvements/`](./lean/grh-lean-improvements/) ([`REPORT.md`](./lean/grh-lean-improvements/REPORT.md))
+
+| 모듈 | 대상 정리 | 개선 내용 | `nanoda_bin v0.4.32` 선언 수 |
+|---|---|---|---:|
+| [`PositiveTypeBypass.lean`](./lean/grh-lean-improvements/PositiveTypeBypass.lean) | `PositiveType.card_mul_sum_det_eq_zero_le` | `AddChar`·유한 Fourier·`EuclideanSpace`·`TensorProduct` 의존성 제거(부분공간 교차 + 양의 정부호 Cauchy–Schwarz, 원본과 동일 명제 수동 대조). | 36,722 (오류 0) |
+| [`FewTranslatesBypass.lean`](./lean/grh-lean-improvements/FewTranslatesBypass.lean) | `New.isSpread_of_second_moment` | 문턱값을 $\frac{1+\alpha+3\varepsilon}{2}$에서 $\varepsilon + \min\bigl(\sqrt{\alpha(1+\varepsilon)},\, \alpha + \sqrt{3\alpha\varepsilon}\bigr)$로 강화($\varepsilon=0$에서 날카로운 $\alpha$) + 드롭인 따름정리. | 35,726 (오류 0) |
+| [`TwoStageGreedy.lean`](./lean/grh-lean-improvements/TwoStageGreedy.lean) | `FewTranslates.lean` 탐욕 덮개 단계 | 2단계 탐욕 덮개로 선도계수 `5/2 → 3/2` ($\delta=16\varepsilon$) 및 `5/2 → 1` (Poincaré $b^{-4}$ 구간) 강화 + `@` 호환 래퍼. | 36,060 (오류 0) |
+
+---
+
+## C. 기존 유명 정리 형식화 (무조건 Lean 4 + `nanoda_bin`)
+
+아래 항목은 **미형식화 문헌 가설 0건**의 **100% 무조건 Lean 4 + `nanoda_bin` 정리**입니다.
+
+| # | 과제 | 핵심 Lean 선언 | 수학적 내용 | `nanoda_bin v0.4.32` 선언 수 | 경로 |
+|---:|---|---|---|---:|---|
+| 1 | **Newman 정리 ($\Lambda \ge 0$)** | `Newman.infinitely_many_nonreal_zeros`, `Newman.nonreal_zero_set_infinite`, `Newman.realZeroTimes_nonnegative`, `Newman.newman_conjecture` | 모든 $t<0$에서 $H(t,z)$가 비실근을 무한히 가짐을 증명(ODE 없는 수직 가우스 평균·Bohr 회귀·Hurwitz 전이; 비공허 핵심은 `realZeroTimes_nonnegative`). | 60,225 (오류 0) | [`lean/newman-conjecture/`](./lean/newman-conjecture/) |
+| 2 | **Levinson $1/3$ 정리 (Young 2010)** | `Levinson.proportion_gt_one_third` | $\frac{1}{3} < \liminf_{T\to\infty} N_0(T)/N(T)$ (중복도 포함, 23개 모듈, Young 이동 모멘트). | 70,093 (43선언, 오류 0) | [`lean/levinson-one-third/`](./lean/levinson-one-third/) |
+| 3 | **Matomäki–Radziwiłł (2016, *Annals*) 정리 1** | `MR2016.theorem_1` | 실수값 1-유계 곱셈함수 $f$의 짧은 구간 평균값 정리($C'=20000$ 고정). | 82,089 / 82,093 | [`lean/mr2016-theorem-1/`](./lean/mr2016-theorem-1/) |
+| 4 | **Ingham 영점 밀도 정리** | `control_ingham_density`, `Fourth.shifted_fourth_moment` | $N(\sigma, T) \ll T^{3(1-\sigma)/(2-\sigma)}(\log T)^5$ 및 $\zeta$ 4차 모멘트·Littlewood 공식. | 66,949 (오류 0) | [`lean/ingham-zero-density/`](./lean/ingham-zero-density/) |
+| 5 | **짧은 구간 소수 정리 ($\theta > 5/8$)** | `control_ingham_short_primes` | 모든 $\theta>5/8$에서 $\psi(x+x^\theta)-\psi(x)\sim x^\theta$ 및 $p_{n+1}-p_n \ll_\varepsilon p_n^{5/8+\varepsilon}$. | 80,749 (오류 0) | [`lean/short-interval-primes/`](./lean/short-interval-primes/) |
+| 6 | **Conrey–PRZZ Stage 1 (진행 중)** | `Stage1` (`sum_signed_fibers`, `progression_poisson`, `branch_shift_hasSum`) | 부호 이동 섬유 분해, 등차수열 Poisson 합, 절대 수렴 AFE 이동 재합산. | 57,502 (오류 0) | [`lean/conrey-przz-stage1/`](./lean/conrey-przz-stage1/) |
+
+---
+
+## D. RH 장벽 반례 및 장애물 지도
+
+### D-1. 커널 인증 장벽 반례 (무조건 Lean 4 + `nanoda_bin`)
+- **경로**: [`lean/rmap-barriers/`](./lean/rmap-barriers/)
+- **선언**: `RMap.f2_zero` (57,279 decls), `B2.continuous_beurling_counterexample` (48,412 decls), `RLang.continuous_beurling_weil_witness` (50,525 decls) — 오류 0.
+- 홀수 함수방정식 급수 $f_{\kappa_-}$ ($\kappa_- \approx -3.520$)의 $\operatorname{Re}\rho>2$ 영점, 연속 Beurling $\rho=3/4$ 반례, Weil 이차형식 음수 증인 $Q_{B2.F}(g)=-9/4096<0$ *(참고: `RLang.Q`는 `finsum` 정의라 유한 약수 증인 `B2.F`에만 유효)*.
+
+### D-2. 비형식 RH 장애물 지도 (손증명·수치 검증)
+> **범위 주의**: `rh-barrier-map/`의 배제 판정은 **시험한 특정 구성에 대한 손 판정·수치 검증이며 형식 검증된 정리가 아닙니다.**
+
+- **45경로 장벽 지도 & 8개 Deep-Chain** ([`rh-barrier-map/OVERVIEW.md`](./rh-barrier-map/OVERVIEW.md))
+- **10라운드 독립 관문 점검 (`G0`–`Gυ`)** ([`rh-barrier-map/independent-gates-G0-Gupsilon/SUMMARY.md`](./rh-barrier-map/independent-gates-G0-Gupsilon/SUMMARY.md))
+
+---
+
+## 검증 기준 및 재현
+
+```bash
+# 1. 모든 Lean 소스 SHA-256 무결성 확인
+sha256sum -c VERIFIED_CACHE.sha256   # macOS: shasum -a 256 -c VERIFIED_CACHE.sha256
+
+# 2. Mathlib 캐시 받기 및 루트 Lake 타겟(Newman) 빌드
+lake exe cache get
+lake build
+
+# 3. 정적 스캔 + 전체 프로젝트 격리 빌드 및 #print axioms 검증
+sh scripts/verify_all.sh
+
+# 4. Pritsker 문제 1.4 정확한 유리수 구간 검산 실행
+python3 -I -O lean/pritsker-problem-1-4/verify_numeric.py
+```
+
+> **재현 스크립트 안내**: 저장소 전체의 공식 실행 가능 검증기는 `scripts/verify_all.sh`(`scripts/verify_all.py`)입니다. `lean/` 하위 폴더에 남아 있는 개별 `env.sh`·`replay.sh`·`verify.sh`는 원래 작업 폴더 구조의 **아카이브 기록용이며 직접 실행용이 아닙니다.**
+
+---
+
+## 라이선스
+원본 코드·스크립트·문서는 [MIT License](./LICENSE)를 따릅니다. 외부 차용 또는 인터페이스 대상 모듈(`lean/ingham-zero-density/stages1-5/`, `lean/short-interval-primes/`의 Salt 계열 파일 55개, `lsernau/grh-lean` 대상 `lean/grh-lean-improvements/`)은 **Apache-2.0** 라이선스 규정을 준수합니다([`lean/ingham-zero-density/stages1-5/licenses/`](./lean/ingham-zero-density/stages1-5/licenses/), [`lean/grh-lean-improvements/LICENSE`](./lean/grh-lean-improvements/LICENSE)).

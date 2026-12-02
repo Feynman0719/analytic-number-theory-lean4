@@ -1,0 +1,6 @@
+import PritskerProblem14Full
+
+#print axioms PritskerProblem14.exists_optimal_u_star
+#print axioms PritskerProblem14.h_max_of_harmonic_max_principle
+#print axioms PritskerProblem14.pritsker_problem_1_4_upgraded
+#print axioms PritskerProblem14.pritsker_jacobi_attainment

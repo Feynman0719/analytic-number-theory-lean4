@@ -1,0 +1,9 @@
+Lean 소스 재빌드 및 nanoda 재검증 · 2026-11-29
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+고정 라이브러리와 ZIP에서 꺼낸 소스만 사용해 rebuild.py --kernel을 실행했다.
+control-ingham.rLK6G6 · 60,644개 선언 · 오류 0
+control-littlewood.TQHlvl · 64,759개 선언 · 오류 0
+control-meansquare.l9S8BC · 62,549개 선언 · 오류 0
+control-fourth.3Gkple · 61,650개 선언 · 오류 0
+control-gabriel.sgPYw1 · 66,901개 선언 · 오류 0

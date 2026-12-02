@@ -1,0 +1,39 @@
+name: Verify Lean 4 Proofs
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install elan and Lean toolchain
+        uses: leanprover/lean-action@v1
+
+      - name: Verify SHA-256 source registries
+        run: |
+          sha256sum -c VERIFIED_CACHE.sha256
+          (cd lean/pritsker-problem-1-4 && sha256sum -c SOURCE.sha256)
+          (cd lean/grh-lean-improvements && sha256sum -c SOURCE.sha256)
+
+      - name: Run Pritsker Problem 1.4 exact rational interval check
+        run: python3 -I -O lean/pritsker-problem-1-4/verify_numeric.py
+
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+
+      - name: Build default Lake target (Newman)
+        run: lake build
+
+      - name: Run static scan and full multi-project verification
+        run: sh scripts/verify_all.sh

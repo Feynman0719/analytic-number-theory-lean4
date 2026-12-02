@@ -1,0 +1,7 @@
+import PritskerProblem14
+
+#print axioms PritskerProblem14.int_poly_potential_bound_of_ne_zero
+#print axioms PritskerProblem14.int_poly_potential_bound_all
+#print axioms PritskerProblem14.rational_witness_two_fifths
+#print axioms PritskerProblem14.pritsker_sup_lt_one_rational_witness
+#print axioms PritskerProblem14.pritsker_problem_1_4_global_max
