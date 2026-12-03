@@ -13,9 +13,21 @@
 
 ---
 
-## A. 새 증명 (열린 문제)
+## A. 새 증명 및 정량 개선
 
-### Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
+### 1. 세제곱자유 정수 최적 단구간 정리 및 큰 $x$ 상수 개선 (Kumchev 외 정리 2·3)
+- **상태**: **100% 무조건 Lean 4 + `nanoda_bin` 완증(미형식화 입력 0건) · 출판 우선성 미확정**
+- **경로**: [`lean/cubefree-short-intervals/`](./lean/cubefree-short-intervals/) ([`REPORT.md`](./lean/cubefree-short-intervals/REPORT.md))
+- **수학적 명제**:
+  - **전 범위 $x \ge 2$ 최적 상수** (`Cubefree.cubefree_short_interval_iff`): 모든 실수 $x \ge 2$에 대해 구간 $(x, x + C x^{1/7}\log x]$ 안에 세제곱자유 정수가 존재할 필요충분조건은
+    $$C \ge \frac{1}{2^{1/7}\log 2} = 1.3066830388\ldots$$
+    입니다(기존 Kumchev 외 정리 2의 $C=5$를 이론상 최적값으로 개선).
+  - **큰 $x$ 범위 개선**: $\log x \ge 200 \Rightarrow C=1$ (`Cubefree.Improved.one_from_200`, 기존 $2300$), $\log x \ge 675 \Rightarrow C=1/2$ (`Cubefree.Improved.half_from_675`, 기존 $75{,}000$), $\log x \ge 10^6 \Rightarrow C=33/100$ (`Cubefree.Improved.third_above_million`).
+- **Lean 4 + `nanoda_bin` 인증 범위**:
+  - **148개 Lean 4 모듈** `-DwarningAsError=true -DautoImplicit=false` 컴파일, 금지 구문 0건, 표준 3대 공리 전용.
+  - `OptimalCubefree` (**52,293 decls, `nanoda_bin` 오류 0**), `ImprovedCubefree` / `TailCases` (**47,482 decls, `nanoda_bin` 오류 0**).
+
+### 2. Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
 - **상태**: **손증명 완료 · 부분 Lean 4 + `nanoda_bin` 형식화(해석적 입력 명시) · 출판 우선성 미확정**
 - **경로**: [`lean/pritsker-problem-1-4/`](./lean/pritsker-problem-1-4/) ([`REPORT.md`](./lean/pritsker-problem-1-4/REPORT.md))
 - **수학적 명제**: $[0,1]$ 위의 모든 정수 다항식형 가중치 $w(x) = \prod_{i=1}^k |Q_i(x)|^{a_i}$ ($0 \ne Q_i \in \mathbb{Z}[x]$, $\deg Q_i \le m_i$, $a_i > 0$, $\alpha = \sum a_i m_i$)와 가중 용량 $c_w = \exp(-V_w)$에 대해

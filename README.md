@@ -13,9 +13,21 @@ This repository organizes Lean 4 formalizations, quantitative improvements, and 
 
 ---
 
-## Category A — New Result (Open Problem)
+## Category A — New Results (Open Problems & Explicit Improvements)
 
-### Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
+### 1. Optimal Short-Interval Cubefree Theorem & Large-$x$ Threshold Improvements (Kumchev et al. Theorems 2 & 3)
+- **Status**: **100% Unconditional Lean 4 + `nanoda_bin` formalization (zero unformalized inputs) · Publication priority unconfirmed**
+- **Directory**: [`lean/cubefree-short-intervals/`](./lean/cubefree-short-intervals/) ([`REPORT.md`](./lean/cubefree-short-intervals/REPORT.md))
+- **Mathematical Statement**:
+  - **Optimal all-$x \ge 2$ threshold** (`Cubefree.cubefree_short_interval_iff`): For every real $C$, the interval $(x, x + C x^{1/7}\log x]$ contains a cubefree integer for all real $x \ge 2$ **if and only if**
+    $$C \ge \frac{1}{2^{1/7}\log 2} = 1.3066830388\ldots$$
+    (tightening $C=5$ in Kumchev et al. Theorem 2 to the exact sharp threshold).
+  - **Improved large-$x$ thresholds**: $C = 1$ for $\log x \ge 200$ (`Cubefree.Improved.one_from_200`, vs. $2300$), $C = 1/2$ for $\log x \ge 675$ (`Cubefree.Improved.half_from_675`, vs. $75{,}000$), and $C = 33/100$ for $\log x \ge 10^6$ (`Cubefree.Improved.third_above_million`).
+- **Exact Lean 4 + `nanoda_bin` Scope**:
+  - **148 Lean 4 modules** compiled with `-DwarningAsError=true -DautoImplicit=false`, 0 forbidden constructs, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`.
+  - `OptimalCubefree` (**52,293 decls, 0 `nanoda_bin` errors**), `ImprovedCubefree` / `TailCases` (**47,482 decls, 0 `nanoda_bin` errors**).
+
+### 2. Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
 - **Status**: **Hand proof complete · Partial Lean 4 + `nanoda_bin` formalization (analytic inputs explicit) · Publication priority unconfirmed**
 - **Directory**: [`lean/pritsker-problem-1-4/`](./lean/pritsker-problem-1-4/) ([`REPORT.md`](./lean/pritsker-problem-1-4/REPORT.md))
 - **Mathematical Statement**: For all integer polynomial-type weights $w(x) = \prod_{i=1}^k |Q_i(x)|^{a_i}$ on $[0,1]$ ($0 \ne Q_i \in \mathbb{Z}[x]$, $\deg Q_i \le m_i$, $a_i > 0$, $\alpha = \sum a_i m_i$) and weighted capacity $c_w = \exp(-V_w)$,

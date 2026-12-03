@@ -173,6 +173,27 @@ PROJECTS = [
             ]),
         ],
     },
+    {
+        "name": "cubefree-short-intervals",
+        "dirs": [
+            ROOT / "lean/cubefree-short-intervals",
+            ROOT / "lean/cubefree-short-intervals/continuation",
+            ROOT / "lean/cubefree-short-intervals/geometric",
+            ROOT / "lean/cubefree-short-intervals/geometric/compact",
+            ROOT / "lean/cubefree-short-intervals/optimal",
+            ROOT / "lean/cubefree-short-intervals/optimal/secondary",
+        ],
+        "deps": [],
+        "exclude": {"Audit", "InheritedAudit"},
+        "axioms": [
+            ("OptimalCubefree", ["Cubefree.cubefree_short_interval_iff"]),
+            ("ImprovedCubefree", [
+                "Cubefree.Improved.one_from_200",
+                "Cubefree.Improved.half_from_675",
+            ]),
+            ("TailCases", ["Cubefree.Improved.third_above_million"]),
+        ],
+    },
 ]
 
 IMPORT_RE = re.compile(r"^\s*(?:public\s+|meta\s+|private\s+)*import\s+([A-Za-z0-9_.]+)")
