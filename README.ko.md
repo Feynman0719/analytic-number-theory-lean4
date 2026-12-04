@@ -5,11 +5,11 @@
 [![Axioms](https://img.shields.io/badge/Axioms-propext%20%7C%20Classical.choice%20%7C%20Quot.sound-success.svg)](#검증-기준-및-재현)
 [![License: MIT / Apache-2.0](https://img.shields.io/badge/License-MIT%20%2B%20Apache--2.0-yellow.svg)](#라이선스)
 
-[English README](./README.md) · [Pritsker 문제 1.4 보고서](./lean/pritsker-problem-1-4/REPORT.md) · [RH 장벽 지도](./rh-barrier-map/OVERVIEW.md)
+[English README](./README.md) · [인터페이스 감사 (`INTERFACE_AUDIT.md`)](./INTERFACE_AUDIT.md) · [Pritsker 문제 1.4 보고서](./lean/pritsker-problem-1-4/REPORT.md)
 
-이 저장소는 해석적 정수론의 Lean 4 형식화, 기존 형식화 개선, 그리고 장애물 분석을 **문제별·검증 상태별(A/B/C/D)**로 정리한 아카이브입니다. 모든 Lean 모듈은 **Lean 4.36.0** · **Mathlib** (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) 환경에서 `-DwarningAsError=true`로 컴파일되며, **`sorry` 0건**, **사용자 공리 0건**, 표준 3대 공리 `[propext, Classical.choice, Quot.sound]`만 사용하고 `lean4export` + `nanoda_bin v0.4.32` 엄격 모드로 독립 교차 검증했습니다.
+이 저장소는 해석적 정수론의 Lean 4 형식화, 기존 형식화 개선, 그리고 고전 정리들을 **문제별·검증 상태별(A/B/C)**로 정리한 아카이브입니다. 모든 Lean 모듈은 **Lean 4.36.0** · **Mathlib** (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) 환경에서 `-DwarningAsError=true`로 컴파일되며, **`sorry` 0건**, **사용자 공리 0건**, 표준 3대 공리 `[propext, Classical.choice, Quot.sound]`만 사용하고 `lean4export` + `nanoda_bin v0.4.32` 엄격 모드로 독립 교차 검증했습니다.
 
-> **검증 범위 명시**: 아래 각 카테고리는 **무조건 기계 검증 정리**(미형식화 문헌 가설 0건), **조건부 Lean 환원 + 손증명 해석 입력**, **정확한 유리수 구간 검증**, 그리고 **비형식 손증명/수치 장벽 분석**을 엄격히 구분합니다. 이 저장소의 어떤 항목도 리만 가설(RH)의 증명을 주장하지 않습니다.
+> **검증 범위 명시**: 아래 각 카테고리는 **무조건 기계 검증 정리**(미형식화 문헌 가설 0건), **원문 대조를 마친 조건부 인터페이스 연결**([`INTERFACE_AUDIT.md`](./INTERFACE_AUDIT.md) 참조), 그리고 **정확한 유리수 구간 검증**을 엄격히 구분합니다. 이 저장소의 어떤 항목도 리만 가설(RH)의 증명을 주장하지 않습니다.
 
 ---
 
@@ -116,21 +116,7 @@
 | 4 | **Ingham 영점 밀도 정리** | `control_ingham_density`, `Fourth.shifted_fourth_moment` | $N(\sigma, T) \ll T^{3(1-\sigma)/(2-\sigma)}(\log T)^5$ 및 $\zeta$ 4차 모멘트·Littlewood 공식. | 66,949 (오류 0) | [`lean/ingham-zero-density/`](./lean/ingham-zero-density/) |
 | 5 | **짧은 구간 소수 정리 ($\theta > 5/8$)** | `control_ingham_short_primes` | 모든 $\theta>5/8$에서 $\psi(x+x^\theta)-\psi(x)\sim x^\theta$ 및 $p_{n+1}-p_n \ll_\varepsilon p_n^{5/8+\varepsilon}$. | 80,749 (오류 0) | [`lean/short-interval-primes/`](./lean/short-interval-primes/) |
 | 6 | **Conrey–PRZZ Stage 1 (진행 중)** | `Stage1` (`sum_signed_fibers`, `progression_poisson`, `branch_shift_hasSum`) | 부호 이동 섬유 분해, 등차수열 Poisson 합, 절대 수렴 AFE 이동 재합산. | 57,502 (오류 0) | [`lean/conrey-przz-stage1/`](./lean/conrey-przz-stage1/) |
-
----
-
-## D. RH 장벽 반례 및 장애물 지도
-
-### D-1. 커널 인증 장벽 반례 (무조건 Lean 4 + `nanoda_bin`)
-- **경로**: [`lean/rmap-barriers/`](./lean/rmap-barriers/)
-- **선언**: `RMap.f2_zero` (57,279 decls), `B2.continuous_beurling_counterexample` (48,412 decls), `RLang.continuous_beurling_weil_witness` (50,525 decls) — 오류 0.
-- 홀수 함수방정식 급수 $f_{\kappa_-}$ ($\kappa_- \approx -3.520$)의 $\operatorname{Re}\rho>2$ 영점, 연속 Beurling $\rho=3/4$ 반례, Weil 이차형식 음수 증인 $Q_{B2.F}(g)=-9/4096<0$ *(참고: `RLang.Q`는 `finsum` 정의라 유한 약수 증인 `B2.F`에만 유효)*.
-
-### D-2. 비형식 RH 장애물 지도 (손증명·수치 검증)
-> **범위 주의**: `rh-barrier-map/`의 배제 판정은 **시험한 특정 구성에 대한 손 판정·수치 검증이며 형식 검증된 정리가 아닙니다.**
-
-- **45경로 장벽 지도 & 8개 Deep-Chain** ([`rh-barrier-map/OVERVIEW.md`](./rh-barrier-map/OVERVIEW.md))
-- **10라운드 독립 관문 점검 (`G0`–`Gυ`)** ([`rh-barrier-map/independent-gates-G0-Gupsilon/SUMMARY.md`](./rh-barrier-map/independent-gates-G0-Gupsilon/SUMMARY.md))
+| 7 | **Davenport–Heilbronn & 연속 Beurling 반례** | `RMap.f2_zero`, `B2.continuous_beurling_counterexample`, `RLang.continuous_beurling_weil_witness` | 홀수 함수방정식 급수 $f_{\kappa_-}$의 $\operatorname{Re}\rho>2$ 영점, 연속 양 Beurling 소수 측도 $\rho=3/4$ 반례, 명시적 음수 Weil 증인 $Q_{B2.F}(g)=-9/4096<0$. | 57,279 / 48,412 / 50,525 (오류 0) | [`lean/rmap-barriers/`](./lean/rmap-barriers/) |
 
 ---
 
@@ -151,7 +137,7 @@ sh scripts/verify_all.sh
 python3 -I -O lean/pritsker-problem-1-4/verify_numeric.py
 ```
 
-> **재현 스크립트 안내**: 저장소 전체의 공식 실행 가능 검증기는 `scripts/verify_all.sh`(`scripts/verify_all.py`)입니다. `lean/` 하위 폴더에 남아 있는 개별 `env.sh`·`replay.sh`·`verify.sh`는 원래 작업 폴더 구조의 **아카이브 기록용이며 직접 실행용이 아닙니다.**
+> **재현 스크립트 안내**: 저장소 전체의 공식 실행 가능 검증기는 `scripts/verify_all.sh`(`scripts/verify_all.py`)입니다.
 
 ---
 

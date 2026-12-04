@@ -5,11 +5,11 @@
 [![Axioms](https://img.shields.io/badge/Axioms-propext%20%7C%20Classical.choice%20%7C%20Quot.sound-success.svg)](#verification-standards--reproducibility)
 [![License: MIT / Apache-2.0](https://img.shields.io/badge/License-MIT%20%2B%20Apache--2.0-yellow.svg)](#license)
 
-[한국어 README (README.ko.md)](./README.ko.md) · [Pritsker Problem 1.4 Report](./lean/pritsker-problem-1-4/REPORT.md) · [RH Barrier Map](./rh-barrier-map/OVERVIEW.md)
+[한국어 README (README.ko.md)](./README.ko.md) · [Interface Audit (`*Input`)](./INTERFACE_AUDIT.md) · [Pritsker Problem 1.4 Report](./lean/pritsker-problem-1-4/REPORT.md)
 
-This repository organizes Lean 4 formalizations, quantitative improvements, and obstruction analyses in analytic number theory **by problem and verification status**. Every Lean module is compiled against **Lean 4.36.0** (`leanprover/lean4:v4.36.0`) and **Mathlib** (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) with `-DwarningAsError=true`, **zero `sorry`**, **zero custom axioms**, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`, and independent kernel cross-checking via `lean4export` + `nanoda_bin v0.4.32` (`unpermitted_axiom_hard_error: true`).
+This repository organizes Lean 4 formalizations, quantitative improvements, and classical analytic number theory theorems **by problem and verification status (A/B/C)**. Every Lean module is compiled against **Lean 4.36.0** (`leanprover/lean4:v4.36.0`) and **Mathlib** (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) with `-DwarningAsError=true`, **zero `sorry`**, **zero custom axioms**, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`, and independent kernel cross-checking via `lean4export` + `nanoda_bin v0.4.32` (`unpermitted_axiom_hard_error: true`).
 
-> **Epistemic Boundary**: Each category below explicitly distinguishes **unconditional machine-checked theorems** (zero unformalized literature hypotheses) from **conditional Lean reductions paired with hand-proved analytic inputs**, **exact rational interval checks**, and **non-formal hand/numerical obstruction analyses**. Nothing in this repository claims a proof of the Riemann Hypothesis.
+> **Epistemic Boundary**: Each category below explicitly distinguishes **unconditional machine-checked theorems** (zero unformalized literature hypotheses) from **conditional Lean bridges paired with audited literature interfaces** (see [`INTERFACE_AUDIT.md`](./INTERFACE_AUDIT.md)) and **exact rational interval checks**. Nothing in this repository claims a proof of the Riemann Hypothesis.
 
 ---
 
@@ -116,21 +116,7 @@ Every milestone below is a **100% unconditional Lean 4 + `nanoda_bin` formalizat
 | 4 | **Ingham Zero-Density Theorem** | `control_ingham_density`, `Fourth.shifted_fourth_moment` | $N(\sigma, T) \ll T^{3(1-\sigma)/(2-\sigma)} (\log T)^5$ for $1/2 \le \sigma \le 1, T \ge 2$ (multiplicity sums over arbitrary finite zero sets), including the shifted fourth moment of $\zeta(1/2+it)$ and Littlewood's formula. | 66,949 (0 errors) | [`lean/ingham-zero-density/`](./lean/ingham-zero-density/) |
 | 5 | **Short-Interval PNT ($\theta > 5/8$)** | `control_ingham_short_primes` | For every $\theta > 5/8$, $\psi(x+x^\theta)-\psi(x) \sim x^\theta$, and for every $\varepsilon > 0$, $p_{n+1} - p_n \le C p_n^{5/8+\varepsilon}$ (Weyl subconvexity, Weyl zero-density, VK zero-free region). | 80,749 (0 errors) | [`lean/short-interval-primes/`](./lean/short-interval-primes/) |
 | 6 | **Conrey–PRZZ Stage 1 (In Progress)** | `Stage1` (`sum_signed_fibers`, `progression_poisson`, `branch_shift_hasSum`) | Signed shift fiber decomposition, $\gcd$-reduced congruence, arithmetic-progression Poisson summation, and absolute AFE shift resummation toward $\kappa > 2/5$. | 57,502 (0 errors) | [`lean/conrey-przz-stage1/`](./lean/conrey-przz-stage1/) |
-
----
-
-## Category D — RH Barrier Certifications & Obstruction Map
-
-### D-1. Kernel-Certified Barrier Counterexamples (Unconditional Lean 4 + `nanoda_bin`)
-- **Directory**: [`lean/rmap-barriers/`](./lean/rmap-barriers/)
-- **Declarations**: `RMap.f2_zero` (57,279 decls), `B2.continuous_beurling_counterexample` (48,412 decls), `RLang.continuous_beurling_weil_witness` (50,525 decls) — all 0 errors.
-- **Scope**: Off-line zero ($\operatorname{Re}\rho > 2$) of the odd-FE series $f_{\kappa_-}$ ($\kappa_- \approx -3.520$; distinct from classical even Davenport–Heilbronn $f_{\kappa_+}$); continuous positive Beurling prime measure with $\rho = 3/4$; explicit negative Weil witness $Q_{B2.F}(g) = -9/4096 < 0$. *(Note: `RLang.Q` uses `finsum` and is valid only for finite-divisor witnesses like `B2.F`, not $\zeta$.)*
-
-### D-2. Non-Formal RH Obstruction Map (Hand Proofs & Numerical Kill-Tests)
-> **Scope Note**: The documents in `rh-barrier-map/` are **hand analyses and numerical kill-tests (not formal Lean theorems)**. "Excluded" means that specific tested constructions failed their kill-tests.
-
-- **45-Path Barrier Map & 8 Deep-Chains** ([`rh-barrier-map/OVERVIEW.md`](./rh-barrier-map/OVERVIEW.md)): Classical positivity, origin Jensen, Kuznetsov multi-averages, Weil variational flow, $\mathrm{GL}_2$ Eisenstein & Zagier toroidal Krein spaces, Connes–Consani prolate & $S$-adelic Sonin spaces, holomorphic modular cusp-form families, and integrality/Frobenius rank collapse (`Meta-Gap 1`).
-- **10-Round Independent Gate Sweep (`G0`–`Gυ`)** ([`rh-barrier-map/independent-gates-G0-Gupsilon/SUMMARY.md`](./rh-barrier-map/independent-gates-G0-Gupsilon/SUMMARY.md)): Summary of 25 additional tested gates + 2 moonshot families and 7 recurring structural obstructions.
+| 7 | **Davenport–Heilbronn & Continuous Beurling Counterexamples** | `RMap.f2_zero`, `B2.continuous_beurling_counterexample`, `RLang.continuous_beurling_weil_witness` | Off-line zero ($\operatorname{Re}\rho > 2$) of odd-FE Dirichlet series $f_{\kappa_-}$ ($\kappa_- \approx -3.520$), continuous positive Beurling prime measure with $\rho = 3/4$, and explicit negative Weil quadratic-form witness $Q_{B2.F}(g) = -9/4096 < 0$. | 57,279 / 48,412 / 50,525 (0 errors) | [`lean/rmap-barriers/`](./lean/rmap-barriers/) |
 
 ---
 
