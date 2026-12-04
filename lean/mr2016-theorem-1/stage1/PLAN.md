@@ -7,10 +7,12 @@
 ## 고정한 명제
 
 곱셈성은 양의 서로소 정수에서, $f(1)=1$인 표준 정의를 쓴다. $|f(n)|\le1$은 모든 양의 정수에 적용한다. $f(0)$은 합이나 가설에 쓰이지 않는다. $C>1$을 $f,X,h,\delta$ **전에** 양화하며 원문이 허용한 $C'=20000$을 택했다. $X,h,\delta$는 실수이고 $2\le h\le X$, $\delta>0$이다. $I(a,b)=\sum_{\lceil a\rceil\le n\le\lfloor b\rfloor}f(n)$로 써서 두 끝점을 포함했다. 정수 $x\in[X,2X]$에 대해
+
 $$
 \left|I(x,x+h)/h-I(X,2X)/X\right|>
 \delta+20000\log\log h/\log h
 $$
+
 인 경우를 세며 상계는 $CX((\log h)^{1/3}/(\delta^2 h^{\delta/25})+1/(\delta^2(\log X)^{1/50}))$이다. $X\ge2$이므로 이 구간의 정수를 자연수로 세어도 정확하다. 양 끝을 포함한 합을 항의 개수로 나누지 않고 각각 실수 $h,X$로 나눈다. [Annals 원문 pp. 1015–1016](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=1) · `목표 소스`
 
 ## 의존 DAG
@@ -42,15 +44,17 @@ $$
 
 ## 첫 핵심 엔진과 원문 식 (16)의 보정
 
-$P$를 유한 소수 집합, $d(n)=\#\{p\in P:p\mid n\}$라 두면 $d(n)>0$인 정수 하나에 대응하는 정확한 가중치의 합은 $\sum_{p\in P,\,p\mid n}1/d(n)=1$이다. §5 식 (16)에 인쇄된 $1/(d(n/p)+1)$은 $p^2\nmid n$에서 이 가중치와 같다. $P=\{2\},n=4$에서 인쇄된 항은 $1/2$이고 누락된 무소인수 항은 0이다. 이 예는 **중간 등식**의 문제다. Theorem 1의 명제에는 수정을 가하지 않았다. [원문 식 (16), p. 1033](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=19)
+$P$를 유한 소수 집합, $d(n)=\#\lbrace p\in P:p\mid n\rbrace $라 두면 $d(n)>0$인 정수 하나에 대응하는 정확한 가중치의 합은 $\sum_{p\in P,\,p\mid n}1/d(n)=1$이다. §5 식 (16)에 인쇄된 $1/(d(n/p)+1)$은 $p^2\nmid n$에서 이 가중치와 같다. $P=\lbrace 2\rbrace ,n=4$에서 인쇄된 항은 $1/2$이고 누락된 무소인수 항은 0이다. 이 예는 **중간 등식**의 문제다. Theorem 1의 명제에는 수정을 가하지 않았다. [원문 식 (16), p. 1033](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=19)
 
 * `ramare_window`는 임의 유한 창 $S$와 복소 가중치 $w$에 대해 무소인수 항, 소수 우선 이중합, 반복 소수 보정항으로 정확하게 분해한다. $n=pm$일 때 보정항의 한 계수는 $p\mid m$에서 $a_n/d(n)-c_pb_m/(d(m)+1)$이고 나머지에서 0이다. $p\nmid m$에서만 $a_{pm}=c_pb_m$를 요구하므로 완전곱셈성을 가정하지 않는다. `correction_sum_eq`는 이중합을 $\sum_n w_n E(n)$으로 되돌린다.
 * $p^2\nmid n$이 모든 블록 소수에 성립하면 $E(n)=0$. 세 계수열이 1 이하이면 $|E(n)|\le2$이다. 반복 소수가 많더라도 각 항을 $2/d(n)$으로 제어하기 때문이다. [Ramare.lean](Ramare.lean)
 * `ramare_square_mean`은 양의 정수 $X$, 소수 집합 $P\subset(k,Q)$, $H\le V$에서 $X\le n\le2X$인 오차 계수에 대해
-  $$
-  \int_H^V\left|\sum_{X\le n\le2X}\frac{E(n)}{n}\exp(-it\log n)\right|^2dt
-  \le (V-H+2CX)\frac{16}{X(k+1)}
-  $$
+
+$$
+\int_H^V\left|\sum_{X\le n\le2X}\frac{E(n)}{n}\exp(-it\log n)\right|^2dt
+\le (V-H+2CX)\frac{16}{X(k+1)}
+$$
+
   을 준다. $C$는 모든 데이터에 공통이다. $n\le2X$의 반복 소수 지지는 $\sum_{p\in P}\lfloor2X/p^2\rfloor$개 이하이고, 이를 고정 Mathlib의 역제곱 꼬리 상계 및 `Ingham.polynomial_mean`과 결합했다. 따라서 §5에서 필요한 반복 소수 오차의 $O((1+T/X)/P_{\min})$ 규모까지 구현했다. 실수 dyadic 끝점과 정수 cutoff 사이의 조정, Lemma 12의 다른 두 오차 항은 남아 있다. [RamareMean.lean](RamareMean.lean)
 
 ## 컴파일과 독립 커널 검증

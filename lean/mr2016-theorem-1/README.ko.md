@@ -5,9 +5,11 @@ Matomäki–Radziwiłł (2016), *Multiplicative functions in short intervals*, T
 ## 증명한 내용
 
 실수값 곱셈적 함수 $f$가 양의 정수에서 $|f(n)|\le1$을 만족한다고 하자. $2\le h\le X$이고 $x$가 $[X,2X]$의 정수일 때, 길이 $h$인 구간의 평균과 기준 구간의 평균 차이를
+
 $$
 D(x)=\left|\frac1h\sum_{x\le n\le x+h} f(n)-\frac1X\sum_{X\le n\le2X} f(n)\right|
 $$
+
 로 둔다. 두 합 모두 끝점을 포함한다. 임의의 $\delta>0$에 대해
 
 $$
@@ -15,10 +17,12 @@ D(x)>\delta+20000\frac{\log\log h}{\log h}
 $$
 
 인 시작점 $x$의 개수는 다음 값 이하이다.
+
 $$
 CX\left(\frac{(\log h)^{1/3}}{\delta^2 h^{\delta/25}}+
-          \frac1{\delta^2(\log X)^{1/50}}\right).
+\frac1{\delta^2(\log X)^{1/50}}\right).
 $$
+
 하나의 절대상수 $C>1$이 모든 $f,X,h,\delta$에 동시에 적용된다. 예를 들어 $f=\mu$이면, 짧은 구간의 뫼비우스 함수 평균이 긴 구간 평균에서 지정한 오차보다 크게 벗어나는 시작점이 몇 개인지 이 식으로 제한한다. $\delta$를 고정하고 $h,X$를 크게 하면 예외의 비율에 대한 상계가 0으로 간다.
 
 ## 코드는 어디서 읽는가?

@@ -7,9 +7,11 @@
 ## 무엇을 증명했나
 
 목표에서 한 절대상수 $C>0$가 모든 $1/2\le\sigma\le1, T\ge2$에 대해
+
 $$
 N(\sigma,T)\le C T^{3(1-\sigma)/(2-\sigma)}(\log T)^5
 $$
+
 를 만족해야 한다. $N$은 $\Re\rho\ge\sigma, 0<\Im\rho\le T$인 제타 영점을 해석적 중복도로 센다. $M_K(s)=\sum_{1\le n\le K}\mu(n)n^{-s}$, $f_K=\zeta M_K-1$, $h_K=1-f_K^2$이다. 아래 표의 번호는 보조 과제 번호이며 1단계 문헌 조사 뒤 실행한 2–6단계와 대응한다. [선정 조사](runs/control-survey.Ijp45m/SURVEY.md)
 
 | 과제 | 결과와 적용 조건 | 증명 코드 | 원 검증 시 nanoda 선언 수¹ |

@@ -11,7 +11,7 @@ $$
 \theta&=(x-1/2)/(\beta-1/2), & p&=4/(3-\theta),\\
 u&=3(1-\theta)/(3-\theta), &v&=2\theta/(3-\theta),\\
 L&=2\cdot3^8\cdot4\left[(AV(1+\log V)^4)^{1/3}
-          (B(V+K)\log K)^{2/3}+V\right],&
+(B(V+K)\log K)^{2/3}+V\right],&
 R&=C(1+T/K)(\log K)^2 .
 \end{aligned}
 $$
@@ -21,9 +21,9 @@ $$
 $$
 \begin{aligned}
 \int_e^{T+e}|f_K(x+it)|^p\,dt
- &\le \left(3^6\frac{|x+ie|}{|x-1+ie|}\right)^p L^uR^v,\\
+&\le \left(3^6\frac{|x+ie|}{|x-1+ie|}\right)^p L^uR^v,\\
 \int_e^{T+e}\log |h_K(x+it)|\,dt
- &\le 2+3(2\cdot3^6)^p L^uR^v .
+&\le 2+3(2\cdot3^6)^p L^uR^v .
 \end{aligned}
 $$
 

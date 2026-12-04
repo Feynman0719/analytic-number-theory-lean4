@@ -42,35 +42,35 @@ Pritsker's Proposition 1.3 deduced $B(w) < 1$ for each fixed $w$ from Littlewood
 1. **Test-Measure Variational Upper Bound.**
    Fix a symmetric Jacobi weight $w_u(x) = [x(1-x)]^{u/2}$ ($u > 0$) with equilibrium measure $\mu_u$, support $S = [\ell, 1-\ell] \subset (0,1)$, logarithmic potential $U(z) = \int \log(1/|z-t|)\,d\mu_u(t)$, equilibrium energy $I(\mu_u)$, and modified Robin constant $F_u$ satisfying the Frostman identity $U(x) = F_u + \frac{u}{2}\log(x(1-x))$ on $S$. By the variational characterization of weighted equilibrium energy (Saff–Totik), for any weight $w = \prod_i |Q_i|^{a_i}$,
 
-   $$
-   V_w \le I(\mu_u) + 2 \sum_{i=1}^k a_i \left(-\int_S \log |Q_i(t)|\,d\mu_u(t)\right).
-   $$
+$$
+V_w \le I(\mu_u) + 2 \sum_{i=1}^k a_i \left(-\int_S \log |Q_i(t)|\,d\mu_u(t)\right).
+$$
 
 2. **Real Harmonic Maximum Principle.**
-   Define $H(z) := U(z) + \frac{1}{2}\log|z(1-z)|$ on $\mathbb{C} \setminus \{0,1\}$ and $L_u := F_u - (1+u)\log 2$.
-   - Since $\mu_u$ has bounded continuous density on $S$, $U$ is continuous on $\mathbb{C}$, so $H$ is continuous on $\mathbb{C} \setminus \{0,1\}$.
+   Define $H(z) := U(z) + \frac{1}{2}\log|z(1-z)|$ on $\mathbb{C} \setminus \lbrace 0,1\rbrace $ and $L_u := F_u - (1+u)\log 2$.
+   - Since $\mu_u$ has bounded continuous density on $S$, $U$ is continuous on $\mathbb{C}$, so $H$ is continuous on $\mathbb{C} \setminus \lbrace 0,1\rbrace $.
    - On $S$, $x(1-x) \le 1/4$ and the Frostman identity imply $H(x) = F_u + \frac{1+u}{2}\log(x(1-x)) \le L_u$, with equality at $x = 1/2$.
-   - On $\mathbb{C} \setminus (S \cup \{0,1\})$, $H$ is harmonic (locally the real part of a holomorphic function on any disk avoiding $S \cup \{0,1\}$); $H(z) \to -\infty$ as $z \to 0, 1$; and $H(z) \to 0$ as $|z| \to \infty$.
-   - By the real harmonic maximum principle, $H(z) \le \max(0, L_u)$ for all $z \in \mathbb{C} \setminus \{0,1\}$.
+   - On $\mathbb{C} \setminus (S \cup \lbrace 0,1\rbrace )$, $H$ is harmonic (locally the real part of a holomorphic function on any disk avoiding $S \cup \lbrace 0,1\rbrace $); $H(z) \to -\infty$ as $z \to 0, 1$; and $H(z) \to 0$ as $|z| \to \infty$.
+   - By the real harmonic maximum principle, $H(z) \le \max(0, L_u)$ for all $z \in \mathbb{C} \setminus \lbrace 0,1\rbrace $.
 
 3. **All-Degree Integer Polynomial Bound.**
    Write any nonzero $Q \in \mathbb{Z}[x]$ as $Q(x) = x^h (1-x)^j R(x)$ with $R \in \mathbb{Z}[x]$ and $R(0)R(1) \ne 0$. Factoring $R(z) = A \prod_{r=1}^d (z - \zeta_r)$ over $\mathbb{C}$ (counted with multiplicity) gives
 
-   $$
-   |A|^2 \prod_{r=1}^d |\zeta_r(1-\zeta_r)| = |R(0)R(1)| \ge 1.
-   $$
+$$
+|A|^2 \prod_{r=1}^d |\zeta_r(1-\zeta_r)| = |R(0)R(1)| \ge 1.
+$$
 
    Summing $H(\zeta_r) \le \max(0, L_u)$ over all roots $\zeta_r$ (real or complex, inside or outside $S$) yields
 
-   $$
-   -\int_S \log|R(t)|\,d\mu_u(t) = -\log|A| + \sum_{r=1}^d U(\zeta_r) \le d \max(0, L_u) - \tfrac{1}{2}\log|R(0)R(1)| \le d \max(0, L_u).
-   $$
+$$
+-\int_S \log|R(t)|\,d\mu_u(t) = -\log|A| + \sum_{r=1}^d U(\zeta_r) \le d \max(0, L_u) - \tfrac{1}{2}\log|R(0)R(1)| \le d \max(0, L_u).
+$$
 
    The endpoint factors contribute $(h+j)\,e_u$, where $e_u := U(0) = U(1)$. Hence whenever $\max(0, L_u) \le e_u$ and $m \ge \deg Q$, since $e_u \ge 0$,
 
-   $$
-   -\int_S \log|Q(t)|\,d\mu_u(t) \le (\deg Q)\,e_u \le m\,e_u.
-   $$
+$$
+-\int_S \log|Q(t)|\,d\mu_u(t) \le (\deg Q)\,e_u \le m\,e_u.
+$$
 
 4. **Optimal Exponent $u_*$ and Equality Attainment.**
    Using the Jacobi equilibrium density (Pritsker 2005, §2) and Selberg integral evaluation (derived here) for symmetric Jacobi weights $w_u$:
@@ -78,9 +78,9 @@ Pritsker's Proposition 1.3 deduced $B(w) < 1$ for each fixed $w$ from Littlewood
    - $e_u = \frac{1}{2} V'(u)$, $I(\mu_u) = V(u) - u V'(u)$, $F_u = V(u) - \frac{u}{2} V'(u)$, and $B_{\mathrm{jac}}(u) = \frac{2 V(u)}{4u+3}$.
    The stationarity equation $g_{\mathrm{opt}}(u) := (4u+3) V'(u) - 4 V(u) = 0$ has a unique solution $u_* \in (3/8, 2/5)$ (numerically $u_* \approx 0.39191162052$), at which $e_{u_*} = \frac{2}{3} I(\mu_{u_*}) = B_{\mathrm{jac}}(u_*) > L_{u_*} > 0$. Substituting into Step 1 yields
 
-   $$
-   2 V_w \le 2 I(\mu_{u_*}) + 4 \alpha e_{u_*} = (4\alpha + 3) B_{\mathrm{jac}}(u_*), \qquad \text{i.e. } B(w) \le B_{\mathrm{jac}}(u_*).
-   $$
+$$
+2 V_w \le 2 I(\mu_{u_*}) + 4 \alpha e_{u_*} = (4\alpha + 3) B_{\mathrm{jac}}(u_*), \qquad \text{i.e. } B(w) \le B_{\mathrm{jac}}(u_*).
+$$
 
    Equality is attained by $w_*(x) = |x|^{u_*/2} |1-x|^{u_*/2}$ ($Q_1 = x$, $Q_2 = x-1$, $m_1 = m_2 = 1$, $a_1 = a_2 = u_*/2$, $\alpha = u_*$).
 
@@ -94,14 +94,14 @@ Pritsker's Proposition 1.3 deduced $B(w) < 1$ for each fixed $w$ from Littlewood
 | Explicit rational witness at $u = 2/5$: $0 \le L(2/5) \le e(2/5) < 993/1000$ and $\frac{2}{3} I(2/5) < 993/1000$ | **Lean 4 + `nanoda_bin` (unconditional)** | `rational_witness_two_fifths` |
 | Application of the $u = 2/5$ witness to $2 V_w / (4\alpha + 3) < 993/1000$ | **Conditional Lean theorem** | `pritsker_sup_lt_one_rational_witness` (given `h_max`, `hU0`, `hU1`, `h_var`) |
 | Unconditional existence of $u_* \in [3/8, 2/5]$ with $g_{\mathrm{opt}}(u_*)=0$, $L_{\mathrm{jac}}(u_*) \le B_{\mathrm{jac}}(u_*) < 993/1000$ | **Lean 4 + `nanoda_bin` (unconditional)** | `exists_optimal_u_star` |
-| Real harmonic maximum principle ($H \le \max(0, L)$ on $\mathbb{C}\setminus\{0,1\}$) | **Lean 4 + `nanoda_bin` (unconditional, non-vacuous)** | `h_max_of_harmonic_max_principle` |
+| Real harmonic maximum principle ($H \le \max(0, L)$ on $\mathbb{C}\setminus\lbrace 0,1\rbrace $) | **Lean 4 + `nanoda_bin` (unconditional, non-vacuous)** | `h_max_of_harmonic_max_principle` |
 | All-degree integer polynomial bound via $\lVert R(0)R(1)\rVert \ge 1$ & endpoint factoring | **Lean 4 + `nanoda_bin` (algebraic reduction)** | `int_poly_potential_bound_of_ne_zero`, `int_poly_potential_bound_all` (given the potential upper bound and endpoint values) |
 | Combined global bound $2 V_w / (4\alpha + 3) \le B_{\mathrm{jac}}(u_*)$ | **Conditional Lean theorem** | `pritsker_problem_1_4_upgraded` (conditional on `h_var`, `hH_cont`, `hH_harm`, `hH_on_S`, `hH_zero`, `hH_one`, `hH_infty`, `U 0 = U 1 = e_jac u_*`) |
 | Degree identity and definitional equality for the explicit Jacobi formula at $Q = [X, X-1], a = u_*/2$ | **Lean 4 + `nanoda_bin` (definitional)** | `pritsker_jacobi_attainment` |
 | Saff–Totik equilibrium variational inequality `h_var` | **Hand proof (explicit hypothesis)** | Standard weighted potential theory (Saff–Totik, Ch. I) |
 | Frostman identity on $S$: $U(x) = F_{\mathrm{jac}}(u_*) + \frac{u_*}{2}\log(x(1-x))$ (giving `hH_on_S`) | **Hand proof (explicit hypothesis)** | Standard Jacobi equilibrium measure (Saff–Totik, Ch. IV; Pritsker §2) |
 | Endpoint values $U(0) = U(1) = e_{\mathrm{jac}}(u_*)$ | **Hand proof (explicit hypothesis)** | Standard Jacobi equilibrium potential |
-| Continuity on $\mathbb{C}\setminus\{0,1\}$, local harmonicity on $S^c\setminus\{0,1\}$, and limits at $0, 1, \infty$ | **Hand proof (explicit hypotheses)** | Standard Jacobi equilibrium potential |
+| Continuity on $\mathbb{C}\setminus\lbrace 0,1\rbrace $, local harmonicity on $S^c\setminus\lbrace 0,1\rbrace $, and limits at $0, 1, \infty$ | **Hand proof (explicit hypotheses)** | Standard Jacobi equilibrium potential |
 | Potential-to-algebraic bridge `polyScore U Q = -∫ log|Q| dμ` | **Hand proof** | `polyScore` is defined algebraically over complex roots in Lean |
 | Degree upper-bound step $m_i \ge \deg Q_i \implies \sum a_i \deg Q_i \le \alpha$ | **Hand proof (1 line)** | Follows from $a_i \ge 0$ (and $e_{\mathrm{jac}}(u_*) > 0$ preserves the upper bound) |
 | Identification of closed-form $V(u_*)$ with $-\log c_{w_*}$ | **Hand proof** | Jacobi equilibrium density (Pritsker 2005, §2) + Selberg integral evaluation (derived here) |

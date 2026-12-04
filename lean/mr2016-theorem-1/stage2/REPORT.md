@@ -10,10 +10,10 @@ $B=e^b$, $b\ge0$, $U\ge1$, $|u|\le U/2$로 둔다. 실수 로그 변수에서 �
 
 $$
 \begin{split}
- S_b(u)&=\sum_{n\ge1}\Lambda(n)n^{iu}\exp\bigl(-(\log n-b)^2/4\bigr),\\
- K_{b,u}(s)&=\exp((s+iu)^2+b(s+iu)),\\
- D&=(1+\log(U+4))^{3/4}(1+\log(1+\log(U+4)))^3,\qquad d=a/D,\\
- M&=d^{-1}+C(1+\log(U+2))D.
+S_b(u)&=\sum_{n\ge1}\Lambda(n)n^{iu}\exp\bigl(-(\log n-b)^2/4\bigr),\\
+K_{b,u}(s)&=\exp((s+iu)^2+b(s+iu)),\\
+D&=(1+\log(U+4))^{3/4}(1+\log(1+\log(U+4)))^3,\qquad d=a/D,\\
+M&=d^{-1}+C(1+\log(U+2))D.
 \end{split}
 $$
 
@@ -22,9 +22,9 @@ $$
 $$
 \begin{aligned}
 |g S_b(u)-2\pi K_{b,u}(1)|\le {}&
- e^{(1-d)^2+b(1-d)}M\sqrt{\pi}\\
- &+2 e^{4+2b-U^2/4}M(1+d)\\
- &+e^{4+2b-U^2/8}m_2\sqrt{2\pi}.
+e^{(1-d)^2+b(1-d)}M\sqrt{\pi}\\
+&+2 e^{4+2b-U^2/4}M(1+d)\\
+&+e^{4+2b-U^2/8}m_2\sqrt{2\pi}.
 \end{aligned}
 $$
 

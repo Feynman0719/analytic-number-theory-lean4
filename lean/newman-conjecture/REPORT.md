@@ -7,7 +7,7 @@ This directory contains an unconditional Lean 4.36.0 formalization of **Newman's
 ## Headline Theorems (`NewmanMain.lean`)
 
 - `Newman.infinitely_many_nonreal_zeros`: For every $\varepsilon > 0$ and $R > 0$, there exists $z \in \mathbb{C}$ with $\lVert z \rVert > R$, $\operatorname{Im} z \neq 0$, and $H(-\varepsilon, z) = 0$.
-- `Newman.nonreal_zero_set_infinite`: For every $\varepsilon > 0$, the set $\{z \in \mathbb{C} : \operatorname{Im} z \neq 0 \land H(-\varepsilon, z) = 0\}$ is infinite.
+- `Newman.nonreal_zero_set_infinite`: For every $\varepsilon > 0$, the set $\lbrace z \in \mathbb{C} : \operatorname{Im} z \neq 0 \land H(-\varepsilon, z) = 0\rbrace $ is infinite.
 - `Newman.realZeroTimes_nonnegative`: For every $t \in \mathbb{R}$, if all zeros of $H(t, \cdot)$ are real, then $t \ge 0$.
 - `Newman.threshold_nonnegative` / `Newman.newman_conjecture`: If $\Lambda < t \implies t \in \mathrm{realZeroTimes}$, then $\Lambda \ge 0$; hence $0 \le \inf(\mathrm{realZeroTimes})$. *(The non-vacuous content lives in `realZeroTimes_nonnegative` and `infinitely_many_nonreal_zeros`.)*
 

@@ -9,7 +9,7 @@
 
 | 정리 | 핵심 Lean 선언 | 진술 요약 | Lean 줄 수 | 경로 |
 |---|---|---|---:|---|
-| **Matomäki–Radziwiłł (2016, *Annals*) 정리 1** | `MR2016.theorem_1` | $\exists C>1\ \forall f, X, h, \delta:\ \lvert\{x \in [X,2X] : D(x) > \delta + 20000\frac{\log\log h}{\log h}\}\rvert \le CX\bigl(\frac{(\log h)^{1/3}}{\delta^2 h^{\delta/25}} + \frac{1}{\delta^2(\log X)^{1/50}}\bigr)$ | 12,858 | [`lean/mr2016-theorem-1/`](./lean/mr2016-theorem-1/) |
+| **Matomäki–Radziwiłł (2016, *Annals*) 정리 1** | `MR2016.theorem_1` | $\exists C>1\ \forall f, X, h, \delta:\ \lvert\lbrace x \in [X,2X] : D(x) > \delta + 20000\frac{\log\log h}{\log h}\rbrace \rvert \le CX\bigl(\frac{(\log h)^{1/3}}{\delta^2 h^{\delta/25}} + \frac{1}{\delta^2(\log X)^{1/50}}\bigr)$ | 12,858 | [`lean/mr2016-theorem-1/`](./lean/mr2016-theorem-1/) |
 | **Newman 추측 $\Lambda \ge 0$** (Rodgers–Tao 2020 / Dobner 2020) | `Newman.realZeroTimes_nonnegative`, `Newman.infinitely_many_nonreal_zeros` | 모든 $t < 0$에서 $H(t, z)$는 무한히 많은 비실근을 가짐(ODE 없는 증명; 2026-12 기준 Mathlib/PNT+/SALT 내 선행 형식화 미확인) | 2,759 | [`lean/newman-conjecture/`](./lean/newman-conjecture/) |
 | **Levinson $\kappa > 1/3$** (Young 2010) | `Levinson.proportion_gt_one_third` | $\frac{1}{3} < \liminf_{T\to\infty} N_0(T)/N(T)$ (중복도 포함, Young 이동 모멘트) | 11,001 | [`lean/levinson-one-third/`](./lean/levinson-one-third/) |
 | **Ingham 영점 밀도** | `control_ingham_density` | $\frac{1}{2} \le \sigma \le 1, T \ge 2$에서 $N(\sigma, T) \ll T^{3(1-\sigma)/(2-\sigma)}(\log T)^5$ ($\zeta(\frac{1}{2}+it)$ 4차 모멘트 포함) | 8,617 | [`lean/ingham-zero-density/`](./lean/ingham-zero-density/) |

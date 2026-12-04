@@ -20,10 +20,12 @@ Young의 보조정리 4·5와 §6의 첫 번째 등고선 이동을 증명했다
 - $w$의 지지는 $[T/4,2T]$ 안에 있고 $\Delta=T/\log T$이다. `Window T W j w`는 매끄러움과 $0\le r\le j$에서 $\lVert w^{(r)}\rVert_\infty\le W\Delta^{-r}$를 요구한다. 원하는 오차 차수마다 유한한 $j=j(A,\theta)$를 선택한다. `twisted_diagonal`의 명시적 이동 분리 조건은 $12/T\le |q|$로, 위 로그 척도 조건에서 충분히 큰 $T$에 성립한다.
 - 비대각에서 $2\sqrt{hkmn}\,|\log(hm/kn)|\ge1$이다. $2r$회 부분적분과 $\Re s=r+3$으로의 오른쪽 이동을 함께 사용하면 항별 상계에서 $m^{-2}n^{-2}$를 남길 수 있다. 높이 지수의 감소량이 $r(1-2\theta)$라서 임의의 고정 $A$를 흡수한다.
 - $a=1/2+\alpha,\ b=1/2+\beta,\ U=d+iy,\ V=d+iz$로 두면 초기선의 제타 비는
-  $$
-  \frac{\zeta(1+U+V)\,\zeta(1+q+2s)}
-       {\zeta(1+\alpha+U+s)\,\zeta(1+\beta+V+s)}.
-  $$
+
+$$
+\frac{\zeta(1+U+V)\,\zeta(1+q+2s)}
+{\zeta(1+\alpha+U+s)\,\zeta(1+\beta+V+s)}.
+$$
+
   $e^{s^2}(1-4s^2/q^2)\zeta(1+q+2s)$를 $s=-q/2$에서 해석적으로 연장한다. `cancelled_agrees`는 극 밖에서 원식과의 일치를 증명한다. `diagonal_shift`는 초기선과 유수의 차이가 왼쪽 수직선 적분이라는 등식을 준다. $d=1/16,\ \ell=-d+2\nu$를 택해 $\Re s=2$에서 $\ell$로 옮긴다. $M^{2d}$, 적분 길이 $O(T)$, 이동 분리에 따른 $|q|^{-2}$ 손실을 모두 포함한 절약이 $\nu$다.
 - 코드의 $i,j\ge0$는 로그 차수 $i+1,j+1$을 뜻한다. `cutCoeff`에는 $\mu(h)h^{-1/2}{\bf1}_{h\le M}(\log(M/h))^{j+1}$이 들어간다. `logKernel`에는 대응하는 계승과 $1/(2\pi)$가 포함된다. 쌍대항은 $(\alpha,\beta)\mapsto(-\beta,-\alpha)$로 보내고 $X_{\alpha,\beta,t}$를 $t$ 적분 안에 유지했다. 각 정리는 고정한 $\theta$에 대해 적용한다.
 - $q=0$으로의 정칙 연장, 두 Perron 변수에서의 보조정리 7 및 보조정리 3의 $O(T/\log T)$ 결론은 Stage 2B에 남는다.

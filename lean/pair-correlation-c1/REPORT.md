@@ -23,9 +23,9 @@ $$
   - Reuses Cheolmin Kim's Apache-2.0 Lean 4 formalization (`W10CGLWitness.normalized_witness`; see [`NOTICE`](./NOTICE) and [`notices/`](./notices/)) of the degree-40 numerical witness of Chirre–Gonçalves–de Laat (2020) and the rigorous upper endpoint `1.3208` of Carneiro–Milinovich–Ramos (2023) on the exact same `Admissible` class.
   - Proves unconditionally that the single-EP1 method ceiling satisfies
 
-    $$
-    2 - C_1 \;\le\; \frac{19132495164601}{28160000000000} \;<\; 0.679420993062.
-    $$
+$$
+2 - C_1 \;\le\; \frac{19132495164601}{28160000000000} \;<\; 0.679420993062.
+$$
 
 ### 2. Layer 2 — RH-Conditional Simple-Zeros Transfer (`PairCorrelation.RH_simple`)
 

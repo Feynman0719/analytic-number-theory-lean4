@@ -15,7 +15,7 @@ $$
 (both sums include both endpoints via `Finset.Icc`, defined in `final/MR5Definitions.lean`), the number of exceptional starting points satisfies
 
 $$
-\left|\left\{ x \in \mathbb{Z} \cap [X, 2X] : D(x) > \delta + 20000\,\frac{\log\log h}{\log h} \right\}\right| \;\le\; C X \left(\frac{(\log h)^{1/3}}{\delta^2 h^{\delta/25}} + \frac{1}{\delta^2 (\log X)^{1/50}}\right).
+\left|\left\lbrace  x \in \mathbb{Z} \cap [X, 2X] : D(x) > \delta + 20000\,\frac{\log\log h}{\log h} \right\rbrace \right| \;\le\; C X \left(\frac{(\log h)^{1/3}}{\delta^2 h^{\delta/25}} + \frac{1}{\delta^2 (\log X)^{1/50}}\right).
 $$
 
 The single absolute constant $C > 1$ applies uniformly to all $f, X, h, \delta$.

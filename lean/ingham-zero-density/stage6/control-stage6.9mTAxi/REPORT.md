@@ -13,11 +13,13 @@
 $q(\sigma)=3(1-\sigma)/(2-\sigma)$, $\ell=\log T$라 하자. $K=\lceil T\rceil,\ X=K-1,\ \delta=1,\ a=\sigma-1/\ell$을 ⑤의 `Stage6Check.rectangle_count`에 대입했다. $T\le K<T+1,\ \log K\ge\log 8>2$이므로 오른쪽 보간선은 $1+1/\log K\le3/2$이다. 직사각형 조건과 $0<e<\min(1,1/\ell)$가 동시에 성립하는 이동을 골랐다. $\sigma\ge 1/2+2/\ell$이면 $x=a-e\ge1/2$이고, 왼쪽 계수식의 간격은 $\sigma-x\ge1/\ell$이다.
 
 왼쪽·오른쪽 모멘트 예산은 각각 $DT\ell^2,D\ell^2$ 이하이다. $\beta=1+1/\log K$일 때 왼쪽 예산의 보간 지수 $u$는
+
 $$
 u=\frac{3(\beta-x)}{3\beta-1-x}
 \le q(\sigma)+\frac9\ell,\qquad
 T^u\le\exp(9)\,T^{q(\sigma)}.
 $$
+
 이 부등식은 $\sigma\le1$에서 사용한다. 두 예산의 지수 합은 1이므로 모멘트에서 $\ell^2$가 남고, $\sigma-x$로 나눌 때 $\ell$ 한 개가 더 생긴다. 경계 오차 $O(\ell)$까지 포함한 결과가 `interior`다. $\sigma>1$에서 영점집합이 빈 것까지 합친 형태는 `interior_all_sigma`이다. [내부 증명](Interior.lean) · [지수와 경계 오차](Powers.lean) · [범위 합성](Closure.lean)
 
 ## 임계선과 작은 높이

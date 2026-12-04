@@ -25,14 +25,14 @@ Under `RiemannHypothesis` and the explicit literature interface `PrimeTail.RHPri
 
 - **Uniform Large Prime-Gap Tail (`PrimeTail.uniform_tail`)**: For all real $x \ge 2$ and $N > 0$,
 
-  $$
-  \sum_{\substack{x \le p_n \le 2x \\ d_n \ge N}} d_n \;<\; \frac{24\,x(\log x)^2}{N},
-  $$
+$$
+\sum_{x \le p_n \le 2x,\; d_n \ge N} d_n \;<\; \frac{24\,x(\log x)^2}{N},
+$$
 
-  improving the constant **163** in Erdős et al. Theorem 1.8 to **24** (an **85.3% reduction**). The range $2 \le x \le 10^4$ is proved directly in Lean via a verified finite prime chain (`TailSmall.lean`); for $x > 10^{18}$, the $(x/y)^2$ Haar-weight substitution $u = \log(y/x)$ cancels the $y$-dependence in the zero-sum amplitude and connects directly to the certified Fourier bound $M \le 7.44969616587$.
+  improving the unoptimized constant **163** in Erdős et al. Theorem 1.8 to **24**. The range $2 \le x \le 10^4$ is proved directly in Lean via a verified finite prime chain (`TailSmall.lean`); for $x > 10^{18}$, the $(x/y)^2$ Haar-weight substitution $u = \log(y/x)$ cancels the $y$-dependence in the zero-sum amplitude and connects directly to the certified Fourier bound $M \le 7.44969616587$.
 - **Prime-Gap Second Moment (`PrimeTail.second_moment_limsup`, `PrimeTail.second_moment_lt`)**:
 
-  $$
-  \limsup_{X \to \infty} \frac{1}{X(\log X)^3} \sum_{p_n \le X} (p_{n+1} - p_n)^2 \;\le\; 4.5395 \;<\; 4.54.
-  $$
+$$
+\limsup_{X \to \infty} \frac{1}{X(\log X)^3} \sum_{p_n \le X} (p_{n+1} - p_n)^2 \;\le\; 4.5395 \;<\; 4.54.
+$$
 

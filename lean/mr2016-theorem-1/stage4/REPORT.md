@@ -10,8 +10,8 @@ $L=\log X$, $T_0=L^{1/15}$로 둔다. $\mathcal S_X$는 $X\le n\le 2X$에서 모
 
 $$
 \int_{T_0}^T |F(1+it)|^2\,dt
- \le C_\eta\left(1+\frac{TQ_1}{X}\right)
- \left(\frac{(\log Q_1)^{1/3}}{P_1^{1/6-\eta}}+L^{-1/50}\right).
+\le C_\eta\left(1+\frac{TQ_1}{X}\right)
+\left(\frac{(\log Q_1)^{1/3}}{P_1^{1/6-\eta}}+L^{-1/50}\right).
 $$
 
 $0<\eta<1/6$을 고정하면 $C_\eta>0$와 $X$의 하한을 먼저 택한다. 그 뒤 구간열, $J$, 실수값 곱셈적 함수 $f$, 모든 높이 $T\ge0$에 동시에 적용된다. 최종 타입의 함수 가정은 양의 정수에서 $|f(n)|\le1$과 서로소 양의 정수에서의 곱셈성이다. $f(0)$은 자유이며 영함수도 포함한다. [Annals §2 p. 1020](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=6) · [§8 p. 1037](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=23)
@@ -32,10 +32,12 @@ $Y_1=1$에서 나눗셈을 Lean의 전체 함수로 그대로 계산하면 $\ell
 ## 두 입력이 만나는 곳
 
 1. **혼합 평균제곱.** $Q^k A$의 $n$번째 계수를 순서 있는 소수 $k$개와 남은 인자의 곱으로 전개한다. 소수 구간에서 $n$을 나누는 서로 다른 소수의 개수가 $d(n)$이면 가능한 순서열은 $d(n)^k$개 이하이다. $d^k\le k!\,3^d$와
-   $$
-   \sum_{\substack{n\in S\\n\ge X}}\frac{9^{d(n)}}{n^2}
-   \le \frac{2}{X}\prod_{p\in[Y_1,2Y_1]}\left(1+\frac{8}{p}\right)\le\frac{2e^{16}}{X}
-   $$
+
+$$
+\sum_{n\in S,\; n\ge X}\frac{9^{d(n)}}{n^2}
+\le \frac{2}{X}\prod_{p\in[Y_1,2Y_1]}\left(1+\frac{8}{p}\right)\le\frac{2e^{16}}{X}
+$$
+
    를 유한집합에서 증명하고 Dirichlet 다항식의 평균값 정리를 적용했다. 이로써 원문의 Shiu 인용을 대체하고 $(k!)^2$와 정확한 길이 비 $Y_1^k/Y_2$를 보존한다. [계수 전개](MR4Convolution.lean) · [약수 꼬리](MR4Divisors.lean) · [혼합 평균값](MR4MixedMean.lean)
 2. **정규 주파수.** 첫 구간은 기하급수를 합산한다. $j\ge2$에서는 현재 구간의 소수 다항식이 작고 앞 구간의 어떤 소수 다항식이 크다는 조건에 §6의 혼합 평균값을 쓴다. Ramaré 항등식에서 소수 제곱 인자와 곱 $mp$의 양 끝 오차를 포함시켰다. 구간별 오차를 $j^{-2}$로 합산하여 $J$에 균등한 상수를 얻었다. [Ramaré 분해 오차](MR4Decomposition.lean) · [첫 구간](MR4First.lean) · [§8.2](MR4RegularMain.lean) · [구간 합산](MR4Window.lean)
 3. **예외 주파수.** 큰 소수합 부분에서는 3단계 Lemma 3을 증명한 가중합 상계 **weighted_saving**을 체 조건이 달린 여인자 다항식에 적용했다. 포함배제에서 생기는 $2^J$와 소수합의 이산 평균제곱을 함께 제어한다. 작은 소수합 부분에는 $(\log X)^{-100}$, 마지막 구간의 큰 값 표본 수 상계, Track A의 지수합 정리에서 유도한 정수 다항식 이산 평균제곱을 썼다. 그 결과 두 부분 모두에서 보조 소수 구간을 나누는 비용까지 지불하고 $L^{-1/50}$가 남는다. [가중합](MR4SieveMask.lean) · [큰 값](MR4LargeValues.lean) · [작은 값](MR4SmallValues.lean) · [정수 다항식 평균](MR4IntegerMean.lean)

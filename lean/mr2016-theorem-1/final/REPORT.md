@@ -17,7 +17,7 @@ $$
 
 $$
 CX\left(\frac{(\log h)^{1/3}}{\delta^2 h^{\delta/25}}+
-         \frac{1}{\delta^2(\log X)^{1/50}}\right).
+\frac{1}{\delta^2(\log X)^{1/50}}\right).
 $$
 
 | 원문 (pp. 1015–1016) | Lean에서 확인한 내용 |
