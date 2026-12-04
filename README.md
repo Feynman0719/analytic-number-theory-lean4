@@ -15,7 +15,31 @@ This repository organizes Lean 4 formalizations, quantitative improvements, and 
 
 ## Category A — New Results (Open Problems & Explicit Improvements)
 
-### 1. Two-Sided Unconditional Fourier Extremal Bounds for $1/\mathcal{C}^+(4)$ & RH Short-Interval Primes
+### 1. Two-Sided Unconditional CMQR Fourier Extremal Records for GRH Non-Residues & Least Primes in AP
+- **Status**: **100% Unconditional Lean 4 + `nanoda_bin` two-sided theorems (zero external inputs for $D(k)$) + GRH-conditional arithmetic bridge (explicit interfaces) · Publication priority unconfirmed**
+- **Directory**: [`lean/cmqr-extremal-series/`](./lean/cmqr-extremal-series/) ([`REPORT.md`](./lean/cmqr-extremal-series/REPORT.md))
+- **Mathematical Statement**:
+  - **Unconditional two-sided bounds** over the full CMQR $L^1$ space (`CMQR.Admissible`, no support/evenness restrictions), strictly improving **both** primal and dual endpoints of Carneiro–Milinovich–Quesada-Herrera–Ramos (2024, `arXiv:2404.08380`, Theorem 5) across four parameters:
+    - **Cubic non-residue ($k=1/2$, `CMQR.D_half_two_sided`)**: $0.6624 < D(1/2) < 0.664360599$ (width $0.001961$; primal $-0.006270$, dual $+0.002277$).
+    - **Least prime in arithmetic progressions ($k=3$, `CMQR.D_three_two_sided`)**: $0.886431 < D(3) < 0.886591$ (width **$0.000160$**; primal $-0.002030$, dual $+0.000451$).
+    - **Quartic & quintic non-residues ($k=1/3, 1/4$, `CMQR.D_third_two_sided`, `CMQR.D_quarter_two_sided`)**: $0.605844 < D(1/3) < 0.609480801$ and $0.568770 < D(1/4) < 0.572409190$.
+  - **GRH-conditional arithmetic consequences** (`CMQR.cubicNonresidue`, `CMQR.leastPrimeSeries`, `CMQR.quarticNonresidue`, `CMQR.quinticNonresidue`): Under explicit CMQR Theorems 3 & 6 interfaces (`GRHExplicitInput`, `APExplicitInput`, `Order4ExplicitInput`, `Order5ExplicitInput`), yields $\limsup n_\chi/(\log q)^2 < 0.664360599$ (order 3), $< 0.609480801$ (order 4), $< 0.572409190$ (order 5), and $\limsup p(a,q)/(\varphi(q)\log q)^2 < 0.886591$.
+- **Exact Lean 4 + `nanoda_bin` Scope**:
+  - **84 Lean 4 modules** (46 in `half/`, 38 incremental in `series/`) compiled with `-DwarningAsError=true -DautoImplicit=false`, 0 forbidden constructs, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`.
+  - `half/` (**52,551 / 52,271 decls, 0 `nanoda_bin` errors**, 143 public theorems), `series/` (**52,866 decls, 0 `nanoda_bin` errors**, 146 public theorems).
+
+### 2. Global Dual Lower Bound & Two-Sided Theorem for the RH Simple-Zeros Pair Correlation Constant $C_1$
+- **Status**: **100% Unconditional Lean 4 + `nanoda_bin` two-sided theorem (zero external inputs for $C_1$) + RH-conditional transfer (explicit `MontgomeryInput`) · Publication priority unconfirmed**
+- **Directory**: [`lean/pair-correlation-c1/`](./lean/pair-correlation-c1/) ([`REPORT.md`](./lean/pair-correlation-c1/REPORT.md))
+- **Mathematical Statement**:
+  - **Unconditional two-sided bound** (`PairCorrelation.C1_two_sided`) over the full real admissible class $\mathcal{A}_1$ (`W10EPDensity.Admissible`, no extra smoothness/support assumptions):
+    $$\frac{37187504835399}{28160000000000} \;\le\; C_1 \;<\; \frac{13208}{10000} \qquad (1.3205790069\ldots \le C_1 < 1.3208).$$
+    Improves Kim's global dual lower bound (`1.3200964896831`) by $+0.000482517$, reducing the two-sided width by **68.6%** (to $< 0.0002210$), and certifies unconditionally the single-test-function EP1 ceiling `PairCorrelation.method_ceiling` ($2 - C_1 < 0.679420993062$).
+  - **RH-conditional transfer** (`PairCorrelation.RH_simple`): Proves $2N(T)-N^*(T)\le N_s(T)$ for actual `riemannZeta` zero multiplicities and derives $m_1 \ge 2 - C_1 > 0.6792$ under explicit `RiemannHypothesis` and `RiemannHypothesis → MontgomeryInput`.
+- **Exact Lean 4 + `nanoda_bin` Scope**:
+  - **232 Lean 4 modules** (`src/`) compiled with `-DwarningAsError=true -DautoImplicit=false`, 0 forbidden constructs, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`, **60,296 decls, 0 `nanoda_bin` errors** (903 public theorems).
+
+### 3. Two-Sided Unconditional Fourier Extremal Bounds for $1/\mathcal{C}^+(4)$ & RH Short-Interval Primes
 - **Status**: **100% Unconditional Lean 4 + `nanoda_bin` two-sided theorem (zero external inputs for $1/\mathcal{C}^+(4)$) + RH-conditional prime-interval bridge (explicit hypotheses) · Publication priority unconfirmed**
 - **Directory**: [`lean/fourier-extremal-cplus4/`](./lean/fourier-extremal-cplus4/) ([`REPORT.md`](./lean/fourier-extremal-cplus4/REPORT.md))
 - **Mathematical Statement**:
@@ -27,7 +51,7 @@ This repository organizes Lean 4 formalizations, quantitative improvements, and 
   - **289 Lean 4 modules** (83 in `upper/`, 206 in `dual/`) compiled with `-DwarningAsError=true -DautoImplicit=false`, 0 forbidden constructs, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`.
   - `upper/` (**59,518 decls, 0 `nanoda_bin` errors**, 557 public theorems), `dual/` (**88,548 decls, 0 `nanoda_bin` errors**, 241 public theorems).
 
-### 2. Optimal Short-Interval Cubefree Theorem & Large-$x$ Threshold Improvements (Kumchev et al. Theorems 2 & 3)
+### 4. Optimal Short-Interval Cubefree Theorem & Large-$x$ Threshold Improvements (Kumchev et al. Theorems 2 & 3)
 - **Status**: **100% Unconditional Lean 4 + `nanoda_bin` formalization (zero unformalized inputs) · Publication priority unconfirmed**
 - **Directory**: [`lean/cubefree-short-intervals/`](./lean/cubefree-short-intervals/) ([`REPORT.md`](./lean/cubefree-short-intervals/REPORT.md))
 - **Mathematical Statement**:
@@ -39,7 +63,7 @@ This repository organizes Lean 4 formalizations, quantitative improvements, and 
   - **148 Lean 4 modules** compiled with `-DwarningAsError=true -DautoImplicit=false`, 0 forbidden constructs, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`.
   - `OptimalCubefree` (**52,293 decls, 0 `nanoda_bin` errors**), `ImprovedCubefree` / `TailCases` (**47,482 decls, 0 `nanoda_bin` errors**).
 
-### 3. Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
+### 5. Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
 - **Status**: **Hand proof complete · Partial Lean 4 + `nanoda_bin` formalization (analytic inputs explicit) · Publication priority unconfirmed**
 - **Directory**: [`lean/pritsker-problem-1-4/`](./lean/pritsker-problem-1-4/) ([`REPORT.md`](./lean/pritsker-problem-1-4/REPORT.md))
 - **Mathematical Statement**: For all integer polynomial-type weights $w(x) = \prod_{i=1}^k |Q_i(x)|^{a_i}$ on $[0,1]$ ($0 \ne Q_i \in \mathbb{Z}[x]$, $\deg Q_i \le m_i$, $a_i > 0$, $\alpha = \sum a_i m_i$) and weighted capacity $c_w = \exp(-V_w)$,

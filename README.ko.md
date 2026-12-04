@@ -15,7 +15,31 @@
 
 ## A. 새 증명 및 정량 개선
 
-### 1. 푸리에 극값 상수 $1/\mathcal{C}^+(4)$ 완전 무조건 양면 정리 및 RH 조건부 짧은 구간 소수
+### 1. GRH 최소 비잉여·등차수열 최소 소수 CMQR 푸리에 극값 시리즈 양면 신기록
+- **상태**: **100% 무조건 Lean 4 + `nanoda_bin` 양면 완증($D(k)$ 외부 가정 0건) + GRH 조건부 산술 연결(명시적 인터페이스) · 출판 우선성 미확정**
+- **경로**: [`lean/cmqr-extremal-series/`](./lean/cmqr-extremal-series/) ([`REPORT.md`](./lean/cmqr-extremal-series/REPORT.md))
+- **수학적 명제**:
+  - **무조건 양면 부등식**: 전체 CMQR $L^1$ 공간(`CMQR.Admissible`, 지지·짝성 제한 없음)에서 Carneiro–Milinovich–Quesada-Herrera–Ramos (2024, `arXiv:2404.08380`, 정리 5)의 **프라이멀·쌍대 양 끝을 4개 매개변수 모두 동시 개선**:
+    - **위수 3 비잉여 ($k=1/2$, `CMQR.D_half_two_sided`)**: $0.6624 < D(1/2) < 0.664360599$ (폭 $0.001961$; 프라이멀 $-0.006270$·쌍대 $+0.002277$).
+    - **등차수열 최소 소수 ($k=3$, `CMQR.D_three_two_sided`)**: $0.886431 < D(3) < 0.886591$ (폭 **$0.000160$**; 프라이멀 $-0.002030$·쌍대 $+0.000451$).
+    - **위수 4·5 비잉여 ($k=1/3, 1/4$, `CMQR.D_third_two_sided`, `CMQR.D_quarter_two_sided`)**: $0.605844 < D(1/3) < 0.609480801$, $0.568770 < D(1/4) < 0.572409190$.
+  - **GRH 조건부 산술 귀결** (`CMQR.cubicNonresidue`, `CMQR.leastPrimeSeries`, `CMQR.quarticNonresidue`, `CMQR.quinticNonresidue`): 명시적 인터페이스(`GRHExplicitInput`, `APExplicitInput`, `Order4ExplicitInput`, `Order5ExplicitInput`) 하에서 위수 3·4·5 최소 비잉여 $\limsup n_\chi/(\log q)^2 < 0.664360599,\ 0.609480801,\ 0.572409190$ 및 등차수열 최소 소수 $\limsup p(a,q)/(\varphi(q)\log q)^2 < 0.886591$.
+- **Lean 4 + `nanoda_bin` 인증 범위**:
+  - **84개 Lean 4 모듈**(`half/` 46개, `series/` 38개) `-DwarningAsError=true -DautoImplicit=false` 컴파일, 금지 구문 0건, 표준 3대 공리 전용.
+  - `half/` (**52,551 / 52,271 decls, `nanoda_bin` 오류 0**, 143공개정리), `series/` (**52,866 decls, `nanoda_bin` 오류 0**, 146공개정리).
+
+### 2. RH 단순 영점 쌍상관 상수 $C_1$ 전역 쌍대 하계 개선 및 양면 정리
+- **상태**: **100% 무조건 Lean 4 + `nanoda_bin` 양면 완증($C_1$ 외부 가정 0건) + RH 조건부 연결(명시적 `MontgomeryInput`) · 출판 우선성 미확정**
+- **경로**: [`lean/pair-correlation-c1/`](./lean/pair-correlation-c1/) ([`REPORT.md`](./lean/pair-correlation-c1/REPORT.md))
+- **수학적 명제**:
+  - **무조건 양면 부등식** (`PairCorrelation.C1_two_sided`): 전체 허용 공간 $\mathcal{A}_1$ (`W10EPDensity.Admissible`, 추가 평활성·지지 가정 없음)에서
+    $$\frac{37187504835399}{28160000000000} \;\le\; C_1 \;<\; \frac{13208}{10000} \qquad (1.3205790069\ldots \le C_1 < 1.3208).$$
+    기존 Kim 전역 쌍대 하계(`1.3200964896831`) 대비 $+0.000482517$ 개선해 양면 폭을 **68.6% 축소**($<0.0002210$)했고, 단일 EP1 방법의 천장 `PairCorrelation.method_ceiling` ($2-C_1 < 0.679420993062$)을 무조건 완증.
+  - **RH 조건부 연결** (`PairCorrelation.RH_simple`): 실제 `riemannZeta` 영점 중복도 기반 $2N(T)-N^*(T)\le N_s(T)$ 및 명시적 `MontgomeryInput` 하 $m_1 \ge 2-C_1 > 0.6792$ 완증.
+- **Lean 4 + `nanoda_bin` 인증 범위**:
+  - **232개 Lean 4 모듈**(`src/`) `-DwarningAsError=true -DautoImplicit=false` 컴파일, 금지 구문 0건, 표준 3대 공리 전용, **60,296 decls, `nanoda_bin` 오류 0** (903공개정리).
+
+### 3. 푸리에 극값 상수 $1/\mathcal{C}^+(4)$ 완전 무조건 양면 정리 및 RH 조건부 짧은 구간 소수
 - **상태**: **100% 무조건 Lean 4 + `nanoda_bin` 양면 완증($1/\mathcal{C}^+(4)$ 외부 가정 0건) + RH 조건부 소수 구간 연결(명시적 가설) · 출판 우선성 미확정**
 - **경로**: [`lean/fourier-extremal-cplus4/`](./lean/fourier-extremal-cplus4/) ([`REPORT.md`](./lean/fourier-extremal-cplus4/REPORT.md))
 - **수학적 명제**:
@@ -27,7 +51,7 @@
   - **289개 Lean 4 모듈**(`upper/` 83개, `dual/` 206개) `-DwarningAsError=true -DautoImplicit=false` 컴파일, 금지 구문 0건, 표준 3대 공리 전용.
   - `upper/` (**59,518 decls, `nanoda_bin` 오류 0**, 557공개정리), `dual/` (**88,548 decls, `nanoda_bin` 오류 0**, 241공개정리).
 
-### 2. 세제곱자유 정수 최적 단구간 정리 및 큰 $x$ 상수 개선 (Kumchev 외 정리 2·3)
+### 4. 세제곱자유 정수 최적 단구간 정리 및 큰 $x$ 상수 개선 (Kumchev 외 정리 2·3)
 - **상태**: **100% 무조건 Lean 4 + `nanoda_bin` 완증(미형식화 입력 0건) · 출판 우선성 미확정**
 - **경로**: [`lean/cubefree-short-intervals/`](./lean/cubefree-short-intervals/) ([`REPORT.md`](./lean/cubefree-short-intervals/REPORT.md))
 - **수학적 명제**:
@@ -39,7 +63,7 @@
   - **148개 Lean 4 모듈** `-DwarningAsError=true -DautoImplicit=false` 컴파일, 금지 구문 0건, 표준 3대 공리 전용.
   - `OptimalCubefree` (**52,293 decls, `nanoda_bin` 오류 0**), `ImprovedCubefree` / `TailCases` (**47,482 decls, `nanoda_bin` 오류 0**).
 
-### 3. Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
+### 5. Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
 - **상태**: **손증명 완료 · 부분 Lean 4 + `nanoda_bin` 형식화(해석적 입력 명시) · 출판 우선성 미확정**
 - **경로**: [`lean/pritsker-problem-1-4/`](./lean/pritsker-problem-1-4/) ([`REPORT.md`](./lean/pritsker-problem-1-4/REPORT.md))
 - **수학적 명제**: $[0,1]$ 위의 모든 정수 다항식형 가중치 $w(x) = \prod_{i=1}^k |Q_i(x)|^{a_i}$ ($0 \ne Q_i \in \mathbb{Z}[x]$, $\deg Q_i \le m_i$, $a_i > 0$, $\alpha = \sum a_i m_i$)와 가중 용량 $c_w = \exp(-V_w)$에 대해
