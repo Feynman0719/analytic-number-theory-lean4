@@ -22,14 +22,12 @@ $$
 1. `정의`에서 두 구간의 합과 예외집합을 확인할 수 있다.
 2. `최종 정리`의 `MR2016.theorem_1`이 모든 범위를 합친다. `긴 구간`에서는 누적합에 공통인 평균을 찾아 양 끝점에서 빼고, `짧은 구간`에서는 소인수 조건을 만족하는 정수에 대한 평균제곱과 이 조건에서 빠진 정수의 개수를 결합한다.
 3. `증명 해설 및 원문 대조`에 핵심 부등식과 각 Lean 파일이 연결되어 있다. `타입과 공리` 및 `독립 커널 로그`가 본정리 단독 검사 결과다. nanoda가 의존 선언 82,089개를 검사했다. 표준 공리는 propext, Classical.choice, Quot.sound이며 미증명 가설은 없다.
-4. 1단계의 TargetDraft.lean은 명제 대조용 초안이다. 완성된 증명의 진입점은 위의 MR2016TheoremOne.lean이다. Mac의 Finder에서 숨김 폴더 .runs를 보려면 Command–Shift–마침표를 누른다.
+4. 완성된 증명의 진입점은 `final/MR2016TheoremOne.lean`의 `MR2016.theorem_1`이다.
 
 ## 재검증
 
-압축을 푼 폴더에서 아래 명령을 실행한다. 원래 검증 환경은 macOS arm64, Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842이다. 동일한 Lean 및 빌드된 Mathlib 환경, leanexport, nanoda_bin, python3, git, shasum, rg가 필요하다. MATHLIB_PACKAGES에는 해당 Mathlib 체크아웃을 포함하는 Lake packages 디렉터리를 지정한다. lean, leanexport, nanoda_bin은 PATH에서 실행할 수 있어야 한다.
+저장소 루트에서 아래 명령으로 의존성(`ingham`, `short-interval-primes`) 포함 전체 재빌드 및 `#print axioms` 검사를 실행할 수 있으며, GitHub Actions CI 산출물에서도 검증 로그를 확인할 수 있다.
 
 ```sh
-sh .runs/mr2016-final.Zqfjgq/verify.sh
+python3 scripts/verify_all.py mr2016
 ```
-
-스크립트는 포함된 앞 단계 캐시를 해시 대조하고 새 폴더에 최종 모듈을 재빌드한 뒤 증명을 내보내 독립 커널을 실행한다. 대용량 NDJSON 내보내기는 이 과정에서 재생성된다. Ingham과 Track A의 기반 소스는 별도의 Ingham-Track-A.zip에 담겨 있다.
