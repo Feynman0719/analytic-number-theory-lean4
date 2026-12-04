@@ -85,7 +85,7 @@ lake exe cache get
 sh scripts/verify_all.sh
 ```
 
-Run `python3 scripts/verify_all.py mr2016` for MR2016 and its dependencies. Repeated runs reuse a build only when its source fingerprint, dependency fingerprints and pinned environment match. The source registry includes 1,336 Lean files, including `Statements.lean` and archived source copies.
+Run `python3 scripts/verify_all.py mr2016` for MR2016 and its dependencies. Repeated runs reuse a build only when its source fingerprint, dependency fingerprints and pinned environment match. The source registry includes 1,337 Lean files, including `Statements.lean` and archived source copies.
 
 ### Independent kernel replay
 

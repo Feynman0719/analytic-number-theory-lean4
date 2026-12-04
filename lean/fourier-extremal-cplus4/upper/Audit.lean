@@ -243,6 +243,8 @@ import ZPoly
 #print axioms SplineGap.massBound39
 #print axioms SplineGap.fractionContinuous
 #print axioms SplineGap.patchCheck
+#print axioms SplineGap.integerAreaBounds_sound
+#print axioms SplineGap.integerPatchCheck
 #print axioms SplineGap.densityPolynomial
 #print axioms SplineGap.profilePolynomial
 #print axioms SplineGap.massRationalIntegral

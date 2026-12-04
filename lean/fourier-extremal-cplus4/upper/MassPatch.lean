@@ -1,5 +1,5 @@
 import RationalCheck
-import AbsCheck
+import IntegerArea
 import GlobalPolys
 open Real MeasureTheory Set
 noncomputable section
@@ -58,22 +58,44 @@ private theorem denSpec (u : ℝ) : zval commonDen u = (1+u^2)^164 := by
   congr 1
   simp [bottomZ,zval]; ring
 
-theorem patchCheck (j : ℕ) (b : Bool) (a : List ℤ) (lo hi : ℚ)
+private theorem patchCheckOfBounds (j : ℕ) (b : Bool) (a : List ℤ) (lo hi : ℚ)
     (err : (zabsSum (residual j (numOf b) commonDen a):ℤ)*10^33 ≤
       precisionZ*sNorm*(48^2+(j:ℤ)^2)^164)
-    (upper : 2*certifyArea (a.map (fun i : ℤ => (i:ℚ))) 33 - qArea (a.map (fun i : ℤ => (i:ℚ))) 0 ≤ hi*precisionZ)
-    (lower : lo*precisionZ ≤ absFloor (a.map (fun i : ℤ => (i:ℚ))) 12) :
+    (upper : absArea (a.map (fun i : ℤ => (i:ℚ))) ≤ ((hi * precisionZ : ℚ) : ℝ))
+    (lower : ((lo * precisionZ : ℚ) : ℝ) ≤ absArea (a.map (fun i : ℤ => (i:ℚ)))) :
     (lo:ℝ)-1/10^33 ≤ patchMass j b ∧ patchMass j b ≤ (hi:ℝ)+1/10^33 := by
   have hp : (0:ℝ)<precisionZ := by norm_num [precisionZ]
   have he := integralApprox (fun v : ℝ => fraction b ((j+v)/48))
     ((fractionContinuous b).comp ((continuous_const.add continuous_id).div_const _)) a
     (ε := 1/10^33) (fun v hv => patchApprox j _ _ a (fraction b)
       (by cases b <;> decide +kernel) (by decide +kernel) (numSpec b) denSpec err hv.1 hv.2)
-  have h₁ := ((absUpper _ 33).trans (by exact_mod_cast upper : _ ≤ ((hi*precisionZ:ℚ):ℝ)))
-  have h₂ := ((show ((lo*precisionZ:ℚ):ℝ) ≤ ((absFloor (a.map (fun i : ℤ => (i:ℚ))) 12):ℝ) by exact_mod_cast lower).trans (floorSound _ _))
-  push_cast at h₁ h₂
+  push_cast at upper lower
   obtain ⟨hl,hu⟩ := he
   constructor
-  · exact (sub_le_sub_right ((le_div_iff₀ hp).2 h₂) _).trans hl
-  · exact hu.trans (add_le_add_left ((div_le_iff₀ hp).2 h₁) _)
+  · exact (sub_le_sub_right ((le_div_iff₀ hp).2 lower) _).trans hl
+  · exact hu.trans (add_le_add_left ((div_le_iff₀ hp).2 upper) _)
+
+theorem patchCheck (j : ℕ) (b : Bool) (a : List ℤ) (lo hi : ℚ)
+    (err : (zabsSum (residual j (numOf b) commonDen a):ℤ)*10^33 ≤
+      precisionZ*sNorm*(48^2+(j:ℤ)^2)^164)
+    (upper : 2*certifyArea (a.map (fun i : ℤ => (i:ℚ))) 33 - qArea (a.map (fun i : ℤ => (i:ℚ))) 0 ≤ hi*precisionZ)
+    (lower : lo*precisionZ ≤ absFloor (a.map (fun i : ℤ => (i:ℚ))) 12) :
+    (lo:ℝ)-1/10^33 ≤ patchMass j b ∧ patchMass j b ≤ (hi:ℝ)+1/10^33 :=
+  patchCheckOfBounds j b a lo hi err
+    ((absUpper _ 33).trans (by exact_mod_cast upper))
+    ((by exact_mod_cast lower :
+      ((lo * precisionZ : ℚ) : ℝ) ≤ (absFloor (a.map (fun i : ℤ => (i:ℚ))) 12 : ℝ)).trans (floorSound _ _))
+
+theorem integerPatchCheck (j : ℕ) (b : Bool) (a : List ℤ) (lo hi : ℚ)
+    (err : (zabsSum (residual j (numOf b) commonDen a):ℤ)*10^33 ≤
+      precisionZ*sNorm*(48^2+(j:ℤ)^2)^164)
+    (upper : (integerAreaBounds a 33).2 ≤ hi * precisionZ)
+    (lower : lo * precisionZ ≤ (integerAreaBounds a 12).1) :
+    (lo:ℝ)-1/10^33 ≤ patchMass j b ∧ patchMass j b ≤ (hi:ℝ)+1/10^33 :=
+  patchCheckOfBounds j b a lo hi err
+    ((integerAreaBounds_sound a 33).2.trans (by exact_mod_cast upper))
+    ((by exact_mod_cast lower :
+      ((lo * precisionZ : ℚ) : ℝ) ≤ ((integerAreaBounds a 12).1 : ℝ)).trans
+        (integerAreaBounds_sound a 12).1)
+
 end SplineGap

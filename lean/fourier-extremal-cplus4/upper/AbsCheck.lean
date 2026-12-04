@@ -30,7 +30,7 @@ def absFloor (p : List ℚ) (d : ℕ) : ℚ :=
 private theorem floorBasic (p : List ℚ) : |(qArea p 0:ℝ)| ≤ absArea p := by
   rw [←signedArea]
   exact intervalIntegral.abs_integral_le_integral_abs (by norm_num)
-private theorem halfAbs (p : List ℚ) : absArea p =
+theorem halfAbs (p : List ℚ) : absArea p =
     (absArea (affine 0 (1/2) p)+absArea (affine (1/2) (1/2) p))/2 := by
   let f := fun x => |peval p x|
   have hc : Continuous f := (pevalContinuous p).abs
