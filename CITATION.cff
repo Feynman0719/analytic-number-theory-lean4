@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "Analytic Number Theory in Lean 4"
+message: "If you reference or reuse formalizations from this repository, please cite it as below."
+type: software
+license: MIT
+repository-code: "https://github.com/Feynman0719/analytic-number-theory-lean4"
+keywords:
+  - lean4
+  - mathlib
+  - formal-verification
+  - analytic-number-theory
+  - riemann-zeta-function
+  - matomaki-radziwill
+  - newman-conjecture
+  - levinson-theorem
+  - ingham-zero-density
+  - fourier-extremal-problems
+abstract: >-
+  AI-assisted Lean 4.36.0 formalizations in analytic number theory, including
+  unconditional proofs of Matomäki–Radziwiłł (2016) Theorem 1, Newman's
+  conjecture (Λ ≥ 0), Levinson's κ > 1/3 theorem, Ingham's zero-density
+  theorem, and two-sided Fourier extremal bounds, independently cross-checked
+  with lean4export and nanoda_bin.
