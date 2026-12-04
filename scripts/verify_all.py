@@ -180,6 +180,8 @@ PROJECTS = [
         "name": "cubefree-short-intervals",
         # The finite cell certificates evaluate powers up to 2^938.
         "lean_options": ["-j", "1", "-Dexponentiation.threshold=2000"],
+        # These roots are flat import directories, even when physically nested.
+        "recursive": False,
         "dirs": [
             ROOT / "lean/cubefree-short-intervals",
             ROOT / "lean/cubefree-short-intervals/continuation",
@@ -304,11 +306,14 @@ def get_base_env() -> tuple[str, str]:
     return lean_bin, os.pathsep.join(filtered)
 
 
-def discover_modules(dirs: list[Path], exclude: set[str]) -> dict[str, Path]:
+def discover_modules(
+    dirs: list[Path], exclude: set[str], *, recursive: bool = True,
+) -> dict[str, Path]:
     """Map Lean module name (e.g. 'Foo' or 'PrimeNumberTheoremAnd.Foo') -> .lean Path."""
     mods: dict[str, Path] = {}
     for d in dirs:
-        for f in sorted(d.rglob("*.lean")):
+        sources = d.rglob("*.lean") if recursive else d.glob("*.lean")
+        for f in sorted(sources):
             rel = f.relative_to(d)
             mod = ".".join(rel.with_suffix("").parts)
             if mod in exclude or f.stem in exclude:
@@ -390,7 +395,7 @@ def compile_project(
     name = proj["name"]
     lean_options = proj.get("lean_options", [])
     out_dir = BUILD_ROOT / name
-    mods = discover_modules(proj["dirs"], proj["exclude"])
+    mods = discover_modules(proj["dirs"], proj["exclude"], recursive=proj.get("recursive", True))
     order = topo_sort(mods)
     dependencies = {dep: builds[dep] for dep in proj["deps"]}
     inputs = json.dumps({

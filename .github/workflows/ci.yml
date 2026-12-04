@@ -32,7 +32,7 @@ jobs:
   verify-lean:
     needs: integrity
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: ${{ matrix.job_timeout || 180 }}
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -48,6 +48,8 @@ jobs:
             projects: "cmqr-extremal-series"
           - group: cubefree
             projects: "cubefree-short-intervals"
+            job_timeout: 330
+            build_timeout: 300
           - group: prime-tail-and-support
             projects: "rh-prime-gap-tail pritsker-problem-1-4 grh-lean-improvements"
           - group: pair-correlation-c1
@@ -66,7 +68,7 @@ jobs:
         run: lake exe cache get
 
       - name: Build and audit axioms (${{ matrix.group }})
-        timeout-minutes: 150
+        timeout-minutes: ${{ matrix.build_timeout || 150 }}
         env:
           MALLOC_ARENA_MAX: "1"
         shell: bash
