@@ -2,7 +2,7 @@
 
 **[신규 파일]** [Theorem 1 증명](MR2016TheoremOne.lean), [정수 예외집합 정의](MR5Definitions.lean), [짧은 구간 증명](MR5ShortTheorem.lean), [긴 구간 증명](MR5LongTheorem.lean), [전체 빌드 순서](modules.txt)  
 **[범위]** 모든 $2\le h\le X$, $\delta>0$와 모든 실수값 1-유계 곱셈적 함수에 대해 원문의 정량적 정수 예외집합 상계를 증명했다. 절대상수 $C$는 $f,X,h,\delta$에 균등하고 $C'=20000$이다.  
-**[재현 명령]** 프로젝트 루트에서 `sh .runs/mr2016-final.Zqfjgq/verify.sh`를 실행하면 새 실행 디렉터리에서 엄격 컴파일, 명제 대조, 두 독립 커널 검사를 수행한다. [환경](lean-version.txt) · [명제 대조](statement.log) · [본정리의 타입과 공리](TheoremOneAudit.log) · [본정리 단독 nanoda](theorem-kernel.log) · [재현 로그](replay.log)
+**[재현 명령]** 프로젝트 루트에서 `sh .runs/mr2016-final.Zqfjgq/verify.sh`를 실행하면 새 실행 디렉터리에서 엄격 컴파일, 명제 대조, 두 독립 커널 검사를 수행한다. [환경](lean-version.txt) · `명제 대조` · `본정리의 타입과 공리` · `본정리 단독 nanoda` · `재현 로그`
 
 ## 명제와 원문 대조
 
@@ -27,7 +27,7 @@ $$
 | 두 합의 양 끝점, 정수 $x$에 대한 예외 | 두 합 모두 닫힌 실수 구간에서 자연수를 센다. $X\ge2$이므로 이 범위의 자연수와 정수는 일치한다. 임계값을 **엄격히 초과**하는 원소를 센다. |
 | $h^{\delta/25}$, $(\log X)^{1/50}$와 $\delta^{-2}$ | 예외집합의 정의 두 개와 본정리 시그니처를 1단계 고정본과 각각 문자열 단위로 대조했다. 증명 재생 시 다시 검사한다. |
 
-[Annals 논문 원문](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf) · [고정한 초안](../mr2016-stage1.okFdnk/TargetDraft.lean) · [추가 곱셈성 관례](MR5CoprimeForm.lean) · [대조 스크립트](check_statement.py) · [문장 대조 기록](statement-audit.jsonl)
+[Annals 논문 원문](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf) · `고정한 초안` · [추가 곱셈성 관례](MR5CoprimeForm.lean) · `대조 스크립트` · `문장 대조 기록`
 
 ## 증명의 연결
 
@@ -38,9 +38,9 @@ $$
 ## 검증
 
 - 컴파일 환경은 Lean 4.36.0과 Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`이다. 모든 신규 증명 파일에 `-DwarningAsError=true`를 적용한다. [버전과 커밋](lean-version.txt) · [소스 해시](SOURCE.sha256) · [앞 단계 입력 해시](DEPENDENCIES.sha256)
-- 본정리 단독 루트에서 nanoda가 **82,089개 의존 선언**을 오류 없이 검사했다. 중간 정리를 함께 지정한 36개 검증 루트에서는 82,093개 선언을 검사했다. 두 수는 각각의 의존 선언 합집합의 크기이다. 허용한 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 완전한 타입과 실제 공리 출력은 원본 Lean 로그에서 확인할 수 있다. [본정리 타입과 공리](TheoremOneAudit.log) · [본정리 단독 커널](theorem-kernel.log) · [전체 검사 루트](roots.txt) · [전체 커널](kernel.log)
-- 정리와 두 정의의 원본 대조를 빌드와 별도로 수행했다. 1단계 초안의 증명 자리는 이번 증명의 의존 경로에 들어가지 않는다. 새 디렉터리 재현은 앞 단계의 해시를 검사한 캐시와 고정 Mathlib을 사용해 이번 실행의 모든 모듈을 다시 빌드한다. [대조 결과](statement.log) · [재현 절차](verify.sh) · [재현 로그](replay.log)
-- 새 폴더에서 51개 Lean 모듈을 재빌드한 뒤 두 커널 검사를 다시 실행했다. 재현 스크립트의 종료 코드는 0이었다. 본정리 단독 내보내기(744,022,927바이트)와 전체 36개 루트 내보내기(744,600,990바이트)는 각각 두 실행에서 바이트 단위로 일치했다. [재현한 본정리 단독 커널 로그](../mr2016-proof-replay.KVb41f/theorem-kernel.log)
+- 본정리 단독 루트에서 nanoda가 **82,089개 의존 선언**을 오류 없이 검사했다. 중간 정리를 함께 지정한 36개 검증 루트에서는 82,093개 선언을 검사했다. 두 수는 각각의 의존 선언 합집합의 크기이다. 허용한 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 완전한 타입과 실제 공리 출력은 원본 Lean 로그에서 확인할 수 있다. `본정리 타입과 공리` · `본정리 단독 커널` · [전체 검사 루트](roots.txt) · `전체 커널`
+- 정리와 두 정의의 원본 대조를 빌드와 별도로 수행했다. 1단계 초안의 증명 자리는 이번 증명의 의존 경로에 들어가지 않는다. 새 디렉터리 재현은 앞 단계의 해시를 검사한 캐시와 고정 Mathlib을 사용해 이번 실행의 모든 모듈을 다시 빌드한다. `대조 결과` · `재현 절차` · `재현 로그`
+- 새 폴더에서 51개 Lean 모듈을 재빌드한 뒤 두 커널 검사를 다시 실행했다. 재현 스크립트의 종료 코드는 0이었다. 본정리 단독 내보내기(744,022,927바이트)와 전체 36개 루트 내보내기(744,600,990바이트)는 각각 두 실행에서 바이트 단위로 일치했다. `재현한 본정리 단독 커널 로그`
 
 ## 기준 8
 

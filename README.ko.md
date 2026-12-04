@@ -26,7 +26,7 @@
 |---|---|---|
 | `short-interval-primes` | **SALT** (`jyh/salt`) & **PNT+** (`PrimeNumberTheoremAnd`) | 공개 선언 481개 중 462개가 SALT의 VK 무영점 영역 및 PNT+ 보조 모듈 기반. |
 | `ingham-zero-density` | **PNT+** (`PrimeNumberTheoremAnd`) | 일부 명시공식·해석 보조정리 활용. |
-| `pair-correlation-c1` | **Kim** (`cheolminkimresearch86/ep1-upper-bound`, `ep1-lower-bound`) | 40차 CGL 프라이멀 증인(`1.3208`)과 주기 측도 근사 프레임워크 재사용; 신규 기여는 전역 쌍대 하계 개선. |
+| `pair-correlation-c1` | **Cheolmin Kim** (`cheolminkimresearch86/ep1-upper-bound`, `ep1-lower-bound`, Apache-2.0) | **Chirre–Gonçalves–de Laat (2020)**의 40차 프라이멀 증인(**Carneiro–Milinovich–Ramos 2023**의 상단 `1.3208`)에 대한 Kim의 Lean 4 형식화와 주기 측도 근사 프레임워크 재사용(Apache-2.0 `LICENSE`/`NOTICE`는 `lean/pair-correlation-c1/notices/`에 보존); 신규 기여는 전역 쌍대 하계 개선. |
 | `grh-lean-improvements` | **`lsernau/grh-lean`** (Apache-2.0) | 상위 저장소 내부 보조정리 인터페이스를 겨냥한 독립 대체·상수 강화. |
 
 ---
@@ -77,7 +77,7 @@
 ### 3. 단순 영점 쌍상관 상수 $C_1$ 전역 쌍대 하계 개선
 - **상태**: **Layer 1: 무조건 ($C_1$) · Layer 2: `RiemannHypothesis → MontgomeryInput` 조건부**
 - **경로**: [`lean/pair-correlation-c1/`](./lean/pair-correlation-c1/) ([`REPORT.md`](./lean/pair-correlation-c1/REPORT.md)) — 232모듈, 60,296 `nanoda_bin` decls (오류 0).
-- **Layer 1 (무조건)**: `PairCorrelation.C1_two_sided`($\frac{37187504835399}{28160000000000} \le C_1 < \frac{13208}{10000}$) 및 단일 방법 천장 `PairCorrelation.method_ceiling`($2-C_1 < 0.679420993062$). 프라이멀 상계는 Kim의 CGL 40차 형식화를 재사용했고, 신규 기여는 전역 쌍대 하계입니다.
+- **Layer 1 (무조건)**: `PairCorrelation.C1_two_sided`($\frac{37187504835399}{28160000000000} \le C_1 < \frac{13208}{10000}$) 및 단일 방법 천장 `PairCorrelation.method_ceiling`($2-C_1 < 0.679420993062$). 프라이멀 상계는 Chirre–Gonçalves–de Laat (2020) 40차 증인과 Carneiro–Milinovich–Ramos (2023) 상단 `1.3208`에 대한 Kim의 Apache-2.0 형식화를 재사용했고, 신규 기여는 전역 쌍대 하계입니다.
 - **Layer 2 (조건부)**: `PairCorrelation.RH_simple`이 `RiemannHypothesis → MontgomeryInput` 하에서 $m_1 \ge 2-C_1 > 0.6792$를 도출합니다.
 
 ### 4. 푸리에 극값 상수 $1/\mathcal{C}^+(4)$ 양면 정리 및 RH 짧은 구간 소수

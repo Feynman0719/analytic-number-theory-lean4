@@ -81,11 +81,11 @@ PROJECTS = [
     {
         "name": "mr2016",
         "dirs": [
-            ROOT / "lean/mr2016-theorem-1/.runs/mr2016-stage1.okFdnk",
-            ROOT / "lean/mr2016-theorem-1/.runs/mr2016-stage2.9SlUDb",
-            ROOT / "lean/mr2016-theorem-1/.runs/mr2016-stage3.XtfJoy",
-            ROOT / "lean/mr2016-theorem-1/.runs/mr2016-stage4.ivQRTH",
-            ROOT / "lean/mr2016-theorem-1/.runs/mr2016-final.Zqfjgq",
+            ROOT / "lean/mr2016-theorem-1/stage1",
+            ROOT / "lean/mr2016-theorem-1/stage2",
+            ROOT / "lean/mr2016-theorem-1/stage3",
+            ROOT / "lean/mr2016-theorem-1/stage4",
+            ROOT / "lean/mr2016-theorem-1/final",
         ],
         "deps": ["short-interval-primes", "ingham"],
         "exclude": {"Audit", "MR5Audit", "TheoremOneAudit"},

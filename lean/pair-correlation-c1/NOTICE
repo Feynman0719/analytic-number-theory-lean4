@@ -1,0 +1,14 @@
+NOTICE — Apache-2.0 Attribution & Modification Summary
+
+This package (`lean/pair-correlation-c1/`) incorporates and builds upon Apache-2.0 licensed Lean 4 modules from:
+- Cheolmin Kim, `ep1-upper-bound` and `ep1-lower-bound` (`https://github.com/cheolminkimresearch86/ep1-upper-bound`, `https://github.com/cheolminkimresearch86/ep1-lower-bound`).
+  Full upstream `LICENSE`, `NOTICE`, and `RIGHTS.md` files are preserved verbatim under `notices/upper/` and `notices/upstream/`.
+
+Mathematical attribution for the primal witness:
+- The degree-40 numerical primal witness is due to A. Chirre, F. Gonçalves, and D. de Laat (2020, IMRN).
+- The rigorous upper endpoint `1.3208` is due to E. Carneiro, M. B. Milinovich, and A. Ramos (2023, arXiv:2310.01913).
+- The Lean 4 formalization of the primal witness (`W8*`, `W10CGL*`) and periodic-measure density framework (`W10Dual*`, `W10EP*`, `W10Grid*`) is due to C. Kim (Apache-2.0).
+
+Modifications and new additions in this package:
+- New global dual witness (`p = 22, s = 64, n = 1408`) and kernel verification modules: `PC*`, `ExactCheck*`, `PairCorrelation.lean`, `SignatureAudit.lean`.
+- `PCMontgomery.lean`: RH-conditional transfer interface (`MontgomeryInput`, `diagonal`, `transfer`, `RH_simple`).

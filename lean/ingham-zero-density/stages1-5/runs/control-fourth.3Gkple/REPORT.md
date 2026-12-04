@@ -8,7 +8,7 @@ $$
 
 ## 문헌과 적용 범위
 
-- Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2판 §7.6, 식 (7.6.2)는 Ingham의 원점 기준 4차 모멘트에 주항 $T\log^4T/(2\pi^2)$와 오차 $O(T\log^3T)$를 준다. 이번 목표는 동일한 로그 지수의 상계다. [교과서 사본, PDF 79쪽](../control-survey.Ijp45m/Titchmarsh.pdf#page=79) · [Ingham 원논문](https://doi.org/10.1112/plms/s2-27.1.273)
+- Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2판 §7.6, 식 (7.6.2)는 Ingham의 원점 기준 4차 모멘트에 주항 $T\log^4T/(2\pi^2)$와 오차 $O(T\log^3T)$를 준다. 이번 목표는 동일한 로그 지수의 상계다. `교과서 사본, PDF 79쪽` · [Ingham 원논문](https://doi.org/10.1112/plms/s2-27.1.273)
 - Chourasiya–Simonič의 Corollary 2, 식 (8)은 $T\ge3000$에서 $\mathcal M_2(T)\le\pi^{-2}T\log^4(T/2)+20.7225T\log^{7/2}(T/2)+1.9532\cdot10^6$을 준다. 이 책과 논문의 명제는 해석적 증거로 대조했다. Lean 증명은 고정된 라이브러리와 이번 실행의 보조정리로 로그 네제곱 상계를 도출한다. 주항, 수치상수와 오차항의 재현은 이번 정리의 범위 밖이다. [원문 식 (7)–(9)](https://arxiv.org/html/2507.15184v1#S1)
 - ②의 결론은 $T\ge2$를 고정한 뒤 충분히 작은 양의 $e$에서 성립한다. 여기서는 $C$를 먼저 고른 뒤 $0\le e\le1$ 전부를 덮는다. 증명 마지막에 정수 $N=\lceil T+1\rceil\le2T$를 써서 $[e,T+e]\subset[0,N]$을 적용한다. ④의 $N$은 증명 내부의 절단점이다. ③의 $K=X+1$은 이 $N$과 독립이다.
 - ③의 `Ingham.rectangle_means`에서 실제 $M_K$의 평균제곱을 가져왔다. $K\ge2$인 정수에 대해 절대상수 $A,B>0$를 먼저 정하면 위와 같은 높이에서

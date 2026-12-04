@@ -1,6 +1,6 @@
 # R-Map B2a · 양의 연속 Beurling 소수 측도
 
-2026-11-30 · [결합 정리](B2a.lean) · [B2 장벽 카드](cards/B2-Beurling.md) · [소스 해시](SOURCE.sha256) · [재현 스크립트](reproduce.sh)
+2026-11-30 · [결합 정리](B2a.lean) · [B2 장벽 카드](cards/B2-Beurling.md) · [소스 해시](SOURCE.sha256) · `재현 스크립트`
 
 ## 증명한 내용
 
@@ -23,9 +23,9 @@
 sh .runs/rmap-b2a.vJedXG/reproduce.sh
 ~~~
 
-B2b의 이산 DMV 정리와 그 진동 결론은 기존 문헌 카드에 기록되어 있다. [이산 DMV 카드](../rmap-b2-plan.eBgOn7/cards/B2b-DMV.md)
+B2b의 이산 DMV 정리와 그 진동 결론은 기존 문헌 카드에 기록되어 있다. `이산 DMV 카드`
 
 
 ## 검증 결과
 
-Lean 4.36.0 / Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`에서 9개 모듈이 경고 오류 빌드를 통과했다. 내보낸 14개 정리 각각의 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 엄격한 `nanoda_bin`이 의존 선언 48,412개를 오류 없이 검사했고, 소스와 증명 스트림 해시 대조를 포함한 재현 스크립트의 종료 코드는 0이다. `proofs.ndjson`의 SHA-256은 `c8459af5eb0c9fdcafe5261de63fa1eaf5afdf447b8bf31724bfb01186614a2d`이다. [빌드 및 해시 대조 로그](reproduction.log) · [타입과 공리](replay.S0gLQq/Check.log) · [독립 커널 로그](replay.S0gLQq/nanoda.log) · [검사 대상 해시](replay.S0gLQq/RECEIPT.sha256)
+Lean 4.36.0 / Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`에서 9개 모듈이 경고 오류 빌드를 통과했다. 내보낸 14개 정리 각각의 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 엄격한 `nanoda_bin`이 의존 선언 48,412개를 오류 없이 검사했고, 소스와 증명 스트림 해시 대조를 포함한 재현 스크립트의 종료 코드는 0이다. `proofs.ndjson`의 SHA-256은 `c8459af5eb0c9fdcafe5261de63fa1eaf5afdf447b8bf31724bfb01186614a2d`이다. `빌드 및 해시 대조 로그` · `타입과 공리` · `독립 커널 로그` · `검사 대상 해시`

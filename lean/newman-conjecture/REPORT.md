@@ -4,9 +4,9 @@
 
 ## 착수 대조
 
-1. 앞 실행에서 조사한 일곱 고정 Git 트리와 그 기록의 해시를 확인하고 재사용했다. 리비전과 경로 일치 목록은 [조사 로그](survey.log)에 있다.
-2. Mathlib, PNT+, Salt, FormalConjectures, LeanEval에서는 해당 검색어와 일치한 Lean 경로가 없었다. smccolm의 Rodgers–Tao 전용 경로에는 조사 시점에 `.gitkeep`만 있었다. [조사 스크립트](survey.py)
-3. openai/math를 포함한 조사 범위에서 같은 최종 선언은 식별되지 않았다. 경로명 조사는 다른 이름으로 작성된 파일 내부까지 판정할 수 없다. 일곱 저장소 밖의 비교 범위는 [선행 대조](../newman-ge-zero-GBfQ5d/REPORT.md)에 기록했다.
+1. 앞 실행에서 조사한 일곱 고정 Git 트리와 그 기록의 해시를 확인하고 재사용했다. 리비전과 경로 일치 목록은 `조사 로그`에 있다.
+2. Mathlib, PNT+, Salt, FormalConjectures, LeanEval에서는 해당 검색어와 일치한 Lean 경로가 없었다. smccolm의 Rodgers–Tao 전용 경로에는 조사 시점에 `.gitkeep`만 있었다. `조사 스크립트`
+3. openai/math를 포함한 조사 범위에서 같은 최종 선언은 식별되지 않았다. 경로명 조사는 다른 이름으로 작성된 파일 내부까지 판정할 수 없다. 일곱 저장소 밖의 비교 범위는 `선행 대조`에 기록했다.
 4. Rodgers–Tao 정리 1은 표준 H에 대한 Λ≥0이다. 모든 음의 시간에 무한히 많은 비실근이 있다는 강한 형태와 가중 Dirichlet 급수의 연결은 Dobner가 제시했다. [Rodgers–Tao](https://arxiv.org/abs/1801.05914) · [Dobner](https://arxiv.org/abs/2005.05142)
 5. 이 실행의 기여는 제타 연결부터 강한 결론까지의 Lean 증명과 독립 커널 검사다. 입력은 고정 Mathlib과 로컬에서 작성한 증명 소스다. 문헌 정리를 가정하는 매개변수는 최종 선언에 없다.
 
@@ -20,7 +20,7 @@ $$8H(-\varepsilon,-2i(s-1/2))=X_\varepsilon(s).$$
 
 ## 증명이 닫히는 지점
 
-출발 자료 §5에서 얻은 수직 가우스 평균과 감마 로그미분을 사용했다. 이전 실행이 남긴 (14)의 전영역 상대오차와 (15)–(19)의 등고선·시험함수 연쇄는 개별적으로 형식화하지 않았다. 이번 증명은 고정 수직선에서 이동한 함수들의 국소 균등극한으로 최종 명제를 도출한다. [출발 손증명](../rdeep-chain-weil-flow-tagxOA/REPORT.md) · [이전 실행](../newman-ge-zero-GBfQ5d/REPORT.md)
+출발 자료 §5에서 얻은 수직 가우스 평균과 감마 로그미분을 사용했다. 이전 실행이 남긴 (14)의 전영역 상대오차와 (15)–(19)의 등고선·시험함수 연쇄는 개별적으로 형식화하지 않았다. 이번 증명은 고정 수직선에서 이동한 함수들의 국소 균등극한으로 최종 명제를 도출한다. `출발 손증명` · `이전 실행`
 
 1. **정확한 이동.** 가우스 적분에서 실수 평행이동을 수행한 뒤 해석함수의 일치 정리를 적용했다. 모든 s,w∈ℂ와 ε>0에서 다음 식이 성립한다. 수직선 위 ξ의 유계성과 가우스 적분의 매개변수별 전해석성도 증명에 포함된다. [XiLine.lean](XiLine.lean)
 
@@ -44,7 +44,7 @@ $$8H(-\varepsilon,-2i(s-1/2))=X_\varepsilon(s).$$
 
 Lean 4.36.0 커밋 `611c117b`와 Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`에서 빈 빌드 디렉터리를 만들고 34개 Lean 소스를 다시 컴파일했다. 검색 경로는 새 빌드와 고정 Mathlib 패키지들로 구성했다. 모든 모듈에 `-DwarningAsError=true -DautoImplicit=false`를 적용했고 컴파일 오류와 경고는 각각 0건이었다. 지정 금지 토큰의 소스 스캔 결과도 0건이다.
 
-감사 모듈에서 90개 선언의 공리를 출력해 허용 목록과 기계적으로 대조했다. 두 최종 정리의 공리는 각각 `[propext, Classical.choice, Quot.sound]`이다. lean4export 3.1.0으로 이 90개 선언과 의존성을 내보낸 뒤 `unpermitted_axiom_hard_error: true`로 nanoda를 실행했다. **60,225개 선언을 오류 없이 검사했고 종료 코드는 0이었다.** 이 수치는 Mathlib 의존성을 포함한 전체 검사 수다. 선언 타입과 원문의 의미 대조는 작성자의 판단으로 기록했으며, 사람의 독립 심사는 별도다. [검증 로그](reproduction.log) · [검사 설정](kernel.json) · [의미 대조 기록](statement-audit.ndjson)
+감사 모듈에서 90개 선언의 공리를 출력해 허용 목록과 기계적으로 대조했다. 두 최종 정리의 공리는 각각 `[propext, Classical.choice, Quot.sound]`이다. lean4export 3.1.0으로 이 90개 선언과 의존성을 내보낸 뒤 `unpermitted_axiom_hard_error: true`로 nanoda를 실행했다. **60,225개 선언을 오류 없이 검사했고 종료 코드는 0이었다.** 이 수치는 Mathlib 의존성을 포함한 전체 검사 수다. 선언 타입과 원문의 의미 대조는 작성자의 판단으로 기록했으며, 사람의 독립 심사는 별도다. `검증 로그` · [검사 설정](kernel.json) · `의미 대조 기록`
 
 아래 명령은 이 보고서가 있는 실행 폴더에서 수행한다. 처음 두 줄은 보존한 소스·검사 기록을 확인한다. 마지막 줄은 매번 새 하위 폴더에서 전체 빌드, 공리 대조, 내보내기와 엄격 커널 검사를 수행한다. 재현에 필요한 로컬 도구와 Mathlib 캐시 경로는 스크립트에 명시했다.
 
@@ -54,4 +54,4 @@ shasum -a 256 -c RECEIPT.sha256
 sh reproduce.sh
 ~~~
 
-[재현 스크립트](reproduce.sh) · [소스 해시](SOURCE.sha256) · [검증 영수증](RECEIPT.sha256)
+`재현 스크립트` · [소스 해시](SOURCE.sha256) · [검증 영수증](RECEIPT.sha256)

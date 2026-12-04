@@ -30,16 +30,16 @@ Young의 보조정리 4·5와 §6의 첫 번째 등고선 이동을 증명했다
 
 ## 검증 결과
 
-- 신규 6개 모듈과 Stage 1의 2개 의존 모듈을 Lean 4.36.0에서 `-DwarningAsError=true`로 재빌드했다. 신규 소스의 `sorry`, `admit`, `axiom`, `native_decide` 토큰은 각각 0건이다. [빌드 로그](final-build.log) · [환경](version.log) · [실행 파일 지문](tool-hashes.log)
-- 공개 정리 99개에서 각각 `propext`, `Classical.choice`, `Quot.sound`만 출력됐다. 이들을 함께 내보낸 `proofs.ndjson`에 대해 `nanoda_bin`이 엄격 모드로 61,019개 선언을 오류 없이 검사했다. [공개 정리 목록](decls.txt) · [공리 조회](axioms.log) · [커널 로그](nanoda.log)
+- 신규 6개 모듈과 Stage 1의 2개 의존 모듈을 Lean 4.36.0에서 `-DwarningAsError=true`로 재빌드했다. 신규 소스의 `sorry`, `admit`, `axiom`, `native_decide` 토큰은 각각 0건이다. `빌드 로그` · `환경` · `실행 파일 지문`
+- 공개 정리 99개에서 각각 `propext`, `Classical.choice`, `Quot.sound`만 출력됐다. 이들을 함께 내보낸 `proofs.ndjson`에 대해 `nanoda_bin`이 엄격 모드로 61,019개 선언을 오류 없이 검사했다. [공개 정리 목록](decls.txt) · `공리 조회` · `커널 로그`
 - 증명 내보내기의 SHA-256은 `f9990ff5a0ce7518671f748c7bfd153ff0bbed905c67ceda3fa23b50b27b447b`이다. 소스 지문 목록의 SHA-256은 `7f362336665d23d74f4280c9f6abe22a198d7fd2a5993cbade3df2a40e491c6b`, 영수증 지문 목록의 SHA-256은 `76fc56f5ed909af4ef4eb4580b39711b405d54e5306ae76c7e9da13f578c46b2`이다. [SOURCE.sha256](SOURCE.sha256) · [RECEIPT.sha256](RECEIPT.sha256)
-- 두 개의 새 빌드 폴더에서 소스를 다시 컴파일했다. 두 실행의 증명 내보내기 447,194,423바이트와 영수증 전체가 각각 바이트 단위로 일치했다. [첫 빌드](final-build.log) · [재현 빌드](final-replay.log)
+- 두 개의 새 빌드 폴더에서 소스를 다시 컴파일했다. 두 실행의 증명 내보내기 447,194,423바이트와 영수증 전체가 각각 바이트 단위로 일치했다. `첫 빌드` · `재현 빌드`
 
 ## 의존성과 재현
 
-고정 Mathlib, Stage 1의 `ZeroCounts`·`AuxiliaryCount`, 기존 Ingham·ShortPrimes 캐시를 사용했다. 신규 해석적 결과를 문헌 가설로 도입한 건수는 0건이다. 주요 재사용 선언은 `Levinson.digamma_block`, `ShortPrimes.disc_zeta_growth`, `Salt.SW.rectBI_cif_eq`, `Salt.SW.norm_zeta_inv_cline_le`이다. [Stage 1 소스 지문](../levinson-stage1.BLDvlc/SOURCE.sha256) · [로컬 캐시 지문](../control-storage.YYtnzr/CACHE.sha256)
+고정 Mathlib, Stage 1의 `ZeroCounts`·`AuxiliaryCount`, 기존 Ingham·ShortPrimes 캐시를 사용했다. 신규 해석적 결과를 문헌 가설로 도입한 건수는 0건이다. 주요 재사용 선언은 `Levinson.digamma_block`, `ShortPrimes.disc_zeta_growth`, `Salt.SW.rectBI_cif_eq`, `Salt.SW.norm_zeta_inv_cline_le`이다. `Stage 1 소스 지문` · `로컬 캐시 지문`
 
-이 실행 폴더에서 아래 명령으로 같은 입력을 검사하고 새 `replay.XXXXXX`에서 재현할 수 있다. 스크립트는 캐시 지문과 Mathlib Git 커밋을 확인하고 Stage 1의 두 소스와 신규 여섯 모듈을 각각 재빌드한다. 공개 정리별 공리 조회, Lean 내보내기, 세 공리만 허용하는 `nanoda_bin` 검사가 이어진다. 원래 영수증이 있으면 재현 영수증과 바이트 단위로 비교한다. [재현 스크립트](reproduce.sh) · [커널 설정](kernel.json)
+이 실행 폴더에서 아래 명령으로 같은 입력을 검사하고 새 `replay.XXXXXX`에서 재현할 수 있다. 스크립트는 캐시 지문과 Mathlib Git 커밋을 확인하고 Stage 1의 두 소스와 신규 여섯 모듈을 각각 재빌드한다. 공개 정리별 공리 조회, Lean 내보내기, 세 공리만 허용하는 `nanoda_bin` 검사가 이어진다. 원래 영수증이 있으면 재현 영수증과 바이트 단위로 비교한다. `재현 스크립트` · [커널 설정](kernel.json)
 
 ~~~sh
 shasum -a 256 -c SOURCE.sha256

@@ -1,8 +1,8 @@
 # MR2016 3단계 · 보정된 Halász 평균값 정리와 §3 Lemma 3
 
-**[신규 파일]** [최종 정리](MR3SectionThree.lean), [거리 하계](MR3Distance.lean), [34개 Lean 파일의 빌드 순서](modules.txt), [검증 정리 50개](roots.txt), [타입·공리 출력](MR3Audit.log), [커널 영수증](kernel.log)  
+**[신규 파일]** [최종 정리](MR3SectionThree.lean), [거리 하계](MR3Distance.lean), [34개 Lean 파일의 빌드 순서](modules.txt), [검증 정리 50개](roots.txt), `타입·공리 출력`, `커널 영수증`  
 **[범위]** 실수값 곱셈적 함수에 대해 모든 \(X\ge2\)에서 \(\sigma=1\) 보정 일반형을 증명했다. §3 Lemma 3의 가중합에는 \((\log X)^{-1/16}\)을 직접 얻었고, 원문의 두 항 상계도 증명했다. MR Theorem 1의 예외집합 상계는 후속 과제다.  
-**[재현 명령]** 프로젝트 루트에서 `sh .runs/mr2016-stage3.XtfJoy/verify.sh`. 새 폴더에서 34개 파일을 다시 컴파일하고 50개 정리의 의존 선언 전체를 nanoda로 검사한다. [버전](lean-version.txt) · [입력 해시](SOURCE.sha256) · [재현 로그](replay.log)
+**[재현 명령]** 프로젝트 루트에서 `sh .runs/mr2016-stage3.XtfJoy/verify.sh`. 새 폴더에서 34개 파일을 다시 컴파일하고 50개 정리의 의존 선언 전체를 nanoda로 검사한다. [버전](lean-version.txt) · [입력 해시](SOURCE.sha256) · `재현 로그`
 
 ## 최종 명제와 원문 대조
 
@@ -13,7 +13,7 @@
 | 함수 | \(f(1)=1\), 양의 서로소 \(m,n\)에서 \(f(mn)=f(m)f(n)\), 모든 양의 \(n\)에서 \(\lvert f(n)\rvert\le1\). 두 최종 정리 모두 \(f(0)\)은 자유다. |
 | 보정된 Lemma 1 | 절대상수 \(C>0\) 하나에 대해 모든 실수 \(X\ge2,\ t\in\mathbb R,\ T_0\ge1\)에서 \(\left|\sum_{X\le n\le 2X} f(n)n^{-1-it}\right|\le C((1+M)e^{-M}+1/T_0+\log L/L)\). 최소값의 달성과 \(2\le X<e\)에서 \(\log L<0\)인 경우까지 처리했다. [전체 범위 정리](MR3SectionThree.lean) |
 | Lemma 3의 가중치 | 분모는 \(1+\#\{p\mid n:P\le p\le Q,\ p\text{ 소수}\}\)다. 서로 다른 소수를 세므로 소수 거듭제곱이 가중치의 지수를 늘리지 않는다. [정의 및 적분 항등식](MR3Weighted.lean) |
-| Lemma 3의 양화사 | 임의의 고정 실수 \(A\)에 대해 \(C_A>0\) 하나가 모든 \(X\ge Q\ge P\ge2\), \(L^{1/16}\le t\le X^A\), 모든 허용 \(f\)에 적용된다. [타입과 공리](MR3Audit.log) |
+| Lemma 3의 양화사 | 임의의 고정 실수 \(A\)에 대해 \(C_A>0\) 하나가 모든 \(X\ge Q\ge P\ge2\), \(L^{1/16}\le t\le X^A\), 모든 허용 \(f\)에 적용된다. `타입과 공리` |
 
 원문 Lemma 1의 주항은 \(Me^{-M}\)이다. \(f(n)=1,\ t=0,\ T_0=X=N\in\mathbb N\)이면 \(M=0\)이고 왼쪽은 적어도 \(1/2\)다. 반면 \(1/N+\log\log N/\log N\to0\)이다. `not_printed_lemma_one`은 이 특수화에 공통 상수가 존재할 수 없음을 증명한다. 사용자가 선택한 \((1+M)e^{-M}\)은 Granville–Soundararajan의 일반 곱셈적 함수용 Corollary 1에서 얻는 차수다. 그 문헌에서 \(\min\)의 반경이 \(2T\)이므로 내부 매개변수를 \(T_0/2\)로 옮기고 \(1\le T_0<2\)를 따로 다뤘다. [반례 인증](MR3Printed.lean) · [Granville–Soundararajan, Corollary 1](https://doi.org/10.4153/CJM-2003-047-0)
 
@@ -54,10 +54,10 @@ D(f,n^{i\alpha};X)^2\ge\frac{285}{4096}\log L-\frac{K}{L^{49/64}}.
 
 ## 검증 기록
 
-Lean 4.36.0과 Mathlib 커밋 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`를 사용했다. 이 실행의 34개 Lean 소스에 `sorry`, `admit`, 신규 `axiom`이 없다. 50개 정리를 각각 `#check` 및 `#print axioms`로 확인했다. 독립 커널은 이 루트의 합집합에서 전이 의존 선언 **81,425개**를 검사했다. 허용 공리는 `propext`, `Classical.choice`, `Quot.sound` 세 개이며 다른 공리가 발견되면 실패하도록 설정했다. [컴파일 및 공리 출력](MR3Audit.log) · [nanoda 설정](kernel.json) · [검사 결과](kernel.log)
+Lean 4.36.0과 Mathlib 커밋 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`를 사용했다. 이 실행의 34개 Lean 소스에 `sorry`, `admit`, 신규 `axiom`이 없다. 50개 정리를 각각 `#check` 및 `#print axioms`로 확인했다. 독립 커널은 이 루트의 합집합에서 전이 의존 선언 **81,425개**를 검사했다. 허용 공리는 `propext`, `Classical.choice`, `Quot.sound` 세 개이며 다른 공리가 발견되면 실패하도록 설정했다. `컴파일 및 공리 출력` · [nanoda 설정](kernel.json) · `검사 결과`
 
-독립 재빌드에서는 기존 3단계 `.olean`을 복사하지 않는다. 2단계와 control 캐시의 해시, 고정 Mathlib 커밋을 확인하고 모든 소스를 `-DwarningAsError=true`로 컴파일한 뒤 다시 export한다. 이번 재빌드도 종료 코드 0으로 81,425개 선언을 통과했고, 두 실행의 타입·공리 출력과 내보낸 증명 파일은 바이트 단위로 일치했다. [재빌드 커널 영수증](../mr2016-stage3-replay.NwhFhm/kernel.log) · [입력·캐시 지문](DEPENDENCIES.sha256) · [재현 스크립트](verify.sh) · [재현 로그](replay.log) · [명제 대조 기록](statement-audit.jsonl)
+독립 재빌드에서는 기존 3단계 `.olean`을 복사하지 않는다. 2단계와 control 캐시의 해시, 고정 Mathlib 커밋을 확인하고 모든 소스를 `-DwarningAsError=true`로 컴파일한 뒤 다시 export한다. 이번 재빌드도 종료 코드 0으로 81,425개 선언을 통과했고, 두 실행의 타입·공리 출력과 내보낸 증명 파일은 바이트 단위로 일치했다. `재빌드 커널 영수증` · [입력·캐시 지문](DEPENDENCIES.sha256) · `재현 스크립트` · `재현 로그` · `명제 대조 기록`
 
 기준 8의 ①은 **예**다. 실수값 곱셈적 함수의 보정된 Halász 평균값 정리와 MR Lemma 3을 입력 가설 없이 재증명했다. ②는 **아니오**다. 원문 Lemma 3의 우변에서 \(P,Q\)에 따른 손실을 없앴지만 문헌 전체의 최선 지수·상수 개선을 주장할 근거는 조사하지 않았다. ③은 **아니오**다. 이번 과제는 MR §3이며 RH·qRH 환원을 수행하지 않았다.
 
-MR Theorem 1의 정확한 예외집합 상계는 1단계 초안에 남아 있다. 이 실행의 최종 정리는 §3의 입력을 제공한다. Theorem 1까지는 나머지 절의 Dirichlet 다항식 평균제곱 및 큰값 추정과 짧은 구간 예외집합 환원을 결합해야 한다. [1단계 목표](../mr2016-stage1.okFdnk/TargetDraft.lean) · [의존 계획](../mr2016-stage1.okFdnk/PLAN.md)
+MR Theorem 1의 정확한 예외집합 상계는 1단계 초안에 남아 있다. 이 실행의 최종 정리는 §3의 입력을 제공한다. Theorem 1까지는 나머지 절의 Dirichlet 다항식 평균제곱 및 큰값 추정과 짧은 구간 예외집합 환원을 결합해야 한다. `1단계 목표` · `의존 계획`

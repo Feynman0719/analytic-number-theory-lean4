@@ -1,6 +1,6 @@
 # MR2016 2단계 · 평활 폰 망골트 합과 두 응용
 
-**[신규 파일]** 핵심 증명은 [Mellin.lean](Mellin.lean), 두 응용은 [MRApplications.lean](MRApplications.lean)과 [DistanceLink.lean](DistanceLink.lean)에 있다. [빌드 순서](modules.txt) · [검증 루트](roots.txt) · [타입 및 공리](Audit.log) · [nanoda 결과](kernel.log)  
+**[신규 파일]** 핵심 증명은 [Mellin.lean](Mellin.lean), 두 응용은 [MRApplications.lean](MRApplications.lean)과 [DistanceLink.lean](DistanceLink.lean)에 있다. [빌드 순서](modules.txt) · [검증 루트](roots.txt) · `타입 및 공리` · `nanoda 결과`  
 **[범위]** 고정 로그 가우스 가중치의 균등 Mellin 이동, §3의 두 날카로운 소수 조화합과 실수 계수 거리 하계, §8.3의 매개변수에서 소수 지지 Halász 제곱합을 증명했다. 13개 루트에 대해 nanoda가 전이 의존 선언 **67,893개**를 통과했다.  
 **[재현 명령]** 프로젝트 루트에서 `sh .runs/mr2016-stage2.9SlUDb/verify.sh`를 실행한다. 새 로컬 실행 폴더를 만들고 17개 Lean 파일을 경고 오류 모드로 빌드한 뒤 같은 루트를 export하여 nanoda로 검사한다.
 
@@ -63,15 +63,15 @@
 \le K\,\frac{B}{\log B}\sum_{p\in P}|z_p|^2.
 \]
 
-원문의 \(b=v/H\)에서 바닥함수로 줄어드는 부분은 왼쪽 끝의 \(-1\)에 포함된다. \(P\subset[B,2B]\)인 dyadic 블록과 \(H\ge1\)인 길이 \(1/H\)의 로그 블록을 모두 허용한다. §8의 증명은 평균값 정리로 \(T\le X\)에 환원하며, §8.3은 Lemma 8에서 \(|\mathcal T_L|\ll\exp(L^{1/48+o(1)})\)을 얻어 Lemma 11을 적용한다. 이 집합 크기는 충분히 큰 \(X\)에서 검증한 \(e^{L^{1/8}}\) 범위에 든다. 구성한 집합 \(\mathcal T_L\) 자체의 크기를 증명하는 Lemma 8은 별도 노드다. [원문 Lemma 11](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=17) · [§8의 높이 환원](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=23) · [§8.3 적용](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=28) · [최종 Lean 타입](Audit.log)
+원문의 \(b=v/H\)에서 바닥함수로 줄어드는 부분은 왼쪽 끝의 \(-1\)에 포함된다. \(P\subset[B,2B]\)인 dyadic 블록과 \(H\ge1\)인 길이 \(1/H\)의 로그 블록을 모두 허용한다. §8의 증명은 평균값 정리로 \(T\le X\)에 환원하며, §8.3은 Lemma 8에서 \(|\mathcal T_L|\ll\exp(L^{1/48+o(1)})\)을 얻어 Lemma 11을 적용한다. 이 집합 크기는 충분히 큰 \(X\)에서 검증한 \(e^{L^{1/8}}\) 범위에 든다. 구성한 집합 \(\mathcal T_L\) 자체의 크기를 증명하는 Lemma 8은 별도 노드다. [원문 Lemma 11](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=17) · [§8의 높이 환원](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=23) · [§8.3 적용](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=28) · `최종 Lean 타입`
 
 **지수 여유.** \(U=\exp((A+16)L)-4\)를 택한다. \(D(U)\le L^{97/128}\)가 충분히 큰 \(L\)에서 성립한다. §3에서는 \(49/64-97/128=1/128>0\)이므로 다항로그 손실을 흡수한다. §8.3에서는 바닥 오차까지 덮도록 \(b\ge L^{31/32}\)를 사용한다. \(31/32-97/128=27/128>1/8\)이므로 비대각 오차에 집합 크기를 곱해도 허용 범위에 든다. 지수 비교부터 최종 균등 부등식까지 Lean이 검사했다. [Scales.lean](Scales.lean) · [MRApplications.lean](MRApplications.lean)
 
 ## 검증과 본정리의 남은 범위
 
-- Lean 4.36.0 `611c117b`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`를 사용했다. 기존 control-storage 해시 목록 178개가 모두 일치했다. 1단계의 [Distance.lean](../mr2016-stage1.okFdnk/Distance.lean)을 이 실행의 [MRMinorant.lean](MRMinorant.lean)으로 동일하게 복사했다. [환경](lean-version.txt) · [캐시 대조](control-hash.log)
-- 13개 루트 각각의 `#print axioms` 출력은 `[propext, Classical.choice, Quot.sound]`이다. nanoda 설정은 허용 목록 밖 공리에 오류를 낸다. 명시적 매개변수 조건 외에 미증명 해석 정리를 인자로 받는 최종 선언은 없다. [루트 목록](roots.txt) · [실제 출력](Audit.log) · [설정](kernel.json) · [검사 결과](kernel.log)
-- Theorem 1 본정리는 1단계의 [TargetDraft.lean](../mr2016-stage1.okFdnk/TargetDraft.lean)에 증명 자리 한 곳이 남아 있다. 이 실행의 증명 모듈은 그 초안을 import하지 않는다. 원문 §3의 일반 곱셈함수 Halász 평균값 정리, 큰 값 집합의 크기, 블록 분해와 제곱평균을 결합하는 Proposition 1 및 §9의 예외집합 정리는 남아 있다. [단계별 계획](../mr2016-stage1.okFdnk/PLAN.md)
+- Lean 4.36.0 `611c117b`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`를 사용했다. 기존 control-storage 해시 목록 178개가 모두 일치했다. 1단계의 `Distance.lean`을 이 실행의 [MRMinorant.lean](MRMinorant.lean)으로 동일하게 복사했다. [환경](lean-version.txt) · `캐시 대조`
+- 13개 루트 각각의 `#print axioms` 출력은 `[propext, Classical.choice, Quot.sound]`이다. nanoda 설정은 허용 목록 밖 공리에 오류를 낸다. 명시적 매개변수 조건 외에 미증명 해석 정리를 인자로 받는 최종 선언은 없다. [루트 목록](roots.txt) · `실제 출력` · [설정](kernel.json) · `검사 결과`
+- Theorem 1 본정리는 1단계의 `TargetDraft.lean`에 증명 자리 한 곳이 남아 있다. 이 실행의 증명 모듈은 그 초안을 import하지 않는다. 원문 §3의 일반 곱셈함수 Halász 평균값 정리, 큰 값 집합의 크기, 블록 분해와 제곱평균을 결합하는 Proposition 1 및 §9의 예외집합 정리는 남아 있다. `단계별 계획`
 
 
-빈 폴더에서 17개 파일을 다시 컴파일했다. 최초 실행과 재현 실행의 13개 공리 출력, nanoda 로그, 531,455,488바이트 export가 바이트 단위로 일치했다. [재현 실행 기록](replay.log) · [재현 커널 출력](../mr2016-stage2-replay.lY9Zk1/kernel.log) · [SHA-256 목록](SOURCE.sha256)
+빈 폴더에서 17개 파일을 다시 컴파일했다. 최초 실행과 재현 실행의 13개 공리 출력, nanoda 로그, 531,455,488바이트 export가 바이트 단위로 일치했다. `재현 실행 기록` · `재현 커널 출력` · [SHA-256 목록](SOURCE.sha256)

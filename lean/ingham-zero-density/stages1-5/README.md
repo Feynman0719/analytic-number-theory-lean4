@@ -2,7 +2,7 @@
 
 > **참고**: 이 문서는 1–5단계 아카이브 당시의 기록입니다. 최종 6단계(`control_ingham_density`)는 [`../stage6/control-stage6.9mTAxi/Closure.lean`](../stage6/control-stage6.9mTAxi/Closure.lean)에서 완결되었으며, 현재 저장소 전체(`static_scan.sh`)에서 `sorry`는 0건입니다.
 
-2026년 11월 29일 기준 ①부터 ⑤까지 증명했다. 마지막 정리 `Stage6Check.rectangle_count`는 제타 영점의 중복도 포함 계수를 보간한 모멘트와 직사각형의 경계 오차로 제한한다. 전 범위의 Ingham 밀도 정리를 얻는 ⑥은 미완성이다. [현재 도달한 정리](runs/control-gabriel.sgPYw1/Stage6Check.lean) · [전체 목표 초안](runs/control-ingham.rLK6G6/TargetDraft.lean)
+2026년 11월 29일 기준 ①부터 ⑤까지 증명했다. 마지막 정리 `Stage6Check.rectangle_count`는 제타 영점의 중복도 포함 계수를 보간한 모멘트와 직사각형의 경계 오차로 제한한다. 전 범위의 Ingham 밀도 정리를 얻는 ⑥은 미완성이다. [현재 도달한 정리](runs/control-gabriel.sgPYw1/Stage6Check.lean) · `전체 목표 초안`
 
 ## 무엇을 증명했나
 

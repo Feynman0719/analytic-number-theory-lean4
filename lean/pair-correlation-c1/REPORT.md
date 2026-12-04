@@ -14,10 +14,9 @@ $$\frac{37187504835399}{28160000000000} \;\le\; C_1 \;<\; \frac{13208}{10000}$$
 
 - **Global Dual Lower Bound (`PC22.infimum_lower`)**:
   - Period $22$, grid step $1/64$ ($n = 1408$) periodic measure matching $\delta_0 + |u|\,du$ on $(-1,1)$ (`PC22.unit_band`), with exact origin mass `PC22.origin_mass`.
-  - Machin $\pi$-enclosure, rational cosine lower bounds, `sinc²` upper bounds, and 1,408 residue-class sign inequalities across 704 residue classes (`PC22.all_modes`), extended to the full class $\mathcal{A}_1$ via Poisson summation and sign-preserving approximation (`PC22.full_lower`).
-  - Improves Kim's global lower bound (`1.3200964896831`) by $+0.000482517$, reducing the two-sided width against `1.3208` by **68.6%**.
+  - Machin $\pi$-enclosure, rational cosine lower bounds, `sinc²` upper bounds, and 1,408 residue-class sign inequalities across 704 residue classes (`PC22.all_modes`), extended to the full class $\mathcal{A}_1$ via Poisson summation and sign-preserving approximation (`PC22.full_lower`), yielding $C_1 \ge 37187504835399/28160000000000 = 1.3205790069388849\ldots$
 - **Primal Upper Bound & Single-Test-Function Method Ceiling (`PairCorrelation.method_ceiling`)**:
-  - Combines the global dual lower bound with the formalized degree-40 Chirre–Gonçalves–de Laat primal witness (`W10CGLWitness.normalized_witness`) on the exact same `Admissible` class.
+  - Reuses Cheolmin Kim's Apache-2.0 Lean 4 formalization (`W10CGLWitness.normalized_witness`; see [`NOTICE`](./NOTICE) and [`notices/`](./notices/)) of the degree-40 numerical witness of Chirre–Gonçalves–de Laat (2020) and the rigorous upper endpoint `1.3208` of Carneiro–Milinovich–Ramos (2023) on the exact same `Admissible` class.
   - Proves unconditionally that the single-EP1 method ceiling satisfies
     $$2 - C_1 \;\le\; \frac{19132495164601}{28160000000000} \;<\; 0.679420993062.$$
 

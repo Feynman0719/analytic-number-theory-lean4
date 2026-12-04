@@ -26,7 +26,7 @@ Several projects build on or adapt upstream open-source Lean formalizations (ful
 |---|---|---|
 | `short-interval-primes` | **SALT** (`jyh/salt`) & **PNT+** (`PrimeNumberTheoremAnd`) | 462 of 481 public declarations come from modules adapting SALT's VK zero-free region and PNT+ helpers. |
 | `ingham-zero-density` | **PNT+** (`PrimeNumberTheoremAnd`) | Uses selected explicit-formula / analytic helpers. |
-| `pair-correlation-c1` | **Kim** (`cheolminkimresearch86/ep1-upper-bound`, `ep1-lower-bound`) | Reuses the formalized degree-40 CGL primal witness (`1.3208`) and periodic-measure density framework; new contribution is the tighter global dual lower bound. |
+| `pair-correlation-c1` | **Cheolmin Kim** (`cheolminkimresearch86/ep1-upper-bound`, `ep1-lower-bound`, Apache-2.0) | Reuses Kim's Lean 4 formalization of the degree-40 primal witness of **Chirre–Gonçalves–de Laat (2020)** (rigorous endpoint `1.3208` by **Carneiro–Milinovich–Ramos 2023**) and the periodic-measure density framework (full Apache-2.0 `LICENSE`/`NOTICE` in `lean/pair-correlation-c1/notices/`); new contribution is the tighter global dual lower bound. |
 | `grh-lean-improvements` | **`lsernau/grh-lean`** (Apache-2.0) | Independent replacements and constant strengthenings targeting upstream helper interfaces. |
 
 ---
@@ -80,7 +80,7 @@ Every theorem in this table is proved in Lean 4 with **zero unformalized literat
 - **Directory**: [`lean/pair-correlation-c1/`](./lean/pair-correlation-c1/) ([`REPORT.md`](./lean/pair-correlation-c1/REPORT.md)) — 232 modules, 60,296 `nanoda_bin` decls (0 errors).
 - **Layer 1 (Unconditional)**: Over `W10EPDensity.Admissible`, `PairCorrelation.C1_two_sided` proves
   $$\frac{37187504835399}{28160000000000} \;\le\; C_1 \;<\; \frac{13208}{10000} \qquad (1.3205790069\ldots \le C_1 < 1.3208),$$
-  and `PairCorrelation.method_ceiling` proves $2 - C_1 < 0.679420993062$. The primal upper bound reuses Kim's formalization of the degree-40 CGL witness; the new contribution is the tighter global dual lower bound.
+  and `PairCorrelation.method_ceiling` proves $2 - C_1 < 0.679420993062$. The primal upper bound reuses Cheolmin Kim's Apache-2.0 Lean formalization of the degree-40 witness of Chirre–Gonçalves–de Laat (2020) and the `1.3208` endpoint of Carneiro–Milinovich–Ramos (2023); the new contribution is the tighter global dual lower bound.
 - **Layer 2 (Conditional)**: `PairCorrelation.RH_simple` transfers `RiemannHypothesis → MontgomeryInput` to $m_1 \ge 2 - C_1 > 0.6792$.
 
 ### 4. Two-Sided Unconditional Bounds for $1/\mathcal{C}^+(4)$ & RH Short-Interval Primes

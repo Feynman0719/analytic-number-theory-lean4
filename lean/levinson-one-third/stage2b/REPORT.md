@@ -30,11 +30,11 @@ $$
 
 ## 검증 기록
 
-- Lean 4.36.0 및 Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`에서 세 모듈을 처음부터 다시 빌드했다. 공개 정리 55개의 선언별 공리를 검사했다. 세 핵심 정리에 나타나는 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 세 모듈의 소스 정적 검사에서 `sorry`, `admit`, `axiom`, `native_decide`는 각각 0건이다. [선언 목록](decls.txt) · [공리 출력](axioms.log) · [환경](version.log)
-- 엄격 모드 `nanoda_bin`이 내보내기 의존 선언 **68,987개**를 오류 없이 검사했다. `proofs.ndjson`의 SHA-256은 `5d1741b97f1a96725fd6267b85eb598527c121a718376e9f5602af39a668a78a`이다. [커널 출력](nanoda.log) · [결과 영수증](RECEIPT.sha256) · [소스 해시](SOURCE.sha256)
-- 미형식화 문헌 입력은 0개다. 로컬 `ClassicalRegion`의 고전 무영점 영역과 `VkGrowthPow`의 성장 추정에서 출발한다. 보조정리 7의 등고선 오차와 보조정리 3의 경계 추정은 이 실행의 증명 항에 포함된다. 원문과 시그니처의 의미 대조는 작성 세션의 판단으로 기록했다. [의미 대조](STATEMENT_AUDIT.ndjson) · [전개된 시그니처](signatures.log)
+- Lean 4.36.0 및 Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`에서 세 모듈을 처음부터 다시 빌드했다. 공개 정리 55개의 선언별 공리를 검사했다. 세 핵심 정리에 나타나는 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 세 모듈의 소스 정적 검사에서 `sorry`, `admit`, `axiom`, `native_decide`는 각각 0건이다. [선언 목록](decls.txt) · `공리 출력` · `환경`
+- 엄격 모드 `nanoda_bin`이 내보내기 의존 선언 **68,987개**를 오류 없이 검사했다. `proofs.ndjson`의 SHA-256은 `5d1741b97f1a96725fd6267b85eb598527c121a718376e9f5602af39a668a78a`이다. `커널 출력` · [결과 영수증](RECEIPT.sha256) · [소스 해시](SOURCE.sha256)
+- 미형식화 문헌 입력은 0개다. 로컬 `ClassicalRegion`의 고전 무영점 영역과 `VkGrowthPow`의 성장 추정에서 출발한다. 보조정리 7의 등고선 오차와 보조정리 3의 경계 추정은 이 실행의 증명 항에 포함된다. 원문과 시그니처의 의미 대조는 작성 세션의 판단으로 기록했다. `의미 대조` · `전개된 시그니처`
 
-두 새 디렉터리에서 각각 빌드와 엄격 커널 검사를 수행했다. 두 실행의 `proofs.ndjson` 645,557,914바이트가 바이트 단위로 일치했고 `RECEIPT.sha256`도 동일했다. 프로젝트 루트에서 실행 폴더의 `env.sh`로 `import ShiftedMoment`를 시험하여 최종 두 정리의 공리 목록을 다시 확인했다. [첫 실행](replay.5tgt01/RECEIPT.sha256) · [두 번째 실행](replay.W9vCJT/RECEIPT.sha256)
+두 새 디렉터리에서 각각 빌드와 엄격 커널 검사를 수행했다. 두 실행의 `proofs.ndjson` 645,557,914바이트가 바이트 단위로 일치했고 `RECEIPT.sha256`도 동일했다. 프로젝트 루트에서 실행 폴더의 `env.sh`로 `import ShiftedMoment`를 시험하여 최종 두 정리의 공리 목록을 다시 확인했다. `첫 실행` · `두 번째 실행`
 
 ## 재현
 
@@ -46,6 +46,6 @@ shasum -a 256 -c RECEIPT.sha256
 sh reproduce.sh
 ```
 
-고정 환경과 입력 파일은 [DEPENDENCIES.sha256](DEPENDENCIES.sha256), 검사기 설정은 [kernel.json](kernel.json), 전체 재현 절차는 [reproduce.sh](reproduce.sh)에 있다. Stage 1과 2A의 소스 목록, 해당 단계에서 읽는 캐시, 기반 Track A 캐시의 해시를 확인한다. 빌드 옵션은 `-DwarningAsError=true -DautoImplicit=false`이다. [시그니처 검사](signature-check.txt)는 선형/선형 Perron 항과 $P(x)=x,\theta=1/4,\alpha=\beta=0$인 실제 모멘트를 별도로 인스턴스화한다.
+고정 환경과 입력 파일은 [DEPENDENCIES.sha256](DEPENDENCIES.sha256), 검사기 설정은 [kernel.json](kernel.json), 전체 재현 절차는 `reproduce.sh`에 있다. Stage 1과 2A의 소스 목록, 해당 단계에서 읽는 캐시, 기반 Track A 캐시의 해시를 확인한다. 빌드 옵션은 `-DwarningAsError=true -DautoImplicit=false`이다. [시그니처 검사](signature-check.txt)는 선형/선형 Perron 항과 $P(x)=x,\theta=1/4,\alpha=\beta=0$인 실제 모멘트를 별도로 인스턴스화한다.
 
 Stage 3의 이동변수 미분과 평활 제거, Stage 4의 매개변수 산술 및 Levinson의 최종 비율 부등식은 후속 범위다.

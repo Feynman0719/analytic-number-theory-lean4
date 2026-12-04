@@ -1,6 +1,6 @@
 # R-Map B1a · 법 5 Davenport–Heilbronn 함수
 
-2026-11-30. [영점 정리](B1a.lean) · [함수방정식](DHCompletion.lean) · [재현 스크립트](reproduce.sh) · [소스 해시](SOURCE.sha256)
+2026-11-30. [영점 정리](B1a.lean) · [함수방정식](DHCompletion.lean) · `재현 스크립트` · [소스 해시](SOURCE.sha256)
 
 **결과.** 두 전역 함수방정식과 지정한 열린 정사각형 안의 $f_2$ 영점 존재를 증명했다. [B1 장벽 카드](cards/B1-DH-Epstein.md)
 
@@ -21,6 +21,6 @@ sh .runs/rmap-b1a.5L40e8/reproduce.sh
 
 ## 검증 기록
 
-Lean 4.36.0 / Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`에서 빈 재현 디렉터리로부터 16개 모듈이 `-DwarningAsError=true` 빌드를 통과했다. 내보낸 15개 정리 각각의 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 허용 목록 밖 공리를 오류 처리하는 `nanoda_bin`이 의존 선언 57,279개를 오류 없이 검사했다. 재현 스크립트 종료 코드는 0이다. [빌드 목록](replay.8Us5nV/built.log) · [공리 출력](replay.8Us5nV/Check.log) · [독립 커널 로그](replay.8Us5nV/nanoda.log) · [검사 설정](kernel.json) · [내보낸 증명과 영수증 해시](replay.8Us5nV/RECEIPT.sha256)
+Lean 4.36.0 / Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`에서 빈 재현 디렉터리로부터 16개 모듈이 `-DwarningAsError=true` 빌드를 통과했다. 내보낸 15개 정리 각각의 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 허용 목록 밖 공리를 오류 처리하는 `nanoda_bin`이 의존 선언 57,279개를 오류 없이 검사했다. 재현 스크립트 종료 코드는 0이다. `빌드 목록` · `공리 출력` · `독립 커널 로그` · [검사 설정](kernel.json) · `내보낸 증명과 영수증 해시`
 
 B1b는 카드의 외부 선행 결과로 유지한다. B1a의 이번 결론은 원래 함수의 영점을 지정한 열린 상자 안에 국소화한 존재 정리다.

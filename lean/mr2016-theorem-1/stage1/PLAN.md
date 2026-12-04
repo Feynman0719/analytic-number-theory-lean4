@@ -1,6 +1,6 @@
 # Matomäki–Radziwiłł 2016 · Theorem 1
 
-**[신규 파일]** [TargetDraft.lean](TargetDraft.lean), [Ramare.lean](Ramare.lean), [RamareMean.lean](RamareMean.lean), [Distance.lean](Distance.lean), [Audit.lean](Audit.lean), 검증 설정·로그 및 이 계획.  
+**[신규 파일]** `TargetDraft.lean`, [Ramare.lean](Ramare.lean), [RamareMean.lean](RamareMean.lean), [Distance.lean](Distance.lean), [Audit.lean](Audit.lean), 검증 설정·로그 및 이 계획.  
 **[범위]** Theorem 1 전체 시그니처와 첫 마일스톤. §5의 Ramaré 항등식 및 소수 제곱 보정항의 적분 평균제곱, §3 거리 하계에 쓸 두 조화항 부등식을 형식화했다. 공개 정리 6개의 의존 선언 54,459개가 nanoda를 통과했다. 본정리의 증명은 열려 있다.  
 **[재현 명령]** 프로젝트 루트에서 `sh .runs/mr2016-stage1.okFdnk/check.sh`. 새 로컬 실행 폴더에서 컴파일, 의존 선언 export, nanoda 검사를 순서대로 수행한다.
 
@@ -11,7 +11,7 @@ $$
 \left|I(x,x+h)/h-I(X,2X)/X\right|>
 \delta+20000\log\log h/\log h
 $$
-인 경우를 세며 상계는 $CX((\log h)^{1/3}/(\delta^2 h^{\delta/25})+1/(\delta^2(\log X)^{1/50}))$이다. $X\ge2$이므로 이 구간의 정수를 자연수로 세어도 정확하다. 양 끝을 포함한 합을 항의 개수로 나누지 않고 각각 실수 $h,X$로 나눈다. [Annals 원문 pp. 1015–1016](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=1) · [목표 소스](TargetDraft.lean)
+인 경우를 세며 상계는 $CX((\log h)^{1/3}/(\delta^2 h^{\delta/25})+1/(\delta^2(\log X)^{1/50}))$이다. $X\ge2$이므로 이 구간의 정수를 자연수로 세어도 정확하다. 양 끝을 포함한 합을 항의 개수로 나누지 않고 각각 실수 $h,X$로 나눈다. [Annals 원문 pp. 1015–1016](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=1) · `목표 소스`
 
 ## 의존 DAG
 
@@ -55,7 +55,7 @@ $P$를 유한 소수 집합, $d(n)=\#\{p\in P:p\mid n\}$라 두면 $d(n)>0$인 �
 
 ## 컴파일과 독립 커널 검증
 
-Lean 4.36.0 (611c117b), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. 타깃과 증명 모듈을 각각 `-DwarningAsError=true`로 컴파일했다. 초안은 목표 선언에만 `set_option warn.sorry false in`을 적용했다. 아래 결과에는 초안의 `sorryAx`가 그대로 표시된다. [환경](lean-version.txt) · [실제 target.log](target.log)
+Lean 4.36.0 (611c117b), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. 타깃과 증명 모듈을 각각 `-DwarningAsError=true`로 컴파일했다. 초안은 목표 선언에만 `set_option warn.sorry false in`을 적용했다. 아래 결과에는 초안의 `sorryAx`가 그대로 표시된다. [환경](lean-version.txt) · `실제 target.log`
 
 **목표의 `#check @theorem_1` 및 공리 출력**
 
@@ -86,8 +86,8 @@ theorem_1 : ∃ C,
 'MR2016.distance_block' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-`leanexport`의 루트는 위 여섯 선언이다. `Audit.lean`은 증명 모듈만 import한다. nanoda가 표준 세 공리 외의 공리에 오류를 내도록 설정하고 동일 export를 검사했다. **Checked 54459 declarations with no errors**는 루트들의 전이 의존 합집합 개수다. [검사 로그](kernel.log) · [kernel 설정](kernel.json) · [export 및 소스 SHA-256](SOURCE.sha256)
+`leanexport`의 루트는 위 여섯 선언이다. `Audit.lean`은 증명 모듈만 import한다. nanoda가 표준 세 공리 외의 공리에 오류를 내도록 설정하고 동일 export를 검사했다. **Checked 54459 declarations with no errors**는 루트들의 전이 의존 합집합 개수다. `검사 로그` · [kernel 설정](kernel.json) · [export 및 소스 SHA-256](SOURCE.sha256)
 
 **남은 첫 해석적 입력**은 Track A 폭의 안쪽에서 평활화한 von Mangoldt 합의 균등한 Mellin 이동 상계다. 이를 구현하면 하나의 입력을 §3의 두 조화합과 §8.3의 소수 지지 Gram 행렬 양쪽에 적용할 수 있다. 본정리 완결 판정에는 나머지 DAG를 닫고 초안 한 곳을 증명으로 바꾼 뒤, 본정리 자체를 새 export의 루트로 지정해 세 공리 검사와 nanoda를 다시 통과해야 한다.
 
-별도 빈 폴더에서 [재현 스크립트](check.sh)를 실행했다. 빌드와 nanoda가 다시 성공했으며 선언 수는 54,459개로 일치했다. [재현 실행 로그](replay.log) · [별도 커널 로그](../mr2016-replay.oHGkh4/kernel.log)
+별도 빈 폴더에서 `재현 스크립트`를 실행했다. 빌드와 nanoda가 다시 성공했으며 선언 수는 54,459개로 일치했다. `재현 실행 로그` · `별도 커널 로그`

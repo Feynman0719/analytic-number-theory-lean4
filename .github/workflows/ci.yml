@@ -58,7 +58,10 @@ jobs:
         run: lake exe cache get
 
       - name: Build and audit axioms (${{ matrix.group }})
-        run: python3 scripts/verify_all.py ${{ matrix.projects }} 2>&1 | tee verify-${{ matrix.group }}.log
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/verify_all.py ${{ matrix.projects }} 2>&1 | tee verify-${{ matrix.group }}.log
 
       - name: Upload verification log
         uses: actions/upload-artifact@v4

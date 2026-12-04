@@ -19,9 +19,9 @@ $$
 
 ## 코드는 어디서 읽는가?
 
-1. [정의](.runs/mr2016-final.Zqfjgq/MR5Definitions.lean)에서 두 구간의 합과 예외집합을 확인할 수 있다.
-2. [최종 정리](.runs/mr2016-final.Zqfjgq/MR2016TheoremOne.lean)의 `MR2016.theorem_1`이 모든 범위를 합친다. [긴 구간](.runs/mr2016-final.Zqfjgq/MR5LongTheorem.lean)에서는 누적합에 공통인 평균을 찾아 양 끝점에서 빼고, [짧은 구간](.runs/mr2016-final.Zqfjgq/MR5ShortTheorem.lean)에서는 소인수 조건을 만족하는 정수에 대한 평균제곱과 이 조건에서 빠진 정수의 개수를 결합한다.
-3. [증명 해설 및 원문 대조](.runs/mr2016-final.Zqfjgq/REPORT.md)에 핵심 부등식과 각 Lean 파일이 연결되어 있다. [타입과 공리](.runs/mr2016-final.Zqfjgq/TheoremOneAudit.log) 및 [독립 커널 로그](.runs/mr2016-final.Zqfjgq/theorem-kernel.log)가 본정리 단독 검사 결과다. nanoda가 의존 선언 82,089개를 검사했다. 표준 공리는 propext, Classical.choice, Quot.sound이며 미증명 가설은 없다.
+1. `정의`에서 두 구간의 합과 예외집합을 확인할 수 있다.
+2. `최종 정리`의 `MR2016.theorem_1`이 모든 범위를 합친다. `긴 구간`에서는 누적합에 공통인 평균을 찾아 양 끝점에서 빼고, `짧은 구간`에서는 소인수 조건을 만족하는 정수에 대한 평균제곱과 이 조건에서 빠진 정수의 개수를 결합한다.
+3. `증명 해설 및 원문 대조`에 핵심 부등식과 각 Lean 파일이 연결되어 있다. `타입과 공리` 및 `독립 커널 로그`가 본정리 단독 검사 결과다. nanoda가 의존 선언 82,089개를 검사했다. 표준 공리는 propext, Classical.choice, Quot.sound이며 미증명 가설은 없다.
 4. 1단계의 TargetDraft.lean은 명제 대조용 초안이다. 완성된 증명의 진입점은 위의 MR2016TheoremOne.lean이다. Mac의 Finder에서 숨김 폴더 .runs를 보려면 Command–Shift–마침표를 누른다.
 
 ## 재검증

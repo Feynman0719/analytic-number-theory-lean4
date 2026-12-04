@@ -1,8 +1,8 @@
 # MR2016 4단계 · §6 Lemma 13과 §8 Proposition 1
 
-**[신규 파일]** [§6 Lemma 13](MR4MixedMean.lean), [§8 Proposition 1](MR4Bounded.lean), [§2 구간 조건](MR4Parameters.lean), [전체 파일과 빌드 순서](modules.txt), [타입·공리 출력](MR4Audit.log)  
+**[신규 파일]** [§6 Lemma 13](MR4MixedMean.lean), [§8 Proposition 1](MR4Bounded.lean), [§2 구간 조건](MR4Parameters.lean), [전체 파일과 빌드 순서](modules.txt), `타입·공리 출력`  
 **[범위]** §6 혼합 평균제곱과 §8 주 다항식의 전 주파수 평균제곱을 증명했다. §8.3에 3단계 Lemma 3의 가중합 절약을 적용했다. Theorem 1의 짧은 구간 예외집합 상계는 후속 단계에 남는다.  
-**[재현 명령]** 프로젝트 루트에서 `sh .runs/mr2016-stage4.ivQRTH/verify.sh`를 실행한다. [고정 버전](lean-version.txt) · [소스 해시](SOURCE.sha256) · [이전 단계 입력 해시](DEPENDENCIES.sha256) · [재현 로그](replay.log)
+**[재현 명령]** 프로젝트 루트에서 `sh .runs/mr2016-stage4.ivQRTH/verify.sh`를 실행한다. [고정 버전](lean-version.txt) · [소스 해시](SOURCE.sha256) · [이전 단계 입력 해시](DEPENDENCIES.sha256) · `재현 로그`
 
 ## 원문과 최종 타입
 
@@ -27,7 +27,7 @@
 
 \(Y_1=1\)에서 나눗셈을 Lean의 전체 함수로 그대로 계산하면 \(\ell=0\)이 된다. 이 해석에는 직접적인 반례가 있다. \(Y_2=T=X\)로 놓고 \(a_1=1\), 나머지 계수를 0으로 택하면 \(A=1\)이므로 좌변은 \(2X\), 우변은 \(2C\)이다. 따라서 위의 정의역 구분은 모든 \(X\)에 대해 성립하는 원문 공식을 옮기는 데 필요하다. §8에서 사용하는 소수 구간은 이 특이점에 걸리지 않는다.
 
-[§6 원문 p. 1034](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=20) · [Lemma 13 타입](Audit13.log) · [주 다항식과 체 조건](MR4SieveMask.lean) · [명제별 의미 대조 기록](statement-audit.jsonl)
+[§6 원문 p. 1034](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=20) · `Lemma 13 타입` · [주 다항식과 체 조건](MR4SieveMask.lean) · `명제별 의미 대조 기록`
 
 ## 두 입력이 만나는 곳
 
@@ -43,9 +43,9 @@
 
 ## 재현 및 검증
 
-이번 실행의 Lean 소스 40개(단독 감사 모듈 포함)에서 `sorry`, `admit`, 신규 `axiom`은 0건이었다. 최종 명제에 남긴 미형식화 해석적 입력도 0개다. [명제·공리 대조](statement-audit.jsonl)
+이번 실행의 Lean 소스 40개(단독 감사 모듈 포함)에서 `sorry`, `admit`, 신규 `axiom`은 0건이었다. 최종 명제에 남긴 미형식화 해석적 입력도 0개다. `명제·공리 대조`
 
-고정 환경은 Lean 4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`이다. 재현 스크립트는 입력 해시와 control-storage 캐시를 대조하고 새 실행 폴더에 39개 모듈을 빌드한다. 최종 감사 모듈에서 37개 정리 각각의 타입과 공리를 출력한다. nanoda에는 `propext`, `Classical.choice`, `Quot.sound`만 허용한다. [전체 타입·공리 출력](MR4Audit.log) · [검사 설정](kernel.json) · [전체 커널 로그](kernel.log) · [Lemma 13 단독 로그](kernel13.log) · [Proposition 1 단독 로그](kernel-proposition.log)
+고정 환경은 Lean 4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`이다. 재현 스크립트는 입력 해시와 control-storage 캐시를 대조하고 새 실행 폴더에 39개 모듈을 빌드한다. 최종 감사 모듈에서 37개 정리 각각의 타입과 공리를 출력한다. nanoda에는 `propext`, `Classical.choice`, `Quot.sound`만 허용한다. `전체 타입·공리 출력` · [검사 설정](kernel.json) · `전체 커널 로그` · `Lemma 13 단독 로그` · `Proposition 1 단독 로그`
 
 | nanoda 검사 대상 | 전이 의존 선언 수 | 결과 |
 |---|---:|---|
@@ -53,9 +53,9 @@
 | §8 Proposition 1 단독 | 81,771 | 오류 0 |
 | 37개 정리의 합집합 | 81,777 | 오류 0 |
 
-새 재현 폴더에서 `verify.sh`가 종료 코드 0으로 끝났다. 전체 37개 정리와 Lemma 13 단독 검사의 타입·공리 출력, 두 증명 내보내기 파일, 커널 로그가 첫 실행과 바이트 단위로 일치했다. [전체 재빌드 커널 로그](../mr2016-stage4-replay.gexYXO/kernel.log) · [단독 재빌드 커널 로그](../mr2016-stage4-replay.gexYXO/kernel13.log) · [결과 해시](RESULTS.sha256)
+새 재현 폴더에서 `verify.sh`가 종료 코드 0으로 끝났다. 전체 37개 정리와 Lemma 13 단독 검사의 타입·공리 출력, 두 증명 내보내기 파일, 커널 로그가 첫 실행과 바이트 단위로 일치했다. `전체 재빌드 커널 로그` · `단독 재빌드 커널 로그` · [결과 해시](RESULTS.sha256)
 
-Proposition 1만 내보낸 증명 파일에서도 §6의 **mixed_mean_exact**, 3단계의 **weighted_saving**, 2단계의 **section_eight_three**가 실제 정리 선언으로 들어 있음을 확인했다. 따라서 두 단계의 가중합·혼합 평균값을 이용하는 연결을 최종 정리 하나에서 추적할 수 있다. [의존 선언 대조](proof-paths.log)
+Proposition 1만 내보낸 증명 파일에서도 §6의 **mixed_mean_exact**, 3단계의 **weighted_saving**, 2단계의 **section_eight_three**가 실제 정리 선언으로 들어 있음을 확인했다. 따라서 두 단계의 가중합·혼합 평균값을 이용하는 연결을 최종 정리 하나에서 추적할 수 있다. `의존 선언 대조`
 
 단독 내보내기와 의존 선언 대조는 `verify.sh`가 새로 만든 재현 폴더에서 아래처럼 실행한다.
 

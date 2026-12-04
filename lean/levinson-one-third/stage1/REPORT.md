@@ -36,9 +36,9 @@ $$
 
 ### 검증과 재현
 
-첫 깨끗한 빌드의 네 모듈과 공개 정리 72개가 통과했다. 각 정리의 공리는 `propext`, `Classical.choice`, `Quot.sound`이며 `nanoda_bin`은 내보낸 의존 선언 **65,293개**를 오류 없이 검사했다. `proofs.ndjson`의 SHA-256은 `cb5d71e58072daf51ce63584335341b71ba86c7595ce177342815b3c6913708a`이다. 별도 소비자 파일을 표준입력으로 컴파일하여, 위의 두 모멘트 필드와 수치 여유에서 엄격한 결론을 직접 적용할 수 있음도 확인했다. [실행 기록](stage1-verification.log) · [공리 출력](LevinsonReduction.log) · [독립 커널 로그](nanoda.log)
+첫 깨끗한 빌드의 네 모듈과 공개 정리 72개가 통과했다. 각 정리의 공리는 `propext`, `Classical.choice`, `Quot.sound`이며 `nanoda_bin`은 내보낸 의존 선언 **65,293개**를 오류 없이 검사했다. `proofs.ndjson`의 SHA-256은 `cb5d71e58072daf51ce63584335341b71ba86c7595ce177342815b3c6913708a`이다. 별도 소비자 파일을 표준입력으로 컴파일하여, 위의 두 모멘트 필드와 수치 여유에서 엄격한 결론을 직접 적용할 수 있음도 확인했다. `실행 기록` · `공리 출력` · `독립 커널 로그`
 
-최종 소스를 두 차례 빈 빌드 디렉터리에서 재현했다. `replay.Evb2hy`와 `replay.5pPW7W` 모두 종료 코드 0이며, 490,011,133바이트의 증명 스트림은 `cmp`로도 일치했다. 최종 영수증 9항목의 지문이 모두 같다. [두 번째 재현 기록](stage1-replay.log)
+최종 소스를 두 차례 빈 빌드 디렉터리에서 재현했다. `replay.Evb2hy`와 `replay.5pPW7W` 모두 종료 코드 0이며, 490,011,133바이트의 증명 스트림은 `cmp`로도 일치했다. 최종 영수증 9항목의 지문이 모두 같다. `두 번째 재현 기록`
 
 프로젝트 루트에서 다음 명령으로 소스·캐시 해시, 네 모듈의 경고 오류 빌드, 공개 정리 공리, 증명 스트림 및 독립 커널 결과를 다시 검사할 수 있다. 스크립트는 새 `replay.XXXXXX/`를 만들고 기존 영수증과 바이트 단위로 비교한다.
 
@@ -46,4 +46,4 @@ $$
 sh .runs/levinson-stage1.BLDvlc/reproduce.sh
 ```
 
-고정 의존성은 Lean 4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, `.runs/control-storage.YYtnzr`의 Track A·Ingham 캐시다. `nanoda_bin` 설정은 허용 목록 바깥 공리를 오류로 처리한다. 소스 검사는 네 신규 모듈의 `sorry`, `admit`, `axiom`, `native_decide`를 거부한다. [재현 스크립트](reproduce.sh) · [소스·캐시 지문](SOURCE.sha256) · [검사 설정](kernel.json) · [인증 산출물 지문](RECEIPT.sha256)
+고정 의존성은 Lean 4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, `.runs/control-storage.YYtnzr`의 Track A·Ingham 캐시다. `nanoda_bin` 설정은 허용 목록 바깥 공리를 오류로 처리한다. 소스 검사는 네 신규 모듈의 `sorry`, `admit`, `axiom`, `native_decide`를 거부한다. `재현 스크립트` · [소스·캐시 지문](SOURCE.sha256) · [검사 설정](kernel.json) · [인증 산출물 지문](RECEIPT.sha256)

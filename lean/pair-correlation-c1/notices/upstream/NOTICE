@@ -1,0 +1,28 @@
+EP1 lower bound, Palomar release candidate
+Cheolmin Kim. The Apache License, Version 2.0 applies to the author's
+licensable Lean proof code and reproduction scripts. It includes the
+project's numerical constants as expressed in the proof code insofar as
+they are covered by that grant. Standalone data files are absent.
+The Apache-2.0 grant also covers the author's licensable descriptive
+material and metadata in this repository. The earlier CC BY 4.0 permission
+for the author's licensable standalone documentation and metadata remains
+available for those portions. See RIGHTS.md for scope. The author's approval
+of these licensing terms is not approval of a particular public deposit.
+No license to any CGL ancillary file, or any permission on behalf of
+third parties, is given here.
+
+The root LICENSE reproduces the official Apache License, Version 2.0.
+Mathlib, Lean and the pinned upstream packages are fetched separately and
+retain their own notices and licenses. No PNT or Zeta23 module is required
+in the proof closure. The manuscript is distributed separately.
+
+The scripts check-lean-sources.py and validate-formalization.rb come from
+PalomarRegistry/PalomarTemplate at revision
+2891de4c48955af824969a263d31b25e7a9a1406 under Apache-2.0.
+verify-comparator.sh is adapted from the same revision. Its cache step
+is restricted to the imported modules and accepts --no-cache.
+https://github.com/PalomarRegistry/PalomarTemplate/tree/2891de4c48955af824969a263d31b25e7a9a1406
+
+The original proof development was directed by Cheolmin Kim with AI
+assistance as disclosed in the manuscript. The candidate uses the full
+local proof sources required by the two results.
