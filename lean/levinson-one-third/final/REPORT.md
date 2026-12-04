@@ -1,34 +1,34 @@
 # Levinson 자체 구현 트랙 · Stage 3–4
 
-`Levinson.proportion_gt_one_third`는 실수 높이 \(T\to+\infty\)에서 \(1/3<\liminf N_0(T)/N(T)\)를 증명한다. 공개 선언의 자유 매개변수와 가정은 0개다. \(N(T)\)는 \(0<\Re\rho<1,\ 0<\Im\rho<T\)인 Mathlib `riemannZeta`의 영점을 해석적 중복도로 합산한다. \(N_0(T)\)는 같은 합에 \(\Re\rho=1/2\) 조건을 더한다. 독립 타입 검사 파일은 최종 명제와 두 계수 정의, 구체적인 블록 모멘트 타입을 각각 검사한다. [최종 정리](LevinsonFinal.lean) · [타입 검사](SignatureAudit.lean) · `영점 계수 원본`
+`Levinson.proportion_gt_one_third`는 실수 높이 $T\to+\infty$에서 $1/3<\liminf N_0(T)/N(T)$를 증명한다. 공개 선언의 자유 매개변수와 가정은 0개다. $N(T)$는 $0<\Re\rho<1,\ 0<\Im\rho<T$인 Mathlib `riemannZeta`의 영점을 해석적 중복도로 합산한다. $N_0(T)$는 같은 합에 $\Re\rho=1/2$ 조건을 더한다. 독립 타입 검사 파일은 최종 명제와 두 계수 정의, 구체적인 블록 모멘트 타입을 각각 검사한다. [최종 정리](LevinsonFinal.lean) · [타입 검사](SignatureAudit.lean) · `영점 계수 원본`
 
 ## 평활 모멘트에서 이진 블록까지
 
 | 정리 | 증명 내용 |
 |---|---|
-| [`smooth_moments`](DifferentiateMoment.lean) | Stage 2B의 `young_lemma_three`에 \(\alpha=(-R+z)/L,\ \beta=(-R+z')/L,\ L=\log X\)를 대입한다. 단위원에서 \(f(0)+d f'(0)\)를 주는 Cauchy 적분을 두 번 적용한다. \(d=1\)이면 \(V=\zeta+\zeta'/L\)의 평활 모멘트는 \(c\int w+O(X/L)\)이고 \(d=0\)이면 \(\zeta\)의 평활 모멘트는 \(O(X)\)이다. [Cauchy 적분](CauchyWindow.lean) · [제타 곱](MomentIntegrand.lean) · [주항](MomentKernel.lean) |
-| [`young_lemma_three_length`](LengthWindow.lean) | 고정 \(0<\theta<1/2\)에서 길이 \(Y^\kappa\)의 지수 \(\theta/2\le\kappa\le\theta\)에 균등한 추정을 증명한다. \(\kappa\)는 오차 상수와 높이 문턱을 선택한 뒤 양화한다. 비대각항과 밀린 등고선에는 최대 길이 \(Y^\theta\)를 쓰고 이중 유수의 분모에는 \(\log M\ge(\theta/2)\log Y\)를 쓴다. 기존 Stage 2A·2B의 선언을 그대로 불러온다. |
-| [`block_moments`](RemoveWeight.lean) | \(D=X/\log X\)로 두고 하측 절단은 \([X,2X]\)에 지지시키며 \([X+D,2X-D]\)에서 1로 만든다. 상측 절단은 \([X-D,2X+D]\)에 지지시키며 \([X,2X]\)에서 1로 만든다. 두 절단의 값은 항상 0과 1 사이이고 질량을 \(X\)로 나누면 모두 1에 수렴한다. 비음수 모멘트 밀도의 이진 평균을 끼워 `main`과 `bounded`를 얻는다. [절단과 도함수 예산](SmoothBlock.lean) · [적분 부등식](BlockSandwich.lean) |
+| [`smooth_moments`](DifferentiateMoment.lean) | Stage 2B의 `young_lemma_three`에 $\alpha=(-R+z)/L,\ \beta=(-R+z')/L,\ L=\log X$를 대입한다. 단위원에서 $f(0)+d f'(0)$를 주는 Cauchy 적분을 두 번 적용한다. $d=1$이면 $V=\zeta+\zeta'/L$의 평활 모멘트는 $c\int w+O(X/L)$이고 $d=0$이면 $\zeta$의 평활 모멘트는 $O(X)$이다. [Cauchy 적분](CauchyWindow.lean) · [제타 곱](MomentIntegrand.lean) · [주항](MomentKernel.lean) |
+| [`young_lemma_three_length`](LengthWindow.lean) | 고정 $0<\theta<1/2$에서 길이 $Y^\kappa$의 지수 $\theta/2\le\kappa\le\theta$에 균등한 추정을 증명한다. $\kappa$는 오차 상수와 높이 문턱을 선택한 뒤 양화한다. 비대각항과 밀린 등고선에는 최대 길이 $Y^\theta$를 쓰고 이중 유수의 분모에는 $\log M\ge(\theta/2)\log Y$를 쓴다. 기존 Stage 2A·2B의 선언을 그대로 불러온다. |
+| [`block_moments`](RemoveWeight.lean) | $D=X/\log X$로 두고 하측 절단은 $[X,2X]$에 지지시키며 $[X+D,2X-D]$에서 1로 만든다. 상측 절단은 $[X-D,2X+D]$에 지지시키며 $[X,2X]$에서 1로 만든다. 두 절단의 값은 항상 0과 1 사이이고 질량을 $X$로 나누면 모두 1에 수렴한다. 비음수 모멘트 밀도의 이진 평균을 끼워 `main`과 `bounded`를 얻는다. [절단과 도함수 예산](SmoothBlock.lean) · [적분 부등식](BlockSandwich.lean) |
 
-상측 절단은 \(2X\) 바깥까지 양수이므로 원래 높이 \(X\)의 `Window`에 속할 수 없다. 두 절단 모두 \(Y=2X,\ s=\log Y/\log X\)에서 처리했다. \((R,\theta,d)\)를 \((Rs,\theta/s,ds)\)로 바꾸면 \(Y^{\theta/s}=X^\theta\), \(Rs/\log Y=R/\log X\), \(ds/\log Y=d/\log X\)가 정확히 성립한다. 따라서 적분하는 제타 함수, 도함수 계수, 유한 몰리파이어가 블록 전체에서 일치한다. \(s\to1\)일 때 주항 적분의 연속성이 원래 \(c\)를 돌려준다. Young의 식 (1.3), 정리 2, 보조정리 3 및 식 (3.4)와 대조했다. [Young (2010), §§1–3](https://arxiv.org/pdf/1002.4403)
+상측 절단은 $2X$ 바깥까지 양수이므로 원래 높이 $X$의 `Window`에 속할 수 없다. 두 절단 모두 $Y=2X,\ s=\log Y/\log X$에서 처리했다. $(R,\theta,d)$를 $(Rs,\theta/s,ds)$로 바꾸면 $Y^{\theta/s}=X^\theta$, $Rs/\log Y=R/\log X$, $ds/\log Y=d/\log X$가 정확히 성립한다. 따라서 적분하는 제타 함수, 도함수 계수, 유한 몰리파이어가 블록 전체에서 일치한다. $s\to1$일 때 주항 적분의 연속성이 원래 $c$를 돌려준다. Young의 식 (1.3), 정리 2, 보조정리 3 및 식 (3.4)와 대조했다. [Young (2010), §§1–3](https://arxiv.org/pdf/1002.4403)
 
 ## 매개변수와 최종 환원
 
-\(P(u)=u,\ Q(v)=1-v\)에서 사용한 상수는
+$P(u)=u,\ Q(v)=1-v$에서 사용한 상수는
 
-\[
+$$
  c=1+\frac1\theta\int_0^1 e^{2Rv}\int_0^1
  \big[(1-v)+\theta u(R(1-v)-1)\big]^2\,du\,dv .
-\]
+$$
 
-\(R=13/10,\ \theta=499/1000\)을 대입하고 두 적분을 원시함수로 계산하면
+$R=13/10,\ \theta=499/1000$을 대입하고 두 적분을 원시함수로 계산하면
 
-\[
+$$
  c=1+\frac{1000}{499}\left(\frac{342081169}{2636400000}e^{13/5}
                     -\frac{141334314041}{131820000000}\right).
-\]
+$$
 
-상계에는 \(e^{13/5}=(e^{13/20})^4\)와 유리 Taylor 나머지 상계를 사용했다. \(e^{13/15}\)의 하계에는 비음수 Taylor 부분합을 사용했다. `parameter_certificate`가 \(1\le c<237/100<e^{13/15}=e^{2R/3}\)과 \(1/3<1-\log c/R\)을 함께 증명한다. 이 여유와 두 블록 모멘트를 Stage 1 환원에 대입하면 최종 정리가 나온다. [산술 인증](ParameterCertificate.lean) · `Stage 1 환원`
+상계에는 $e^{13/5}=(e^{13/20})^4$와 유리 Taylor 나머지 상계를 사용했다. $e^{13/15}$의 하계에는 비음수 Taylor 부분합을 사용했다. `parameter_certificate`가 $1\le c<237/100<e^{13/15}=e^{2R/3}$과 $1/3<1-\log c/R$을 함께 증명한다. 이 여유와 두 블록 모멘트를 Stage 1 환원에 대입하면 최종 정리가 나온다. [산술 인증](ParameterCertificate.lean) · `Stage 1 환원`
 
 ## 재현 및 검증
 

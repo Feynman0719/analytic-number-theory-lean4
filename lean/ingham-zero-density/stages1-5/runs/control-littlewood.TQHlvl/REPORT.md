@@ -21,7 +21,7 @@ $e$의 상한은 매개변수에 의존할 수 있다. 우변의 오차 상수�
 | PNT+의 범위 | `rectangleIntegral_logDeriv_eq_sum_meromorphicOrderAt`은 무가중 부호 있는 약수를 센다. `rectangle_argumentChange_eq_two_pi_sum_meromorphicOrderAt`은 편각 변화와 정규화된 적분의 관계를 명시적으로 가정한다. 이 연구에서는 단순극 유수 정리를 $(s-q)f'/f$에 적용했고, 변별 로그의 존재와 부분적분을 증명했다. |
 | ①과의 일치 | `detector_order`는 추가 영점이나 중복 영점이 있어도 $m_{h_K}(\rho)\ge m_\zeta(\rho)$임을 보인다. `detector_count`는 원문의 식 (32)를 분모로 나누기 전의 형태로 준다. 높이 차이는 $H<\Im\rho\le T$이다. `ingham_rectangle`는 작은 양의 이동으로 $N(\sigma,e)=0$, $N(\sigma,T+e)=N(\sigma,T)$를 써서 모든 $T\ge2$에 적용한다. $\Re\rho=\sigma$, $\Im\rho=T$ 영점과 그 중복도가 모두 포함된다. |
 | 수평변 | $\Re h_K(4+it)\ge1/2$. 수평변에서 $\Re h_K$의 영점을 포함하는 유한집합의 크기를 반사함수와 Jensen 공식으로 제한한다. 반사함수의 (정칙화한) 바깥 반지름은 $15/4$, 안쪽 반지름은 $29/8$이다. $s=1$의 극을 먼저 제거해 $e\downarrow0$에서도 같은 추정을 쓴다. |
-| 오른쪽 수직변 | $\Re s\ge4$에서 $\|\log h_K(s)\|\le2^{-(\Re s-4)}$. Cauchy–Goursat로 오른쪽으로 옮겨 모든 실수 $H\le V$에서 $|\int_H^V\log|h_K(4+it)|dt|\le 1+2/\log2$를 얻었다. |
+| 오른쪽 수직변 | $\Re s\ge4$에서 $\lVert \log h_K(s)\rVert\le2^{-(\Re s-4)}$. Cauchy–Goursat로 오른쪽으로 옮겨 모든 실수 $H\le V$에서 $\lvert \int_H^V\log\rverth_K(4+it)\lvert dt\rvert\le 1+2/\log2$를 얻었다. |
 | ζ 자체 | `zeta_littlewood`는 ①의 각 영점과 중복도에 대한 등식이다. `zeta_littlewood_error`는 수평 오차를 $2\pi(2\log(20(6+T)^3)/\log(14/13)+3)$으로 제한한다. `weight_shift`는 왼쪽 변을 $\sigma-e$로 옮기면 가중합이 정확히 $eN(\sigma,T)$만큼 증가함을 증명한다. |
 
 문헌 대조는 Titchmarsh 2판 §9.9의 Littlewood 공식과 Chourasiya–Simonič §4 식 (32)를 기준으로 했다. 오른변을 4로 고정하고, 극을 피하는 이동 직사각형을 사용하고, 오른변 상계를 직접 증명했다. 원문의 수치 상수를 재현하는 작업은 포함하지 않았다. [원문 식 (32)](https://arxiv.org/html/2507.15184v1#S4)
