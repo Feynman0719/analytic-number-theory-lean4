@@ -7,9 +7,16 @@ This directory contains an unconditional Lean 4.36.0 formalization of **Theorem 
 **There exists an absolute constant $C > 1$** such that for every real-valued multiplicative function $f : \mathbb{N} \to \mathbb{R}$ satisfying $f(1) = 1$, $f(mn) = f(m)f(n)$ for coprime $m, n > 0$, and $|f(n)| \le 1$ for all $n > 0$, and for all real $X, h, \delta$ with $2 \le h \le X$ and $\delta > 0$:
 
 Writing the closed-endpoint interval average discrepancy for integer $x \in [X, 2X]$ as
-$$D(x) = \left|\frac{1}{h}\sum_{x \le n \le x+h} f(n) - \frac{1}{X}\sum_{X \le n \le 2X} f(n)\right|$$
+
+$$
+D(x) = \left|\frac{1}{h}\sum_{x \le n \le x+h} f(n) - \frac{1}{X}\sum_{X \le n \le 2X} f(n)\right|
+$$
+
 (both sums include both endpoints via `Finset.Icc`, defined in `final/MR5Definitions.lean`), the number of exceptional starting points satisfies
-$$\left|\left\{ x \in \mathbb{Z} \cap [X, 2X] : D(x) > \delta + 20000\,\frac{\log\log h}{\log h} \right\}\right| \;\le\; C X \left(\frac{(\log h)^{1/3}}{\delta^2 h^{\delta/25}} + \frac{1}{\delta^2 (\log X)^{1/50}}\right).$$
+
+$$
+\left|\left\{ x \in \mathbb{Z} \cap [X, 2X] : D(x) > \delta + 20000\,\frac{\log\log h}{\log h} \right\}\right| \;\le\; C X \left(\frac{(\log h)^{1/3}}{\delta^2 h^{\delta/25}} + \frac{1}{\delta^2 (\log X)^{1/50}}\right).
+$$
 
 The single absolute constant $C > 1$ applies uniformly to all $f, X, h, \delta$.
 

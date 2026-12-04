@@ -17,7 +17,7 @@ Young의 보조정리 4·5와 §6의 첫 번째 등고선 이동을 증명했다
 
 ## 식과 적용 범위
 
-- $w$의 지지는 $[T/4,2T]$ 안에 있고 $\Delta=T/\log T$이다. `Window T W j w`는 매끄러움과 $0\le r\le j$에서 $\|w^{(r)}\|_\infty\le W\Delta^{-r}$를 요구한다. 원하는 오차 차수마다 유한한 $j=j(A,\theta)$를 선택한다. `twisted_diagonal`의 명시적 이동 분리 조건은 $12/T\le |q|$로, 위 로그 척도 조건에서 충분히 큰 $T$에 성립한다.
+- $w$의 지지는 $[T/4,2T]$ 안에 있고 $\Delta=T/\log T$이다. `Window T W j w`는 매끄러움과 $0\le r\le j$에서 $\lVert w^{(r)}\rVert_\infty\le W\Delta^{-r}$를 요구한다. 원하는 오차 차수마다 유한한 $j=j(A,\theta)$를 선택한다. `twisted_diagonal`의 명시적 이동 분리 조건은 $12/T\le |q|$로, 위 로그 척도 조건에서 충분히 큰 $T$에 성립한다.
 - 비대각에서 $2\sqrt{hkmn}\,|\log(hm/kn)|\ge1$이다. $2r$회 부분적분과 $\Re s=r+3$으로의 오른쪽 이동을 함께 사용하면 항별 상계에서 $m^{-2}n^{-2}$를 남길 수 있다. 높이 지수의 감소량이 $r(1-2\theta)$라서 임의의 고정 $A$를 흡수한다.
 - $a=1/2+\alpha,\ b=1/2+\beta,\ U=d+iy,\ V=d+iz$로 두면 초기선의 제타 비는
   $$

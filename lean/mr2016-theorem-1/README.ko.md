@@ -9,7 +9,11 @@ $$
 D(x)=\left|\frac1h\sum_{x\le n\le x+h} f(n)-\frac1X\sum_{X\le n\le2X} f(n)\right|
 $$
 로 둔다. 두 합 모두 끝점을 포함한다. 임의의 $\delta>0$에 대해
-$$D(x)>\delta+20000\frac{\log\log h}{\log h}$$
+
+$$
+D(x)>\delta+20000\frac{\log\log h}{\log h}
+$$
+
 인 시작점 $x$의 개수는 다음 값 이하이다.
 $$
 CX\left(\frac{(\log h)^{1/3}}{\delta^2 h^{\delta/25}}+

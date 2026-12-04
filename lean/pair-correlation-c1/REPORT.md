@@ -9,7 +9,11 @@ This directory contains **232 Lean 4.36.0 modules** (`src/`) independently compi
 Let $\mathcal{A}_1$ (`W10EPDensity.Admissible`) be the full real Carneiro–Milinovich–Ramos admissible class: continuous, even, nonnegative $h \in L^1(\mathbb{R})$ with $h(0) > 0$ and $\widehat{h}(u) \le 0$ for $|u| \ge 1$ (with no extra smoothness, compact support, or $\widehat{h} \in L^1$ assumptions), where $\widehat{h}(u) = \int_{\mathbb{R}} h(x)e^{-2\pi i x u}\,dx$ and $D(h) = \widehat{h}(0) + \int_{-1}^1 |u|\widehat{h}(u)\,du$, $C_1 = \inf_{h \in \mathcal{A}_1} D(h)/h(0)$.
 
 With **zero external hypotheses and zero free parameters**:
-$$\frac{37187504835399}{28160000000000} \;\le\; C_1 \;<\; \frac{13208}{10000}$$
+
+$$
+\frac{37187504835399}{28160000000000} \;\le\; C_1 \;<\; \frac{13208}{10000}
+$$
+
 (i.e. $1.3205790069388849\ldots \le C_1 < 1.3208$, interval width $< 0.0002209931$).
 
 - **Global Dual Lower Bound (`PC22.infimum_lower`)**:
@@ -18,7 +22,10 @@ $$\frac{37187504835399}{28160000000000} \;\le\; C_1 \;<\; \frac{13208}{10000}$$
 - **Primal Upper Bound & Single-Test-Function Method Ceiling (`PairCorrelation.method_ceiling`)**:
   - Reuses Cheolmin Kim's Apache-2.0 Lean 4 formalization (`W10CGLWitness.normalized_witness`; see [`NOTICE`](./NOTICE) and [`notices/`](./notices/)) of the degree-40 numerical witness of Chirre–Gonçalves–de Laat (2020) and the rigorous upper endpoint `1.3208` of Carneiro–Milinovich–Ramos (2023) on the exact same `Admissible` class.
   - Proves unconditionally that the single-EP1 method ceiling satisfies
-    $$2 - C_1 \;\le\; \frac{19132495164601}{28160000000000} \;<\; 0.679420993062.$$
+
+    $$
+    2 - C_1 \;\le\; \frac{19132495164601}{28160000000000} \;<\; 0.679420993062.
+    $$
 
 ### 2. Layer 2 — RH-Conditional Simple-Zeros Transfer (`PairCorrelation.RH_simple`)
 

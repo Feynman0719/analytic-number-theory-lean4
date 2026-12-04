@@ -7,9 +7,16 @@ This directory contains **289 Lean 4.36.0 modules** (83 upper-bound modules in `
 ### 1. Unconditional Two-Sided Theorem (`SplineGap.Dual.unconditionalTwoSided`)
 
 Let $\mathcal{C}^+(4)$ (`SplineGap.Cplus4` in `upper/Extremal.lean`) be the supremum of
-$$\frac{g(0) - 4\int_{|t|>1} \max(\hat{g}(t), 0)\,dt}{\int_{-\infty}^{\infty} |g(x)|\,dx}$$
+
+$$
+\frac{g(0) - 4\int_{|t|>1} \max(\hat{g}(t), 0)\,dt}{\int_{-\infty}^{\infty} |g(x)|\,dx}
+$$
+
 over all continuous, even, integrable real functions $g$ with positive $L^1$ mass and integrable positive Fourier tail on $\{|t|>1\}$. With **zero external hypotheses and zero free parameters**:
-$$0.85104 \;<\; \frac{1}{\mathcal{C}^+(4)} \;<\; 0.8510511196544499.$$
+
+$$
+0.85104 \;<\; \frac{1}{\mathcal{C}^+(4)} \;<\; 0.8510511196544499.
+$$
 
 - **Upper Bound (`upper/FourierResult.lean`: `SplineGap.unconditional`)**:
   - Proves $1/\mathcal{C}^+(4) < 8510511196544499 / 10^{16}$ using an optimized 14-fold B-spline ($B_{14}$) witness with 157 exact rational coefficients (denominator $10^{15}$, scale $28t$, support radius $163/28$).
@@ -24,5 +31,9 @@ $$0.85104 \;<\; \frac{1}{\mathcal{C}^+(4)} \;<\; 0.8510511196544499.$$
 
 - `SplineGap.witnessMargin` proves **unconditionally** that the contradiction margin exceeds $1.0808$ for all $x \ge 2 \times 10^{18}$ using kernel-proved derivative norms of the $B_{14}$ witness.
 - `SplineGap.primeInterval` proves that for all real $x \ge 4$, there exists a prime $p$ with
-  $$x < p \le x + 0.8510511196544499\sqrt{x}\log x,$$
+
+  $$
+  x < p \le x + 0.8510511196544499\sqrt{x}\log x,
+  $$
+
   taking three **explicit hypotheses** (`RiemannHypothesis`, `MalkoInput` encoding Malko's explicit formula and analytic sum bounds for $x \ge 2 \times 10^{18}$, and `FiniteData` encoding the published prime-gap table up to $2 \times 10^{18}$). None of these are declared as axioms.
