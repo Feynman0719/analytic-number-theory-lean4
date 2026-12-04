@@ -179,7 +179,7 @@ PROJECTS = [
     {
         "name": "cubefree-short-intervals",
         # The finite cell certificates evaluate powers up to 2^938.
-        "lean_options": ["-Dexponentiation.threshold=2000"],
+        "lean_options": ["-j", "1", "-Dexponentiation.threshold=2000"],
         "dirs": [
             ROOT / "lean/cubefree-short-intervals",
             ROOT / "lean/cubefree-short-intervals/continuation",
@@ -201,6 +201,7 @@ PROJECTS = [
     },
     {
         "name": "fourier-extremal-cplus4-upper",
+        "lean_options": ["-j", "1"],
         "dirs": [ROOT / "lean/fourier-extremal-cplus4/upper"],
         "deps": [],
         "exclude": {"Audit"},
@@ -211,6 +212,7 @@ PROJECTS = [
     },
     {
         "name": "fourier-extremal-cplus4-dual",
+        "lean_options": ["-j", "1"],
         "dirs": [ROOT / "lean/fourier-extremal-cplus4/dual"],
         "deps": ["fourier-extremal-cplus4-upper"],
         "exclude": {"NumericalAudit"},
@@ -234,6 +236,7 @@ PROJECTS = [
     },
     {
         "name": "cmqr-extremal-half",
+        "lean_options": ["-j", "1"],
         "dirs": [ROOT / "lean/cmqr-extremal-series/half"],
         "deps": ["fourier-extremal-cplus4-upper"],
         "exclude": {"SignatureAudit", "MethodAudit", "PrimalAudit"},
@@ -246,6 +249,7 @@ PROJECTS = [
     },
     {
         "name": "cmqr-extremal-series",
+        "lean_options": ["-j", "1"],
         "dirs": [ROOT / "lean/cmqr-extremal-series/series"],
         "deps": ["cmqr-extremal-half", "fourier-extremal-cplus4-upper"],
         "exclude": {"SeriesAudit"},
@@ -262,6 +266,7 @@ PROJECTS = [
     },
     {
         "name": "rh-prime-gap-tail",
+        "lean_options": ["-j", "1"],
         "dirs": [ROOT / "lean/rh-prime-gap-tail/src"],
         "deps": [],
         "exclude": {"SignatureAudit"},
@@ -383,6 +388,7 @@ def compile_project(
     proj: dict, lean_bin: str, base_lean_path: str, environment: dict, builds: dict[str, str]
 ) -> str:
     name = proj["name"]
+    lean_options = proj.get("lean_options", [])
     out_dir = BUILD_ROOT / name
     mods = discover_modules(proj["dirs"], proj["exclude"])
     order = topo_sort(mods)
@@ -415,25 +421,30 @@ def compile_project(
         if out_dir.exists():
             shutil.rmtree(out_dir)
         out_dir.mkdir()
-        for mod, olean in outputs.items():
+        for index, (mod, olean) in enumerate(outputs.items(), 1):
+            print(f"  [{name} {index}/{len(outputs)}] {mod}", flush=True)
             src = mods[mod]
             olean.parent.mkdir(parents=True, exist_ok=True)
             cmd = [
-                lean_bin, "-DwarningAsError=true", *proj.get("lean_options", []),
+                lean_bin, "-DwarningAsError=true", *lean_options,
                 "-o", str(olean), str(src),
             ]
             res = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
             if res.returncode != 0:
-                print(f"FAILED compiling {mod} ({src}):", file=sys.stderr)
+                print(
+                    f"FAILED compiling {mod} ({src}, return code {res.returncode}):",
+                    file=sys.stderr,
+                )
                 print(res.stdout, file=sys.stderr)
                 print(res.stderr, file=sys.stderr)
                 sys.exit(1)
         stamp.write_text(build_id + "\n")
 
     for mod, decls in proj["axioms"]:
+        print(f"  [{name}] Auditing {mod}", flush=True)
         snippet = f"import {mod}\n" + "\n".join(f"#print axioms {d}" for d in decls) + "\n"
         res = subprocess.run(
-            [lean_bin, "--json", "--stdin"],
+            [lean_bin, *lean_options, "--json", "--stdin"],
             cwd=ROOT,
             env=env,
             input=snippet,

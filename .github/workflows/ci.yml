@@ -32,18 +32,24 @@ jobs:
   verify-lean:
     needs: integrity
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         include:
           - group: classical-core
             projects: "newman ingham short-interval-primes levinson"
           - group: mr2016-and-counterexamples
             projects: "mr2016 conrey-przz-stage1 rmap-b1a rmap-b2a rlang"
-          - group: extremal-cmqr-and-cplus4
-            projects: "fourier-extremal-cplus4-upper fourier-extremal-cplus4-dual cmqr-extremal-half cmqr-extremal-series"
-          - group: extremal-prime-tail-and-cubefree
-            projects: "rh-prime-gap-tail cubefree-short-intervals pritsker-problem-1-4 grh-lean-improvements"
+          - group: fourier-cplus4
+            projects: "fourier-extremal-cplus4-dual"
+          - group: cmqr-extremal
+            projects: "cmqr-extremal-series"
+          - group: cubefree
+            projects: "cubefree-short-intervals"
+          - group: prime-tail-and-support
+            projects: "rh-prime-gap-tail pritsker-problem-1-4 grh-lean-improvements"
           - group: pair-correlation-c1
             projects: "pair-correlation-c1"
     steps:
@@ -60,10 +66,13 @@ jobs:
         run: lake exe cache get
 
       - name: Build and audit axioms (${{ matrix.group }})
+        timeout-minutes: 150
+        env:
+          MALLOC_ARENA_MAX: "1"
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/verify_all.py ${{ matrix.projects }} 2>&1 | tee verify-${{ matrix.group }}.log
+          python3 -u scripts/verify_all.py ${{ matrix.projects }} 2>&1 | tee verify-${{ matrix.group }}.log
 
       - name: Compile the public statement index
         if: matrix.group == 'classical-core'

@@ -76,7 +76,7 @@ The Fourier extremal bounds below are unconditional. Their arithmetic applicatio
 
 ## Verification & Reproducibility
 
-The [verifier](./scripts/verify_all.py) builds 18 registered targets in isolated directories and checks their named headline declarations for the standard Lean axioms. GitHub Actions runs five Lean matrix jobs. The root Lake library covers Newman. The Mathlib-only statement index is also compiled in CI.
+The [verifier](./scripts/verify_all.py) builds 18 registered targets in isolated directories and checks their named headline declarations for the standard Lean axioms. GitHub Actions runs seven Lean matrix jobs with up to three running concurrently. The root Lake library covers Newman. The Mathlib-only statement index is also compiled in CI.
 
 ```sh
 # On macOS use: shasum -a 256 -c VERIFIED_CACHE.sha256

@@ -76,7 +76,7 @@ Newman을 빌드하고 대표 선언 네 개의 공리를 검사합니다. 독�
 
 ## 검증 및 재현
 
-[검증 스크립트](./scripts/verify_all.py)는 등록된 대상 18개를 격리된 경로에서 빌드하고 각 대표 정리의 공리를 검사합니다. GitHub Actions는 5개 매트릭스 잡으로 실행합니다. 루트 Lake 라이브러리는 Newman을 제공하며, CI에서 Mathlib만 가져오는 진술 모음도 컴파일합니다.
+[검증 스크립트](./scripts/verify_all.py)는 등록된 대상 18개를 격리된 경로에서 빌드하고 각 대표 정리의 공리를 검사합니다. GitHub Actions는 7개 매트릭스 잡을 최대 3개씩 실행합니다. 루트 Lake 라이브러리는 Newman을 제공하며, CI에서 Mathlib만 가져오는 진술 모음도 컴파일합니다.
 
 ```sh
 # macOS에서는 shasum -a 256 -c VERIFIED_CACHE.sha256
