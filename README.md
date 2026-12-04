@@ -15,7 +15,19 @@ This repository organizes Lean 4 formalizations, quantitative improvements, and 
 
 ## Category A — New Results (Open Problems & Explicit Improvements)
 
-### 1. Optimal Short-Interval Cubefree Theorem & Large-$x$ Threshold Improvements (Kumchev et al. Theorems 2 & 3)
+### 1. Two-Sided Unconditional Fourier Extremal Bounds for $1/\mathcal{C}^+(4)$ & RH Short-Interval Primes
+- **Status**: **100% Unconditional Lean 4 + `nanoda_bin` two-sided theorem (zero external inputs for $1/\mathcal{C}^+(4)$) + RH-conditional prime-interval bridge (explicit hypotheses) · Publication priority unconfirmed**
+- **Directory**: [`lean/fourier-extremal-cplus4/`](./lean/fourier-extremal-cplus4/) ([`REPORT.md`](./lean/fourier-extremal-cplus4/REPORT.md))
+- **Mathematical Statement**:
+  - **Unconditional two-sided bound** (`SplineGap.Dual.unconditionalTwoSided`): For the Carneiro–Milinovich–Soundararajan Fourier extremal constant $\mathcal{C}^+(4)$ (`SplineGap.Cplus4`),
+    $$0.85104 \;<\; \frac{1}{\mathcal{C}^+(4)} \;<\; 0.8510511196544499.$$
+    The upper bound (`SplineGap.unconditional`, via a 14-fold B-spline $B_{14}$ witness with 157 rational coefficients) improves F. Malko's 2026-11-26 bound (`0.851051124384193`) by **$4.7297431 \times 10^{-9}$**, while the global dual lower bound (`5319/6250 = 0.85104`, via periodic piecewise-linear $\times \operatorname{sinc}(x/L)$ duality and Gaussian approximate identity) pins down the global optimum across all admissible functions to within $1.112 \times 10^{-5}$.
+  - **RH-conditional prime interval** (`SplineGap.primeInterval`): Under explicit hypotheses (`RiemannHypothesis`, `MalkoInput`, `FiniteData`), every real $x \ge 4$ satisfies $\exists p\ \text{prime},\ x < p \le x + 0.8510511196544499\sqrt{x}\log x$ (with witness derivative norms and $x \ge 2\times 10^{18}$ margin $> 1.0808$ proved unconditionally in Lean).
+- **Exact Lean 4 + `nanoda_bin` Scope**:
+  - **289 Lean 4 modules** (83 in `upper/`, 206 in `dual/`) compiled with `-DwarningAsError=true -DautoImplicit=false`, 0 forbidden constructs, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`.
+  - `upper/` (**59,518 decls, 0 `nanoda_bin` errors**, 557 public theorems), `dual/` (**88,548 decls, 0 `nanoda_bin` errors**, 241 public theorems).
+
+### 2. Optimal Short-Interval Cubefree Theorem & Large-$x$ Threshold Improvements (Kumchev et al. Theorems 2 & 3)
 - **Status**: **100% Unconditional Lean 4 + `nanoda_bin` formalization (zero unformalized inputs) · Publication priority unconfirmed**
 - **Directory**: [`lean/cubefree-short-intervals/`](./lean/cubefree-short-intervals/) ([`REPORT.md`](./lean/cubefree-short-intervals/REPORT.md))
 - **Mathematical Statement**:
@@ -27,7 +39,7 @@ This repository organizes Lean 4 formalizations, quantitative improvements, and 
   - **148 Lean 4 modules** compiled with `-DwarningAsError=true -DautoImplicit=false`, 0 forbidden constructs, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`.
   - `OptimalCubefree` (**52,293 decls, 0 `nanoda_bin` errors**), `ImprovedCubefree` / `TailCases` (**47,482 decls, 0 `nanoda_bin` errors**).
 
-### 2. Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
+### 3. Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
 - **Status**: **Hand proof complete · Partial Lean 4 + `nanoda_bin` formalization (analytic inputs explicit) · Publication priority unconfirmed**
 - **Directory**: [`lean/pritsker-problem-1-4/`](./lean/pritsker-problem-1-4/) ([`REPORT.md`](./lean/pritsker-problem-1-4/REPORT.md))
 - **Mathematical Statement**: For all integer polynomial-type weights $w(x) = \prod_{i=1}^k |Q_i(x)|^{a_i}$ on $[0,1]$ ($0 \ne Q_i \in \mathbb{Z}[x]$, $\deg Q_i \le m_i$, $a_i > 0$, $\alpha = \sum a_i m_i$) and weighted capacity $c_w = \exp(-V_w)$,

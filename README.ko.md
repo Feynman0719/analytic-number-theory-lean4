@@ -15,7 +15,19 @@
 
 ## A. 새 증명 및 정량 개선
 
-### 1. 세제곱자유 정수 최적 단구간 정리 및 큰 $x$ 상수 개선 (Kumchev 외 정리 2·3)
+### 1. 푸리에 극값 상수 $1/\mathcal{C}^+(4)$ 완전 무조건 양면 정리 및 RH 조건부 짧은 구간 소수
+- **상태**: **100% 무조건 Lean 4 + `nanoda_bin` 양면 완증($1/\mathcal{C}^+(4)$ 외부 가정 0건) + RH 조건부 소수 구간 연결(명시적 가설) · 출판 우선성 미확정**
+- **경로**: [`lean/fourier-extremal-cplus4/`](./lean/fourier-extremal-cplus4/) ([`REPORT.md`](./lean/fourier-extremal-cplus4/REPORT.md))
+- **수학적 명제**:
+  - **무조건 양면 부등식** (`SplineGap.Dual.unconditionalTwoSided`): Carneiro–Milinovich–Soundararajan 푸리에 극값 상수 $\mathcal{C}^+(4)$ (`SplineGap.Cplus4`)에 대해
+    $$0.85104 \;<\; \frac{1}{\mathcal{C}^+(4)} \;<\; 0.8510511196544499.$$
+    상계(`SplineGap.unconditional`, $B_{14}$ 157계수 증인)는 F. Malko의 2026-11-26 상계(`0.851051124384193`)를 **$4.7297431 \times 10^{-9}$** 개선하며, 전역 쌍대 하계(`5319/6250 = 0.85104`, 주기 구간선형 $\times \operatorname{sinc}(x/L)$ 쌍대 구성 + 가우시안 근사항등원)는 모든 허용 함수 전체에서 전역 최적값을 오차 $1.112 \times 10^{-5}$ 이내로 확정합니다.
+  - **RH 조건부 소수 구간** (`SplineGap.primeInterval`): 명시적 가설(`RiemannHypothesis`, `MalkoInput`, `FiniteData`) 아래 모든 실수 $x \ge 4$에 대해 $(x, x + 0.8510511196544499\sqrt{x}\log x]$ 안에 소수가 존재합니다(도함수 노름과 $x\ge 2\times 10^{18}$ 여유 $>1.0808$은 Lean 내부에서 무조건 증명).
+- **Lean 4 + `nanoda_bin` 인증 범위**:
+  - **289개 Lean 4 모듈**(`upper/` 83개, `dual/` 206개) `-DwarningAsError=true -DautoImplicit=false` 컴파일, 금지 구문 0건, 표준 3대 공리 전용.
+  - `upper/` (**59,518 decls, `nanoda_bin` 오류 0**, 557공개정리), `dual/` (**88,548 decls, `nanoda_bin` 오류 0**, 241공개정리).
+
+### 2. 세제곱자유 정수 최적 단구간 정리 및 큰 $x$ 상수 개선 (Kumchev 외 정리 2·3)
 - **상태**: **100% 무조건 Lean 4 + `nanoda_bin` 완증(미형식화 입력 0건) · 출판 우선성 미확정**
 - **경로**: [`lean/cubefree-short-intervals/`](./lean/cubefree-short-intervals/) ([`REPORT.md`](./lean/cubefree-short-intervals/REPORT.md))
 - **수학적 명제**:
@@ -27,7 +39,7 @@
   - **148개 Lean 4 모듈** `-DwarningAsError=true -DautoImplicit=false` 컴파일, 금지 구문 0건, 표준 3대 공리 전용.
   - `OptimalCubefree` (**52,293 decls, `nanoda_bin` 오류 0**), `ImprovedCubefree` / `TailCases` (**47,482 decls, `nanoda_bin` 오류 0**).
 
-### 2. Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
+### 3. Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
 - **상태**: **손증명 완료 · 부분 Lean 4 + `nanoda_bin` 형식화(해석적 입력 명시) · 출판 우선성 미확정**
 - **경로**: [`lean/pritsker-problem-1-4/`](./lean/pritsker-problem-1-4/) ([`REPORT.md`](./lean/pritsker-problem-1-4/REPORT.md))
 - **수학적 명제**: $[0,1]$ 위의 모든 정수 다항식형 가중치 $w(x) = \prod_{i=1}^k |Q_i(x)|^{a_i}$ ($0 \ne Q_i \in \mathbb{Z}[x]$, $\deg Q_i \le m_i$, $a_i > 0$, $\alpha = \sum a_i m_i$)와 가중 용량 $c_w = \exp(-V_w)$에 대해

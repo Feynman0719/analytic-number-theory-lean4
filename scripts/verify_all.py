@@ -194,6 +194,25 @@ PROJECTS = [
             ("TailCases", ["Cubefree.Improved.third_above_million"]),
         ],
     },
+    {
+        "name": "fourier-extremal-cplus4-upper",
+        "dirs": [ROOT / "lean/fourier-extremal-cplus4/upper"],
+        "deps": [],
+        "exclude": {"Audit"},
+        "axioms": [
+            ("FourierResult", ["SplineGap.unconditional"]),
+            ("PrimeResult", ["SplineGap.witnessMargin", "SplineGap.primeInterval"]),
+        ],
+    },
+    {
+        "name": "fourier-extremal-cplus4-dual",
+        "dirs": [ROOT / "lean/fourier-extremal-cplus4/dual"],
+        "deps": ["fourier-extremal-cplus4-upper"],
+        "exclude": {"NumericalAudit"},
+        "axioms": [
+            ("DualNumerical", ["SplineGap.Dual.unconditionalTwoSided"]),
+        ],
+    },
 ]
 
 IMPORT_RE = re.compile(r"^\s*(?:public\s+|meta\s+|private\s+)*import\s+([A-Za-z0-9_.]+)")
