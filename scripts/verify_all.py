@@ -178,6 +178,8 @@ PROJECTS = [
     },
     {
         "name": "cubefree-short-intervals",
+        # The finite cell certificates evaluate powers up to 2^938.
+        "lean_options": ["-Dexponentiation.threshold=2000"],
         "dirs": [
             ROOT / "lean/cubefree-short-intervals",
             ROOT / "lean/cubefree-short-intervals/continuation",
@@ -416,7 +418,10 @@ def compile_project(
         for mod, olean in outputs.items():
             src = mods[mod]
             olean.parent.mkdir(parents=True, exist_ok=True)
-            cmd = [lean_bin, "-DwarningAsError=true", "-o", str(olean), str(src)]
+            cmd = [
+                lean_bin, "-DwarningAsError=true", *proj.get("lean_options", []),
+                "-o", str(olean), str(src),
+            ]
             res = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
             if res.returncode != 0:
                 print(f"FAILED compiling {mod} ({src}):", file=sys.stderr)
