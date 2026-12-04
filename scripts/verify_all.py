@@ -213,6 +213,59 @@ PROJECTS = [
             ("DualNumerical", ["SplineGap.Dual.unconditionalTwoSided"]),
         ],
     },
+    {
+        "name": "pair-correlation-c1",
+        "dirs": [ROOT / "lean/pair-correlation-c1/src"],
+        "deps": [],
+        "exclude": {"SignatureAudit"},
+        "axioms": [
+            ("PairCorrelation", [
+                "PairCorrelation.C1_two_sided",
+                "PairCorrelation.exact_method_ceiling",
+                "PairCorrelation.method_ceiling",
+                "PairCorrelation.RH_simple",
+            ]),
+        ],
+    },
+    {
+        "name": "cmqr-extremal-half",
+        "dirs": [ROOT / "lean/cmqr-extremal-series/half"],
+        "deps": ["fourier-extremal-cplus4-upper"],
+        "exclude": {"SignatureAudit", "MethodAudit", "PrimalAudit"},
+        "axioms": [
+            ("TwoSided", ["CMQR.D_half_two_sided"]),
+            ("Three", ["CMQR.Three.numerical"]),
+            ("Arithmetic", ["CMQR.cubicNonresidue"]),
+            ("Progressions", ["CMQR.leastPrimeBound"]),
+        ],
+    },
+    {
+        "name": "cmqr-extremal-series",
+        "dirs": [ROOT / "lean/cmqr-extremal-series/series"],
+        "deps": ["cmqr-extremal-half", "fourier-extremal-cplus4-upper"],
+        "exclude": {"SeriesAudit"},
+        "axioms": [
+            ("APResult", ["CMQR.D_three_two_sided"]),
+            ("ThirdResult", ["CMQR.D_third_two_sided"]),
+            ("QuarterResult", ["CMQR.D_quarter_two_sided"]),
+            ("SeriesArithmetic", [
+                "CMQR.leastPrimeSeries",
+                "CMQR.quarticNonresidue",
+                "CMQR.quinticNonresidue",
+            ]),
+        ],
+    },
+    {
+        "name": "rh-prime-gap-tail",
+        "dirs": [ROOT / "lean/rh-prime-gap-tail/src"],
+        "deps": [],
+        "exclude": {"SignatureAudit"},
+        "axioms": [
+            ("TailExtremal", ["PrimeTail.M_two_sided"]),
+            ("TailTransfer", ["PrimeTail.uniform_tail"]),
+            ("TailMoment", ["PrimeTail.second_moment_limsup", "PrimeTail.second_moment_lt"]),
+        ],
+    },
 ]
 
 IMPORT_RE = re.compile(r"^\s*(?:public\s+|meta\s+|private\s+)*import\s+([A-Za-z0-9_.]+)")
@@ -353,6 +406,9 @@ def compile_project(proj: dict, lean_bin: str, base_lean_path: str) -> None:
                     if bad:
                         print(f"ERROR: Disallowed axioms {bad} in {line}", file=sys.stderr)
                         sys.exit(1)
+            elif "does not depend on any axioms" in line:
+                print(f"  {line}")
+                checked_count += 1
         if checked_count != len(decls):
             print(
                 f"ERROR: Expected {len(decls)} axiom lines for {mod}, got {checked_count}",
@@ -363,13 +419,30 @@ def compile_project(proj: dict, lean_bin: str, base_lean_path: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--project", action="append", help="Run only named project(s)")
+    parser.add_argument("--project", action="append", default=[], help="Run only named project(s)")
+    parser.add_argument("projects", nargs="*", help="Optional positional project name(s)")
     args = parser.parse_args()
 
+    by_name = {p["name"]: p for p in PROJECTS}
+    requested = list(args.project) + list(args.projects)
+    selected: set[str] | None = None
+    if requested:
+        unknown = [x for x in requested if x not in by_name]
+        if unknown:
+            print(f"ERROR: Unknown project(s): {unknown}", file=sys.stderr)
+            sys.exit(1)
+        selected = set()
+        stack = list(requested)
+        while stack:
+            cur = stack.pop()
+            if cur in selected:
+                continue
+            selected.add(cur)
+            stack.extend(by_name[cur]["deps"])
+
     lean_bin, base_lean_path = get_base_env()
-    selected = set(args.project) if args.project else None
     for proj in PROJECTS:
-        if selected and proj["name"] not in selected:
+        if selected is not None and proj["name"] not in selected:
             continue
         compile_project(proj, lean_bin, base_lean_path)
     print("\nALL SELECTED PROJECTS VERIFIED SUCCESSFULLY.")

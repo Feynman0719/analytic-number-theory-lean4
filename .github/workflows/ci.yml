@@ -10,15 +10,12 @@ permissions:
   contents: read
 
 jobs:
-  verify:
+  integrity:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-
-      - name: Install elan and Lean toolchain
-        uses: leanprover/lean-action@v1
 
       - name: Verify SHA-256 source registries
         run: |
@@ -29,11 +26,43 @@ jobs:
       - name: Run Pritsker Problem 1.4 exact rational interval check
         run: python3 -I -O lean/pritsker-problem-1-4/verify_numeric.py
 
+      - name: Static soundness scan
+        run: sh scripts/static_scan.sh
+
+  verify-lean:
+    needs: integrity
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: classical-core
+            projects: "newman ingham short-interval-primes levinson"
+          - group: mr2016-and-counterexamples
+            projects: "mr2016 conrey-przz-stage1 rmap-b1a rmap-b2a rlang"
+          - group: extremal-cmqr-and-cplus4
+            projects: "fourier-extremal-cplus4-upper fourier-extremal-cplus4-dual cmqr-extremal-half cmqr-extremal-series"
+          - group: extremal-prime-tail-and-cubefree
+            projects: "rh-prime-gap-tail cubefree-short-intervals pritsker-problem-1-4 grh-lean-improvements"
+          - group: pair-correlation-c1
+            projects: "pair-correlation-c1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install elan and Lean toolchain
+        uses: leanprover/lean-action@v1
+
       - name: Fetch Mathlib cache
         run: lake exe cache get
 
-      - name: Build default Lake target (Newman)
-        run: lake build
+      - name: Build and audit axioms (${{ matrix.group }})
+        run: python3 scripts/verify_all.py ${{ matrix.projects }} 2>&1 | tee verify-${{ matrix.group }}.log
 
-      - name: Run static scan and full multi-project verification
-        run: sh scripts/verify_all.sh
+      - name: Upload verification log
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-log-${{ matrix.group }}
+          path: verify-${{ matrix.group }}.log
