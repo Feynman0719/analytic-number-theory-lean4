@@ -7,14 +7,27 @@
 
 Lean 4 formalizations of four landmark theorems in analytic number theory — **Matomäki–Radziwiłł (2016) Theorem 1**, **Newman's conjecture ($\Lambda \ge 0$)**, **Levinson's $\kappa > 1/3$ theorem**, and **Ingham's zero-density theorem** — all **unconditional** (zero external literature hypotheses) and using only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
-| Theorem | Main Lean Declaration | Statement Summary | Lean Lines | Directory |
-|---|---|---|---:|---|
-| **Matomäki–Radziwiłł (2016, *Annals*) Thm 1** | `MR2016.theorem_1` | $\exists C>1\ \forall f, X, h, \delta:\ \lvert\lbrace x \in [X,2X] : D(x) > \delta + 20000\frac{\log\log h}{\log h}\rbrace \rvert \le CX\bigl(\frac{(\log h)^{1/3}}{\delta^2 h^{\delta/25}} + \frac{1}{\delta^2(\log X)^{1/50}}\bigr)$ | 12,858 | [`lean/mr2016-theorem-1/`](./lean/mr2016-theorem-1/) |
-| **Newman's conjecture $\Lambda \ge 0$** (Rodgers–Tao 2020 / Dobner 2020) | `Newman.realZeroTimes_nonnegative`, `Newman.infinitely_many_nonreal_zeros` | For every $t < 0$, $H(t, z)$ has infinitely many non-real zeros (ODE-free proof; no prior Lean formalization found in Mathlib/PNT+/SALT as of 2026-12) | 2,759 | [`lean/newman-conjecture/`](./lean/newman-conjecture/) |
-| **Levinson's $\kappa > 1/3$** (Young 2010) | `Levinson.proportion_gt_one_third` | $\frac{1}{3} < \liminf_{T\to\infty} N_0(T)/N(T)$ (counted with multiplicity, via Young's shifted moments) | 11,001 | [`lean/levinson-one-third/`](./lean/levinson-one-third/) |
-| **Ingham zero-density** | `control_ingham_density` | $N(\sigma, T) \ll T^{3(1-\sigma)/(2-\sigma)}(\log T)^5$ for $\frac{1}{2} \le \sigma \le 1, T \ge 2$ (includes shifted 4th moment of $\zeta(\frac{1}{2}+it)$) | 8,617 | [`lean/ingham-zero-density/`](./lean/ingham-zero-density/) |
+| Theorem | Main Lean Declaration | Statement Summary | Directory |
+|---|---|---|---|
+| **Matomäki–Radziwiłł (2016, *Annals*) Thm 1** | `MR2016.theorem_1` | Quantitative bound on exceptional integer starting points for bounded multiplicative functions. | [`lean/mr2016-theorem-1/`](./lean/mr2016-theorem-1/) |
+| **Newman's conjecture $\Lambda \ge 0$** (Rodgers–Tao 2020 / Dobner 2021) | `Newman.realZeroTimes_nonnegative`, `Newman.infinitely_many_nonreal_zeros` | For every $t < 0$, $H(t, z)$ has infinitely many non-real zeros (ODE-free proof; no prior Lean formalization found in Mathlib/PNT+/SALT as of 2026-12) | [`lean/newman-conjecture/`](./lean/newman-conjecture/) |
+| **Levinson's $\kappa > 1/3$** (Young 2010) | `Levinson.proportion_gt_one_third` | $\frac{1}{3} < \liminf_{T\to\infty} N_0(T)/N(T)$ (counted with multiplicity, via Young's shifted moments) | [`lean/levinson-one-third/`](./lean/levinson-one-third/) |
+| **Ingham zero-density** | `control_ingham_density` | $N(\sigma, T) \ll T^{3(1-\sigma)/(2-\sigma)}(\log T)^5$ for $\frac{1}{2} \le \sigma \le 1, T \ge 2$ (includes a shifted fourth-moment estimate) | [`lean/ingham-zero-density/`](./lean/ingham-zero-density/) |
 
 > **Review & Provenance Notice**: Built with an **AI-assisted formalization workflow** (Lean 4.36.0 + Mathlib `fc4f59e5` + independent local cross-check via `lean4export` and `nanoda_bin v0.4.32`). Proofs are checked by the Lean kernel, but **theorem statements and literature interfaces have not yet been reviewed by a human expert** — issues, audits, and PRs are very welcome. Nothing in this repository claims a proof of the Riemann Hypothesis.
+
+---
+
+## Quick start
+
+Install [Elan](https://lean-lang.org/install/) and Python 3, then run these commands from the repository root.
+
+```sh
+lake exe cache get
+python3 scripts/verify_all.py newman
+```
+
+This compiles Newman and audits its four headline declarations. For the independent kernel and the complete build, see [Verification & Reproducibility](#verification--reproducibility).
 
 ---
 
@@ -34,25 +47,25 @@ Lean 4 formalizations of four landmark theorems in analytic number theory — **
 | Project | Headline Declaration(s) | Summary | Lean Lines | Directory |
 |---|---|---|---:|---|
 | **Short-interval PNT ($\theta > 5/8$)** | `control_ingham_short_primes` | $\psi(x+x^\theta)-\psi(x) \sim x^\theta$ and $p_{n+1}-p_n \ll_\varepsilon p_n^{5/8+\varepsilon}$ *(built largely on SALT + PNT+)*. | 21,815 | [`lean/short-interval-primes/`](./lean/short-interval-primes/) |
-| **Short-interval cubefree integers** | `Cubefree.cubefree_short_interval_iff`, `one_from_200`, `half_from_675` | All-$x \ge 2$ threshold $C \ge (2^{1/7}\log 2)^{-1}$ (necessity at $x=2$); large-$x$ thresholds $\log x \ge 200, 675$ vs. Kumchev et al. Thm 4's unoptimized $2300, 75000$. | 7,020 | [`lean/cubefree-short-intervals/`](./lean/cubefree-short-intervals/) |
-| **Analytic counterexamples** | `RMap.f2_zero`, `B2.continuous_beurling_counterexample`, `RLang.continuous_beurling_weil_witness` | Off-line zero ($\operatorname{Re}\rho>2$) of odd-FE series $f_{\kappa_-}$, continuous positive Beurling prime measure ($\rho=3/4$), and negative Weil witness $Q_{B2.F}(g)=-9/4096<0$. | 1,612 | [`lean/rmap-barriers/`](./lean/rmap-barriers/) |
-| **`grh-lean` helper improvements** | `PositiveType.card_mul_sum_det_eq_zero_le`, `New.isSpread_tight_of_second_moment`, `New.exists_few_two_stage_master` | Removes finite Fourier/`AddChar` dependencies and tightens greedy covering constants `5/2 → 3/2` (and `5/2 → 1` in Poincaré regime). | 458 | [`lean/grh-lean-improvements/`](./lean/grh-lean-improvements/) |
+| **Short-interval cubefree integers** | `Cubefree.cubefree_short_interval_iff`, `one_from_200`, `half_from_675` | Exact threshold for every $x \ge 2$ $C \ge (2^{1/7}\log 2)^{-1}$ (necessity at $x=2$); thresholds for large $x$ $\log x \ge 200, 675$ vs. Kumchev et al. Thm 4's unoptimized $2300, 75000$. | 7,020 | [`lean/cubefree-short-intervals/`](./lean/cubefree-short-intervals/) |
+| **Analytic counterexamples** | `RMap.f2_zero`, `B2.continuous_beurling_counterexample`, `RLang.continuous_beurling_weil_witness` | Off-line zero ($\Re \rho>2$) of odd-FE series $f_{\kappa_-}$, continuous positive Beurling prime measure ($\rho=3/4$), and negative Weil witness $Q_{B2.F}(g)=-9/4096<0$. | 1,612 | [`lean/rmap-barriers/`](./lean/rmap-barriers/) |
+| **`grh-lean` helper improvements** | `PositiveTypeBypass.card_mul_sum_det_eq_zero_le`, `FewTranslatesBypass.isSpread_tight_of_second_moment`, `FewTranslatesBypass.IsTightSpread.exists_few_two_stage_master` | Removes finite Fourier/`AddChar` dependencies and tightens greedy covering constants `5/2 → 3/2` (and `5/2 → 1` in Poincaré regime). | 458 | [`lean/grh-lean-improvements/`](./lean/grh-lean-improvements/) |
 
 ---
 
 ## Fourier Extremal Bounds & Quantitative Improvements
 
-Each row below splits cleanly into an **unconditional** 1D Fourier extremal bound (zero external hypotheses) and a **conditional** arithmetic consequence taking an explicit literature hypothesis structure (audited 1:1 in [`INTERFACE_AUDIT.md`](./INTERFACE_AUDIT.md)):
+The Fourier extremal bounds below are unconditional. Their arithmetic applications take explicit literature inputs documented in [`INTERFACE_AUDIT.md`](./INTERFACE_AUDIT.md).
 
 | Target | Literature Baseline | Certified Bound (Unconditional Part) | Conditional Arithmetic Bridge | Lines | Report |
 |---|---|---|---|---:|---|
 | **RH large prime-gap tail & 2nd moment** | Constant `163` (Erdős–Harcos–Kharel–Maga–Mezei–Toroczkai, *Math. Ann.* 388, 2024, Thm 1.8 — unoptimized) | $7.402109216 < M \le 7.44969616587$ | Under `RH` + `RHPrimeGapInput`: tail constant `< 24` for all $x\ge 2, N>0$; 2nd moment $\le 4.5395$ | 4,862 | [`REPORT.md`](./lean/rh-prime-gap-tail/REPORT.md) |
-| **CMQR extremal constants ($k=1/2, 3, 1/3, 1/4$)** | CMQR (2024, `arXiv:2404.08380`, Thm 5) | $D(1/2) \in (0.6624, 0.664361)$, $D(3) \in (0.886431, 0.886591)$, $D(1/3) \in (0.605844, 0.609481)$, $D(1/4) \in (0.568770, 0.572409)$ | Under `*ExplicitInput` (encoding CMQR Thm 3 & 6 `limsup ≤ D(k)`): GRH non-residue & AP least prime bounds | 4,126 | [`REPORT.md`](./lean/cmqr-extremal-series/REPORT.md) |
+| **CMQR extremal constants ($k=1/2, 3, 1/3, 1/4$)** | CMQR (2024, `arXiv:2404.08380`, Thm 5) | $D(1/2) \in (0.6624, 0.664361)$, $D(3) \in (0.886431, 0.886591)$, $D(1/3) \in (0.605844, 0.609481)$, $D(1/4) \in (0.568770, 0.572409190)$ | Under `*ExplicitInput` (encoding CMQR Thm 3 & 6 `limsup ≤ D(k)`): GRH non-residue & AP least prime bounds | 4,126 | [`REPORT.md`](./lean/cmqr-extremal-series/REPORT.md) |
 | **Simple-zeros pair correlation $C_1$** | Primal `< 1.3208` (CGL 2020 / CMR 2023, formalized by Kim) | $\frac{37187504835399}{28160000000000} \le C_1 < \frac{13208}{10000}$ (new global dual lower bound; $2 - C_1 < 0.679421$) | Under `RH → MontgomeryInput`: $m_1 \ge 2 - C_1 > 0.6792$ | 9,861 | [`REPORT.md`](./lean/pair-correlation-c1/REPORT.md) |
-| **CMS prime-interval constant $1/\mathcal{C}^+(4)$** | Primal `0.851051124` (Malko 2026) | $0.85104 < 1/\mathcal{C}^+(4) < 0.8510511196544499$ (global optimum pinned within $1.11\times 10^{-5}$) | Under `RH` + `MalkoInput` + `FiniteData`: $\exists p \in (x, x + 0.85105112\sqrt{x}\log x]$ for $x \ge 4$ | 63,354 | [`REPORT.md`](./lean/fourier-extremal-cplus4/REPORT.md) |
+| **CMS prime-interval constant $1/\mathcal{C}^+(4)$** | Primal `0.851051124` (Malko 2026) | $0.85104 < 1/\mathcal{C}^+(4) < 0.8510511196544499$ (global optimum pinned within $1.112\times 10^{-5}$) | Under `RH` + `MalkoInput` + `FiniteData`: $\exists p \in (x, x + 0.85105112\sqrt{x}\log x]$ for $x \ge 4$ | 63,354 | [`REPORT.md`](./lean/fourier-extremal-cplus4/REPORT.md) |
 
 ### Hand Proof with Partial Lean Support
-- **Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1** ([`lean/pritsker-problem-1-4/REPORT.md`](./lean/pritsker-problem-1-4/REPORT.md)): Full resolution $\max_w B(w) = B(w_*) \in (0.9903591821, 0.9903591823)$ lives in the **hand proof** (`REPORT.md`). Weighted capacity $c_w$ is **not** defined in Lean (`V_w` is a free real parameter, `h_var` is a hypothesis, and `pritsker_jacobi_attainment` is definitional `rfl`); Lean verifies the algebraic reduction, unconditional existence of $u_*$, and the real harmonic maximum principle, paired with exact rational script `verify_numeric.py`.
+- **Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1** ([`lean/pritsker-problem-1-4/REPORT.md`](./lean/pritsker-problem-1-4/REPORT.md)): Full resolution $\max_w B(w) = B(w_{\ast}) \in (0.9903591821, 0.9903591823)$ lives in the **hand proof** (`REPORT.md`). Weighted capacity $c_w$ is **not** defined in Lean (`V_w` is a free real parameter, `h_var` is a hypothesis, and `pritsker_jacobi_attainment` is definitional `rfl`); Lean verifies the algebraic reduction, unconditional existence of $u_{\ast}$, and the real harmonic maximum principle, paired with exact rational script `verify_numeric.py`.
 
 ---
 
@@ -63,23 +76,28 @@ Each row below splits cleanly into an **unconditional** 1D Fourier extremal boun
 
 ## Verification & Reproducibility
 
-All 18 projects are registered in [`scripts/verify_all.py`](./scripts/verify_all.py) and built in 5 parallel GitHub Actions matrix jobs in [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) (with `set -euo pipefail`, uploading full build + `#print axioms` logs as CI artifacts). Currently `lakefile.toml` exposes `Newman` as a Lake library, while all 18 projects are verified in isolated build directories by `scripts/verify_all.py`.
+The [verifier](./scripts/verify_all.py) builds 18 registered targets in isolated directories and checks their named headline declarations for the standard Lean axioms. GitHub Actions runs five Lean matrix jobs. The root Lake library covers Newman. The Mathlib-only statement index is also compiled in CI.
 
-```bash
-# 1. Verify SHA-256 checksums of all 1,335 Lean source files
-sha256sum -c VERIFIED_CACHE.sha256   # macOS: shasum -a 256 -c VERIFIED_CACHE.sha256
-
-# 2. Fetch pinned Mathlib cache (Lean 4.36.0)
+```sh
+# On macOS use: shasum -a 256 -c VERIFIED_CACHE.sha256
+sha256sum -c VERIFIED_CACHE.sha256
 lake exe cache get
-
-# 3. Static soundness scan (0 sorry/axiom/native_decide/etc.)
-sh scripts/static_scan.sh
-
-# 4. Build & check #print axioms for selected project(s) (dependencies auto-resolved)
-python3 scripts/verify_all.py newman mr2016
-# Or verify all 18 projects:
 sh scripts/verify_all.sh
 ```
+
+Run `python3 scripts/verify_all.py mr2016` for MR2016 and its dependencies. Repeated runs reuse a build only when its source fingerprint, dependency fingerprints and pinned environment match. The source registry includes 1,336 Lean files, including `Statements.lean` and archived source copies.
+
+### Independent kernel replay
+
+Install Rust and fetch the Mathlib cache, then run these commands from the repository root.
+
+```sh
+cargo install --locked --git https://github.com/ammkrn/nanoda_lib \
+  --rev 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929 --bin nanoda_bin
+sh scripts/verify_newman.sh
+```
+
+The command builds the pinned `lean4export` with the repository toolchain, exports the 90 Newman roots in `Audit.lean`, and runs `nanoda_bin` 0.4.32 with strict axiom enforcement. It retains the export, root list, settings, log and SHA-256 checksums in the printed `.lake/newman-kernel.*` directory. The classical-core CI job runs this replay and uploads its logs and checksums. Earlier reports preserve historical independent check counts. Historical receipts can refer to exports, logs and binaries kept outside this checkout, so a current replay comes with its own checksums.
 
 ---
 

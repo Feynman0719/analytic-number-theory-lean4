@@ -2,7 +2,7 @@
 
 **[신규 파일]** [§6 Lemma 13](MR4MixedMean.lean), [§8 Proposition 1](MR4Bounded.lean), [§2 구간 조건](MR4Parameters.lean), [전체 파일과 빌드 순서](modules.txt), `타입·공리 출력`  
 **[범위]** §6 혼합 평균제곱과 §8 주 다항식의 전 주파수 평균제곱을 증명했다. §8.3에 3단계 Lemma 3의 가중합 절약을 적용했다. Theorem 1의 짧은 구간 예외집합 상계는 후속 단계에 남는다.  
-**[재현 명령]** 프로젝트 루트에서 `sh .runs/mr2016-stage4.ivQRTH/verify.sh`를 실행한다. [고정 버전](lean-version.txt) · [소스 해시](SOURCE.sha256) · [이전 단계 입력 해시](DEPENDENCIES.sha256) · `재현 로그`
+**[공개 재현]** 공개 저장소 루트에서 Mathlib 캐시를 받은 뒤 `python3 scripts/verify_all.py mr2016`을 실행한다. 이 명령은 해당 Lean 소스와 의존 대상을 빌드하고 대표 선언의 공리를 검사한다. 이 보고서의 독립 커널 수치와 영수증은 당시 로컬 실행 기록이다. [환경](lean-version.txt) · [소스 해시](SOURCE.sha256)
 
 ## 원문과 최종 타입
 

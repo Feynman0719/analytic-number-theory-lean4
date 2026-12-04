@@ -53,6 +53,8 @@ jobs:
 
       - name: Install elan and Lean toolchain
         uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
 
       - name: Fetch Mathlib cache
         run: lake exe cache get
@@ -62,6 +64,38 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/verify_all.py ${{ matrix.projects }} 2>&1 | tee verify-${{ matrix.group }}.log
+
+      - name: Compile the public statement index
+        if: matrix.group == 'classical-core'
+        run: lake env lean -DautoImplicit=false -DwarningAsError=true Statements.lean
+
+      - name: Install pinned independent kernel
+        if: matrix.group == 'classical-core'
+        run: >
+          cargo install --locked --git https://github.com/ammkrn/nanoda_lib
+          --rev 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929 --bin nanoda_bin
+
+      - name: Verify Newman with the independent kernel
+        if: matrix.group == 'classical-core'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh scripts/verify_newman.sh 2>&1 | tee verify-newman-kernel.log
+
+      - name: Upload Newman kernel evidence
+        if: always() && matrix.group == 'classical-core'
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-newman-kernel
+          if-no-files-found: ignore
+          include-hidden-files: true
+          path: |
+            verify-newman-kernel.log
+            .lake/newman-kernel.*/kernel.log
+            .lake/newman-kernel.*/kernel.json
+            .lake/newman-kernel.*/export.log
+            .lake/newman-kernel.*/roots.txt
+            .lake/newman-kernel.*/SHA256SUMS
 
       - name: Upload verification log
         uses: actions/upload-artifact@v4

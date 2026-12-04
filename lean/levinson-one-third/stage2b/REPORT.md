@@ -42,14 +42,6 @@ $$
 
 ## 재현
 
-아래 명령은 이 보고서가 있는 디렉터리에서 실행한다. 새 `replay.XXXXXX/`에 세 모듈을 순서대로 빌드하고 선언의 공리를 조사한 뒤 원시 증명 내보내기를 엄격한 독립 커널로 검사한다. 루트의 영수증이 있으면 새 영수증과 바이트 단위로 비교한다.
-
-```sh
-shasum -a 256 -c SOURCE.sha256
-shasum -a 256 -c RECEIPT.sha256
-sh reproduce.sh
-```
-
-고정 환경과 입력 파일은 [DEPENDENCIES.sha256](DEPENDENCIES.sha256), 검사기 설정은 [kernel.json](kernel.json), 전체 재현 절차는 `reproduce.sh`에 있다. Stage 1과 2A의 소스 목록, 해당 단계에서 읽는 캐시, 기반 Track A 캐시의 해시를 확인한다. 빌드 옵션은 `-DwarningAsError=true -DautoImplicit=false`이다. [시그니처 검사](signature-check.txt)는 선형/선형 Perron 항과 $P(x)=x,\theta=1/4,\alpha=\beta=0$인 실제 모멘트를 별도로 인스턴스화한다.
+공개 저장소 루트에서 Mathlib 캐시를 받은 뒤 `python3 scripts/verify_all.py levinson`을 실행한다. 이 명령은 해당 Lean 소스와 의존 대상을 빌드하고 대표 선언의 공리를 검사한다. 이 보고서의 독립 커널 수치와 영수증은 당시 로컬 실행 기록이다.
 
 Stage 3의 이동변수 미분과 평활 제거, Stage 4의 매개변수 산술 및 Levinson의 최종 비율 부등식은 후속 범위다.

@@ -34,15 +34,6 @@ $$
 
 ## 재현
 
-현재 프로젝트 루트에서 다음 명령을 실행한다.
-
-```sh
-cd .runs/rlang-b2-weil.omm27o
-shasum -a 256 -c SOURCE.sha256
-shasum -a 256 -c RECEIPT.sha256
-sh reproduce.sh
-```
-
-재현 스크립트는 고정 Mathlib 커밋과 기존 B2a의 소스·영수증·import할 8개 `.olean`의 해시를 확인한다. 새 하위 디렉터리에서 세 모듈을 경고 오류 모드로 빌드하고, 6개 정리의 공리 출력을 대조한다. 이어 증명 의존 폐포를 내보내 허용 목록 밖의 공리를 오류로 처리하는 `nanoda_bin` 검사를 실행하고 원 영수증과 대조한다. `재현 스크립트` · [커널 설정](kernel.json) · [소스 해시](SOURCE.sha256)
+공개 저장소 루트에서 Mathlib 캐시를 받은 뒤 `python3 scripts/verify_all.py rlang`를 실행한다. 이 명령은 해당 Lean 소스와 의존 대상을 빌드하고 대표 선언의 공리를 검사한다. 이 보고서의 독립 커널 수치와 영수증은 당시 로컬 실행 기록이다.
 
 두 새 빌드 디렉터리에서 Lean 4.36.0 / Mathlib `fc4f59e5`의 `-DwarningAsError=true` 빌드와 엄격 커널 검사가 모두 종료 코드 0으로 끝났다. 두 번 모두 50,525개 선언을 통과했고, 6개 정리의 공리는 각각 `propext`, `Classical.choice`, `Quot.sound`였다. 세 새 소스의 금지 구문 검사도 통과했다. 두 `proofs.ndjson`의 SHA-256은 모두 `b4e31934c68e8ea15edd1b6e14f560710e4c66dbc5396dbc3bb185aca97eb2ef`이고 영수증 전체가 일치했다. `환경` · `공리 출력` · `커널 로그` · [원 영수증](RECEIPT.sha256) · `재현 기록`

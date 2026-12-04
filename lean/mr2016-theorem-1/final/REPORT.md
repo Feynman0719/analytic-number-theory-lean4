@@ -2,7 +2,7 @@
 
 **[신규 파일]** [Theorem 1 증명](MR2016TheoremOne.lean), [정수 예외집합 정의](MR5Definitions.lean), [짧은 구간 증명](MR5ShortTheorem.lean), [긴 구간 증명](MR5LongTheorem.lean), [전체 빌드 순서](modules.txt)  
 **[범위]** 모든 $2\le h\le X$, $\delta>0$와 모든 실수값 1-유계 곱셈적 함수에 대해 원문의 정량적 정수 예외집합 상계를 증명했다. 절대상수 $C$는 $f,X,h,\delta$에 균등하고 $C'=20000$이다.  
-**[재현 명령]** 프로젝트 루트에서 `sh .runs/mr2016-final.Zqfjgq/verify.sh`를 실행하면 새 실행 디렉터리에서 엄격 컴파일, 명제 대조, 두 독립 커널 검사를 수행한다. [환경](lean-version.txt) · `명제 대조` · `본정리의 타입과 공리` · `본정리 단독 nanoda` · `재현 로그`
+**[공개 재현]** 공개 저장소 루트에서 Mathlib 캐시를 받은 뒤 `python3 scripts/verify_all.py mr2016`을 실행한다. 이 명령은 해당 Lean 소스와 의존 대상을 빌드하고 대표 선언의 공리를 검사한다. 이 보고서의 독립 커널 수치와 영수증은 당시 로컬 실행 기록이다. [환경](lean-version.txt) · [소스 해시](SOURCE.sha256)
 
 ## 명제와 원문 대조
 

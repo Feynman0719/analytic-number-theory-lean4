@@ -37,6 +37,6 @@ $$
 - Expdb에서 Basic/Definitions, Fourier/Bump, Fourier/L2Integral을 포팅했다. Bump와 L2Integral에서 이름이 바뀐 보조정리와 인스턴스 표기를 고쳤다. Salt에서 급수의 적분 비교 보조정리를 재사용했다. 원 라이선스는 LICENSE-Apache-2.0에 있다. [Expdb의 Fourier 추정](https://github.com/teorth/expdb/blob/e5010ca118ad2402771327354fff9ffb4c1e4d74/Expdb/Fourier/L2Integral.lean) · [Salt의 급수 보조정리](https://github.com/jyh/salt/blob/9a14110f9fdfc7427f93284203aca1582b00e12a/Salt/SW/MobiusRateClose.lean)
 - `semantic/Certificate.lean`은 정수 $K$와 유한합 $\sum\mu(n)/n^s$를 직접 적고 실제 $\zeta M_K-1$로 두 상계를 다시 증명한다. 공개 명제를 별도로 추출한 `semantic/Types.lean`의 sorry는 타입 검사에만 사용한다. 커널 내보내기는 증명이 있는 Certificate와 연구 모듈만 가져온다. 정의, 지수, 양화 순서, 범위와 상수에 대한 조항 대조를 마쳤다. 독립 인간 심사는 pending이다.
 - 장애 분류는 Mathlib 공백이다. 고정 환경에서 이번 증명에 필요한 계수별 가중 평균값 부등식과 절단 뫼비우스 계수 제곱합을 직접 형식화해 해결했다. ③에 남은 보조정리는 없다. Ingham 전체에는 ④ 임계선 제타 4차 모멘트, ⑤ Gabriel 보간, ⑥ 끝점 추정 및 균등 재합산이 남았다.
-- 같은 워크스페이스에서 `sh replay.sh`는 새 로컬 실행 폴더에 소스만 복사하고 엄격 빌드, 공리 출력, 증명 내보내기, nanoda 검사를 수행한다. `axioms.log`는 공개 선언의 공리와 공개 정리의 타입, `compile.log`는 내부 선언의 공리를 담는다.
+- 공개 저장소 루트에서 Mathlib 캐시를 받은 뒤 `python3 scripts/verify_all.py ingham`을 실행한다. 이 명령은 해당 Lean 소스와 의존 대상을 빌드하고 대표 선언의 공리를 검사한다. 이 보고서의 독립 커널 수치와 영수증은 당시 로컬 실행 기록이다.
 
 최종 엄격 빌드와 nanoda의 종료 코드는 모두 0이다. nanoda는 의존성 포함 62,549개 선언을 오류 없이 검사했다. 집계 대상 50개, 감사용 3개, Salt 보조정리 1개를 더한 54개 선언 각각에서 정확히 propext, Classical.choice, Quot.sound 세 공리가 출력되었다. 54개 선언을 커널에 보낸 내보내기에서 이름으로 다시 확인하고, 압축 해제한 증명과 소스의 SHA-256을 대조했다. 개별 결과는 receipt-check.log, source-check.log, kernel.log에 있다. 검증 종료는 2026-11-29 13:38:57 KST이다. 13:13:14부터 25분 43초가 소요되었다.

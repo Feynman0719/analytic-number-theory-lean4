@@ -9,6 +9,9 @@ and verifies `#print axioms` for every flagship theorem.
 from __future__ import annotations
 
 import argparse
+import fcntl
+import hashlib
+import json
 import os
 import re
 import shutil
@@ -22,7 +25,7 @@ BUILD_ROOT = ROOT / ".lake" / "verify_build"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 # Ordered list of (project_name, [source_dirs_in_order], [(module, [decls])])
-#Note: if a project depends on an upstream project's build dir, list `deps` separately.
+# External project dependencies are listed in build order.
 PROJECTS = [
     {
         "name": "newman",
@@ -160,16 +163,16 @@ PROJECTS = [
         "deps": [],
         "exclude": set(),
         "axioms": [
-            ("PositiveTypeBypass", ["PositiveType.card_mul_sum_det_eq_zero_le"]),
+            ("PositiveTypeBypass", ["PositiveTypeBypass.card_mul_sum_det_eq_zero_le"]),
             ("FewTranslatesBypass", [
-                "New.isSpread_tight_of_second_moment",
-                "New.isSpread_of_second_moment",
+                "FewTranslatesBypass.isSpread_tight_of_second_moment",
+                "FewTranslatesBypass.isSpread_of_second_moment",
             ]),
             ("TwoStageGreedy", [
-                "New.exists_few_two_stage_master",
-                "New.exists_few_le_finrank_iSup_range_tight",
-                "New.exists_few_b4_regime",
-                "New.isSpread_of_second_moment_compat",
+                "FewTranslatesBypass.IsTightSpread.exists_few_two_stage_master",
+                "FewTranslatesBypass.IsTightSpread.exists_few_le_finrank_iSup_range_tight",
+                "FewTranslatesBypass.IsTightSpread.exists_few_b4_regime",
+                "FewTranslatesBypass.isSpread_of_second_moment_compat",
             ]),
         ],
     },
@@ -303,6 +306,9 @@ def discover_modules(dirs: list[Path], exclude: set[str]) -> dict[str, Path]:
             mod = ".".join(rel.with_suffix("").parts)
             if mod in exclude or f.stem in exclude:
                 continue
+            previous = mods.get(mod)
+            if previous is not None and previous.read_bytes() != f.read_bytes():
+                raise ValueError(f"Conflicting sources for module {mod}: {previous} and {f}")
             mods[mod] = f
     return mods
 
@@ -339,82 +345,104 @@ def topo_sort(mods: dict[str, Path]) -> list[str]:
     return order
 
 
-def compile_project(proj: dict, lean_bin: str, base_lean_path: str) -> None:
+AXIOM_REPORT = re.compile(
+    r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+)
+
+
+def check_axioms(output: str, declarations: list[str]) -> None:
+    expected = set(declarations)
+    checked = set()
+    for line in output.splitlines():
+        message = json.loads(line)
+        if message["severity"] != "information":
+            raise ValueError(message["data"])
+        report = AXIOM_REPORT.fullmatch(message["data"].strip())
+        if report is None:
+            raise ValueError(f"Unrecognized axiom report: {message['data']}")
+        name, names = report.groups()
+        if name not in expected or name in checked:
+            raise ValueError(f"Unexpected or duplicate axiom report for {name}")
+        used = {axiom.strip() for axiom in (names or "").split(",") if axiom.strip()}
+        bad = used - ALLOWED_AXIOMS
+        if bad:
+            raise ValueError(f"Disallowed axioms for {name}: {', '.join(sorted(bad))}")
+        print(f"  {message['data'].strip()}")
+        checked.add(name)
+    if checked != expected:
+        raise ValueError(f"Missing axiom reports for {', '.join(sorted(expected - checked))}")
+
+
+def file_digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def compile_project(
+    proj: dict, lean_bin: str, base_lean_path: str, environment: dict, builds: dict[str, str]
+) -> str:
     name = proj["name"]
     out_dir = BUILD_ROOT / name
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    dep_paths = [str(BUILD_ROOT / d) for d in proj["deps"]]
-    lean_path = os.pathsep.join([str(out_dir), *dep_paths, base_lean_path])
-    env = os.environ.copy()
-    env["LEAN_PATH"] = lean_path
-
     mods = discover_modules(proj["dirs"], proj["exclude"])
     order = topo_sort(mods)
+    dependencies = {dep: builds[dep] for dep in proj["deps"]}
+    inputs = json.dumps({
+        "environment": environment,
+        "dependencies": dependencies,
+        "modules": {
+            mod: [str(path.relative_to(ROOT)), file_digest(path)] for mod, path in mods.items()
+        },
+    }, sort_keys=True).encode()
+    build_id = hashlib.sha256(inputs).hexdigest()
+    stamp = out_dir / "build-id"
+    outputs = {
+        mod: out_dir / Path(*mod.split(".")).with_suffix(".olean") for mod in order
+    }
+    cached = (
+        stamp.is_file()
+        and stamp.read_text().strip() == build_id
+        and all(olean.is_file() for olean in outputs.values())
+    )
 
-    print(f"\n=== [{name}] Building {len(order)} modules ===")
-    built = 0
-    skipped = 0
-    for mod in order:
-        src = mods[mod]
-        rel_olean = Path(*mod.split(".")).with_suffix(".olean")
-        olean = out_dir / rel_olean
-        olean.parent.mkdir(parents=True, exist_ok=True)
-        if olean.exists() and olean.stat().st_mtime >= src.stat().st_mtime:
-            skipped += 1
-            continue
-        cmd = [
-            lean_bin,
-            "-DwarningAsError=true",
-            "-o", str(olean),
-            str(src),
-        ]
-        res = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
-        if res.returncode != 0:
-            print(f"FAILED compiling {mod} ({src}):", file=sys.stderr)
-            print(res.stdout, file=sys.stderr)
-            print(res.stderr, file=sys.stderr)
-            sys.exit(1)
-        built += 1
-    print(f"  [{name}] OK (built={built}, cached={skipped})")
+    dep_paths = [str(BUILD_ROOT / dep) for dep in dependencies]
+    env = os.environ.copy()
+    env["LEAN_PATH"] = os.pathsep.join([str(out_dir), *dep_paths, base_lean_path])
+    if cached:
+        print(f"\n=== [{name}] Reusing {len(order)} modules ===")
+    else:
+        print(f"\n=== [{name}] Building {len(order)} modules ===")
+        if out_dir.exists():
+            shutil.rmtree(out_dir)
+        out_dir.mkdir()
+        for mod, olean in outputs.items():
+            src = mods[mod]
+            olean.parent.mkdir(parents=True, exist_ok=True)
+            cmd = [lean_bin, "-DwarningAsError=true", "-o", str(olean), str(src)]
+            res = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
+            if res.returncode != 0:
+                print(f"FAILED compiling {mod} ({src}):", file=sys.stderr)
+                print(res.stdout, file=sys.stderr)
+                print(res.stderr, file=sys.stderr)
+                sys.exit(1)
+        stamp.write_text(build_id + "\n")
 
-    # Verify #print axioms
     for mod, decls in proj["axioms"]:
         snippet = f"import {mod}\n" + "\n".join(f"#print axioms {d}" for d in decls) + "\n"
         res = subprocess.run(
-            [lean_bin, "--stdin"],
+            [lean_bin, "--json", "--stdin"],
             cwd=ROOT,
             env=env,
             input=snippet,
             capture_output=True,
             text=True,
         )
-        if res.returncode != 0:
-            print(f"FAILED axiom check for {mod}:", file=sys.stderr)
-            print(res.stdout, file=sys.stderr)
-            print(res.stderr, file=sys.stderr)
+        try:
+            if res.returncode != 0:
+                raise ValueError((res.stdout + res.stderr).strip())
+            check_axioms(res.stdout, decls)
+        except (ValueError, KeyError, TypeError) as error:
+            print(f"FAILED axiom check for {mod}: {error}", file=sys.stderr)
             sys.exit(1)
-        checked_count = 0
-        for line in res.stdout.splitlines():
-            if "depends on axioms:" in line:
-                print(f"  {line}")
-                checked_count += 1
-                m = re.search(r"\[([^\]]*)\]", line)
-                if m:
-                    used = {x.strip() for x in m.group(1).split(",") if x.strip()}
-                    bad = used - ALLOWED_AXIOMS
-                    if bad:
-                        print(f"ERROR: Disallowed axioms {bad} in {line}", file=sys.stderr)
-                        sys.exit(1)
-            elif "does not depend on any axioms" in line:
-                print(f"  {line}")
-                checked_count += 1
-        if checked_count != len(decls):
-            print(
-                f"ERROR: Expected {len(decls)} axiom lines for {mod}, got {checked_count}",
-                file=sys.stderr,
-            )
-            sys.exit(1)
+    return build_id
 
 
 def main() -> None:
@@ -441,10 +469,24 @@ def main() -> None:
             stack.extend(by_name[cur]["deps"])
 
     lean_bin, base_lean_path = get_base_env()
-    for proj in PROJECTS:
-        if selected is not None and proj["name"] not in selected:
-            continue
-        compile_project(proj, lean_bin, base_lean_path)
+    environment = {
+        "compiler": subprocess.check_output([lean_bin, "--version"], text=True).strip(),
+        "lean_path": base_lean_path,
+        "inputs": {
+            name: file_digest(ROOT / name)
+            for name in ("lean-toolchain", "lake-manifest.json", "lakefile.toml", "scripts/verify_all.py")
+        },
+    }
+    print(environment["compiler"])
+    BUILD_ROOT.mkdir(parents=True, exist_ok=True)
+    builds: dict[str, str] = {}
+    with (BUILD_ROOT / ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        for proj in PROJECTS:
+            if selected is None or proj["name"] in selected:
+                builds[proj["name"]] = compile_project(
+                    proj, lean_bin, base_lean_path, environment, builds
+                )
     print("\nALL SELECTED PROJECTS VERIFIED SUCCESSFULLY.")
 
 

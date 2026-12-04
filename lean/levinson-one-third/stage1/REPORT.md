@@ -46,10 +46,6 @@ $$
 
 최종 소스를 두 차례 빈 빌드 디렉터리에서 재현했다. `replay.Evb2hy`와 `replay.5pPW7W` 모두 종료 코드 0이며, 490,011,133바이트의 증명 스트림은 `cmp`로도 일치했다. 최종 영수증 9항목의 지문이 모두 같다. `두 번째 재현 기록`
 
-프로젝트 루트에서 다음 명령으로 소스·캐시 해시, 네 모듈의 경고 오류 빌드, 공개 정리 공리, 증명 스트림 및 독립 커널 결과를 다시 검사할 수 있다. 스크립트는 새 `replay.XXXXXX/`를 만들고 기존 영수증과 바이트 단위로 비교한다.
+공개 저장소 루트에서 Mathlib 캐시를 받은 뒤 `python3 scripts/verify_all.py levinson`을 실행한다. 이 명령은 1단계 소스를 포함한 Levinson 증명과 의존 대상을 빌드하고 최종 정리의 공리를 검사한다. 이전 실행의 독립 커널 수치와 영수증은 당시 기록이다.
 
-```sh
-sh .runs/levinson-stage1.BLDvlc/reproduce.sh
-```
-
-고정 의존성은 Lean 4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, `.runs/control-storage.YYtnzr`의 Track A·Ingham 캐시다. `nanoda_bin` 설정은 허용 목록 바깥 공리를 오류로 처리한다. 소스 검사는 네 신규 모듈의 `sorry`, `admit`, `axiom`, `native_decide`를 거부한다. `재현 스크립트` · [소스·캐시 지문](SOURCE.sha256) · [검사 설정](kernel.json) · [인증 산출물 지문](RECEIPT.sha256)
+[소스·캐시 지문](SOURCE.sha256) · [검사 설정](kernel.json) · [인증 산출물 지문](RECEIPT.sha256)

@@ -55,6 +55,6 @@ $$
 - 수학 모듈 9개의 선언은 64개다. 공개 정리 29개, 내부 정리 20개, 공개 정의 11개, 내부 정의 4개다. 이 중 `gamma_major`의 증명은 PNT+의 `norm_Gamma_le_Gamma_re`에서 가져왔고, `tau_submul`은 Salt와 같은 Mathlib의 `Nat.divisors_mul`과 `Finset.card_mul_le`를 사용한다. 명제 대조용 증명 2개는 별도 집계다. [PNT+ 감마 적분 보조정리](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/471f10c8164d59ed782680c5cd5d884e632e43c9/PrimeNumberTheoremAnd/Backlund/ZeroCountCrude.lean#L278) · [Salt 약수 개수 상계](https://github.com/jyh/salt/blob/9a14110f9fdfc7427f93284203aca1582b00e12a/Salt/MR/SPartCore.lean)
 - `StatementCheck.lean`은 ②의 양의 이동 필터와 복소수 좌표, ③의 정수 $K$ 및 유한합 $\sum_{n\le K}\mu(n)/n^s$로 진술을 다시 작성해 증명했다. `semantic/Types.lean`은 공개 정리의 타입을 분리해 컴파일한 기록이다. 이 파일의 타입 검사 전용 sorry는 증명 내보내기에 포함되지 않는다. 조항별 대조를 마쳤으며 독립 인간 심사 상태는 pending이다.
 - 회차 중 해결한 장애는 **Mathlib 공백**이었다. 고정 소스에서 바로 적용할 4차 모멘트 선언을 찾지 못해 약수 계수의 평균값, 정확한 감마 비와 가중 경계 적분을 연결했다. 최종 ④에서 막힌 보조정리는 0개다. 전체 Ingham 추정에는 ⑤ Gabriel 보간과 ⑥ 끝점 추정·균등 재합산이 남았다.
-- 같은 워크스페이스에서 `sh replay.sh`는 새 로컬 실행 폴더에 소스만 복사한다. 엄격 빌드, 공리 검사, 내보내기, nanoda 및 해시 대조를 처음부터 실행한다. 완료 실행의 개별 공리 및 타입은 axioms.log와 compile.log, 커널 결과는 kernel.log, 내보내기 대조는 receipt-check.log에 있다.
+- 공개 저장소 루트에서 Mathlib 캐시를 받은 뒤 `python3 scripts/verify_all.py ingham`을 실행한다. 이 명령은 해당 Lean 소스와 의존 대상을 빌드하고 대표 선언의 공리를 검사한다. 이 보고서의 독립 커널 수치와 영수증은 당시 로컬 실행 기록이다.
 
 엄격 빌드와 nanoda 모두 종료 코드 0. 수학 모듈 64개와 대조용 2개를 합친 66개 모두에서 정확히 propext, Classical.choice, Quot.sound가 출력됐고, 같은 이름을 내보내기에서 다시 확인했다. 독립 커널이 검사한 전이 의존성 포함 선언은 61,650개다. 압축 해제 스트림과 소스 체크섬 일치를 확인했다. 소요 시간은 2026-11-29 13:46:47–14:04:08 KST, 17분 21초.

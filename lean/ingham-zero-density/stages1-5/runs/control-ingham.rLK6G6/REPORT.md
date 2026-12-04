@@ -8,6 +8,8 @@ TargetDraft.lean은 1단계 SURVEY.md 코드 블록과 SHA-256이 같다. 초안
 - multiplicity_spec은 모든 영점에서 자연수 중복도가 양수이고 그 확장자연수 값이 해석적 소멸차수와 일치함을 보인다. 극을 뺀 평면에서 2의 비소거로부터 차수의 유한성을 전달한다.
 - zeroCount_le_iff는 임의의 실수 σ,T,B에 대해 전체 자연수 계수를 실수로 본 값의 B 상계와 1단계 초안의 모든 유한 부분집합 상계가 동치임을 증명한다. 순방향은 비음수 합의 단조성, 역방향은 전체 영점 유한집합 대입이다.
 
-compile.log의 세 정리 각각에 propext, Classical.choice, Quot.sound만 있다. 완성 모듈은 -DwarningAsError=true로 컴파일했고, 세 정리의 공동 의존성 폐포를 내보낸 뒤 엄격 공리 설정의 nanoda가 오류 없이 60,644개 선언을 검사했다. kernel.log와 kernel.json 참조. 새 폴더에서 재현하려면 이 디렉터리의 replay.sh를 sh로 실행한다.
+compile.log의 세 정리 각각에 propext, Classical.choice, Quot.sound만 있다. 완성 모듈은 -DwarningAsError=true로 컴파일했고, 세 정리의 공동 의존성 폐포를 내보낸 뒤 엄격 공리 설정의 nanoda가 오류 없이 60,644개 선언을 검사했다. kernel.log와 kernel.json 참조.
+
+공개 저장소 루트에서 Mathlib 캐시를 받은 뒤 `python3 scripts/verify_all.py ingham`을 실행한다. 이 명령은 해당 Lean 소스와 의존 대상을 빌드하고 대표 선언의 공리를 검사한다. 이 보고서의 독립 커널 수치와 영수증은 당시 로컬 실행 기록이다.
 
 남은 해석적 과제는 직사각형 Littlewood 공식과 경계 오차, 뫼비우스 다항식 모멘트, 임계선 제타 4차 모멘트, Gabriel 보간, 균등 재합산과 끝점 상계다. 다른 네임스페이스에 있는 기존 보조정리를 처음에 찾지 못한 Lean 기술 문제는 수정했다. ①의 미해결 장애는 없다. 이번 수동 명제 대조는 독립적인 인간 심사 전 단계다.

@@ -6,7 +6,7 @@ This directory contains an unconditional Lean 4.36.0 formalization of **Levinson
 
 ## Main Theorem (`final/LevinsonFinal.lean`: `Levinson.proportion_gt_one_third`)
 
-Counting zeros of $\zeta(s)$ in the critical strip $0 < \operatorname{Re} s < 1$, $0 < \operatorname{Im} s < T$ with analytic multiplicity (`N(T)`) and those on $\operatorname{Re} s = 1/2$ (`N₀(T)`):
+Counting zeros of $\zeta(s)$ in the critical strip $0 < \Re  s < 1$, $0 < \Im  s < T$ with analytic multiplicity (`N(T)`) and those on $\Re  s = 1/2$ (`N₀(T)`):
 
 $$
 \frac{1}{3} \;<\; \liminf_{T \to \infty} \frac{N_0(T)}{N(T)}.

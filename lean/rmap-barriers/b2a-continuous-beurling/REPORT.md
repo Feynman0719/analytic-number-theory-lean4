@@ -17,11 +17,7 @@
 
 ## 재현
 
-프로젝트 루트에서 아래 명령을 실행한다. 소스 해시와 Mathlib 커밋 확인 후 매번 새로운 `replay.XXXXXX`에서 로컬 모듈을 처음부터 컴파일한다. 고정 Mathlib 및 그 패키지의 캐시는 공유한다. `Check.lean`이 정리의 타입과 공리를 출력하고 `leanexport`가 증명 의존 선언을 내보낸다. `kernel.json`은 허용 목록 밖 공리를 오류로 처리한다.
-
-~~~sh
-sh .runs/rmap-b2a.vJedXG/reproduce.sh
-~~~
+공개 저장소 루트에서 Mathlib 캐시를 받은 뒤 `python3 scripts/verify_all.py rmap-b2a`를 실행한다. 이 명령은 해당 Lean 소스와 의존 대상을 빌드하고 대표 선언의 공리를 검사한다. 이 보고서의 독립 커널 수치와 영수증은 당시 로컬 실행 기록이다.
 
 B2b의 이산 DMV 정리와 그 진동 결론은 기존 문헌 카드에 기록되어 있다. `이산 DMV 카드`
 

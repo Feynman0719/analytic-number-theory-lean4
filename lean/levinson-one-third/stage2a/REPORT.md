@@ -27,7 +27,7 @@ $$
 $$
 
   $e^{s^2}(1-4s^2/q^2)\zeta(1+q+2s)$를 $s=-q/2$에서 해석적으로 연장한다. `cancelled_agrees`는 극 밖에서 원식과의 일치를 증명한다. `diagonal_shift`는 초기선과 유수의 차이가 왼쪽 수직선 적분이라는 등식을 준다. $d=1/16,\ \ell=-d+2\nu$를 택해 $\Re s=2$에서 $\ell$로 옮긴다. $M^{2d}$, 적분 길이 $O(T)$, 이동 분리에 따른 $|q|^{-2}$ 손실을 모두 포함한 절약이 $\nu$다.
-- 코드의 $i,j\ge0$는 로그 차수 $i+1,j+1$을 뜻한다. `cutCoeff`에는 $\mu(h)h^{-1/2}{\bf1}_{h\le M}(\log(M/h))^{j+1}$이 들어간다. `logKernel`에는 대응하는 계승과 $1/(2\pi)$가 포함된다. 쌍대항은 $(\alpha,\beta)\mapsto(-\beta,-\alpha)$로 보내고 $X_{\alpha,\beta,t}$를 $t$ 적분 안에 유지했다. 각 정리는 고정한 $\theta$에 대해 적용한다.
+- 코드의 $i,j\ge0$는 로그 차수 $i+1,j+1$을 뜻한다. `cutCoeff`에는 $\mu(h)h^{-1/2}\mathbf{1}_{h\le M}(\log(M/h))^{j+1}$이 들어간다. `logKernel`에는 대응하는 계승과 $1/(2\pi)$가 포함된다. 쌍대항은 $(\alpha,\beta)\mapsto(-\beta,-\alpha)$로 보내고 $X_{\alpha,\beta,t}$를 $t$ 적분 안에 유지했다. 각 정리는 고정한 $\theta$에 대해 적용한다.
 - $q=0$으로의 정칙 연장, 두 Perron 변수에서의 보조정리 7 및 보조정리 3의 $O(T/\log T)$ 결론은 Stage 2B에 남는다.
 
 ## 검증 결과
@@ -39,12 +39,8 @@ $$
 
 ## 의존성과 재현
 
-고정 Mathlib, Stage 1의 `ZeroCounts`·`AuxiliaryCount`, 기존 Ingham·ShortPrimes 캐시를 사용했다. 신규 해석적 결과를 문헌 가설로 도입한 건수는 0건이다. 주요 재사용 선언은 `Levinson.digamma_block`, `ShortPrimes.disc_zeta_growth`, `Salt.SW.rectBI_cif_eq`, `Salt.SW.norm_zeta_inv_cline_le`이다. `Stage 1 소스 지문` · `로컬 캐시 지문`
+고정 Mathlib, Stage 1의 `ZeroCounts`·`AuxiliaryCount`, 기존 Ingham·ShortPrimes 캐시를 사용했다. 신규 해석적 결과를 문헌 가설로 도입한 건수는 0건이다. 주요 재사용 선언은 `Levinson.digamma_block`, `ShortPrimes.disc_zeta_growth`, `Salt.SW.rectBI_cif_eq`, `Salt.SW.norm_zeta_inv_cline_le`이다.
 
-이 실행 폴더에서 아래 명령으로 같은 입력을 검사하고 새 `replay.XXXXXX`에서 재현할 수 있다. 스크립트는 캐시 지문과 Mathlib Git 커밋을 확인하고 Stage 1의 두 소스와 신규 여섯 모듈을 각각 재빌드한다. 공개 정리별 공리 조회, Lean 내보내기, 세 공리만 허용하는 `nanoda_bin` 검사가 이어진다. 원래 영수증이 있으면 재현 영수증과 바이트 단위로 비교한다. `재현 스크립트` · [커널 설정](kernel.json)
+공개 저장소 루트에서 Mathlib 캐시를 받은 뒤 `python3 scripts/verify_all.py levinson`을 실행한다. 이 명령은 해당 Lean 소스와 의존 대상을 빌드하고 대표 선언의 공리를 검사한다. 이 보고서의 독립 커널 수치와 영수증은 당시 로컬 실행 기록이다.
 
-~~~sh
-shasum -a 256 -c SOURCE.sha256
-shasum -a 256 -c RECEIPT.sha256
-sh reproduce.sh
-~~~
+[커널 설정](kernel.json)

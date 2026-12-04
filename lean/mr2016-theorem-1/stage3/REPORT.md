@@ -2,7 +2,7 @@
 
 **[신규 파일]** [최종 정리](MR3SectionThree.lean), [거리 하계](MR3Distance.lean), [34개 Lean 파일의 빌드 순서](modules.txt), [검증 정리 50개](roots.txt), `타입·공리 출력`, `커널 영수증`  
 **[범위]** 실수값 곱셈적 함수에 대해 모든 $X\ge2$에서 $\sigma=1$ 보정 일반형을 증명했다. §3 Lemma 3의 가중합에는 $(\log X)^{-1/16}$을 직접 얻었고, 원문의 두 항 상계도 증명했다. MR Theorem 1의 예외집합 상계는 후속 과제다.  
-**[재현 명령]** 프로젝트 루트에서 `sh .runs/mr2016-stage3.XtfJoy/verify.sh`. 새 폴더에서 34개 파일을 다시 컴파일하고 50개 정리의 의존 선언 전체를 nanoda로 검사한다. [버전](lean-version.txt) · [입력 해시](SOURCE.sha256) · `재현 로그`
+**[공개 재현]** 공개 저장소 루트에서 Mathlib 캐시를 받은 뒤 `python3 scripts/verify_all.py mr2016`을 실행한다. 이 명령은 해당 Lean 소스와 의존 대상을 빌드하고 대표 선언의 공리를 검사한다. 이 보고서의 독립 커널 수치와 영수증은 당시 로컬 실행 기록이다. [환경](lean-version.txt) · [소스 해시](SOURCE.sha256)
 
 ## 최종 명제와 원문 대조
 
@@ -12,7 +12,7 @@ $L=\log X$라 쓰고 $M=\min_{|v|\le T_0}\sum_{p\le X}(1-f(p)\cos((t+v)\log p))/
 |---|---|
 | 함수 | $f(1)=1$, 양의 서로소 $m,n$에서 $f(mn)=f(m)f(n)$, 모든 양의 $n$에서 $\lvert f(n)\rvert\le1$. 두 최종 정리 모두 $f(0)$은 자유다. |
 | 보정된 Lemma 1 | 절대상수 $C>0$ 하나에 대해 모든 실수 $X\ge2,\ t\in\mathbb R,\ T_0\ge1$에서 $\left\lvert \sum_{X\le n\le 2X} f(n)n^{-1-it}\right\rvert\le C((1+M)e^{-M}+1/T_0+\log L/L)$. 최소값의 달성과 $2\le X<e$에서 $\log L<0$인 경우까지 처리했다. [전체 범위 정리](MR3SectionThree.lean) |
-| Lemma 3의 가중치 | 분모는 $1+\#\lbrace p\mid n:P\le p\le Q,\ p\text{ 소수}\rbrace $다. 서로 다른 소수를 세므로 소수 거듭제곱이 가중치의 지수를 늘리지 않는다. [정의 및 적분 항등식](MR3Weighted.lean) |
+| Lemma 3의 가중치 | 분모는 $1+\#\lbrace p\mid n:P\le p\le Q,\ p\text{ 소수}\rbrace$다. 서로 다른 소수를 세므로 소수 거듭제곱이 가중치의 지수를 늘리지 않는다. [정의 및 적분 항등식](MR3Weighted.lean) |
 | Lemma 3의 양화사 | 임의의 고정 실수 $A$에 대해 $C_A>0$ 하나가 모든 $X\ge Q\ge P\ge2$, $L^{1/16}\le t\le X^A$, 모든 허용 $f$에 적용된다. `타입과 공리` |
 
 원문 Lemma 1의 주항은 $Me^{-M}$이다. $f(n)=1,\ t=0,\ T_0=X=N\in\mathbb N$이면 $M=0$이고 왼쪽은 적어도 $1/2$다. 반면 $1/N+\log\log N/\log N\to0$이다. `not_printed_lemma_one`은 이 특수화에 공통 상수가 존재할 수 없음을 증명한다. 사용자가 선택한 $(1+M)e^{-M}$은 Granville–Soundararajan의 일반 곱셈적 함수용 Corollary 1에서 얻는 차수다. 그 문헌에서 $\min$의 반경이 $2T$이므로 내부 매개변수를 $T_0/2$로 옮기고 $1\le T_0<2$를 따로 다뤘다. [반례 인증](MR3Printed.lean) · [Granville–Soundararajan, Corollary 1](https://doi.org/10.4153/CJM-2003-047-0)
@@ -44,7 +44,7 @@ $K$는 절대상수이고 $X$의 하한은 $A$에 의존할 수 있다. $285/409
 
 ## Lemma 3
 
-$k(n)=\#\lbrace p\mid n:P\le p\le Q\rbrace $이면 $1/(1+k(n))=\int_0^1 z^{k(n)}\,dz$이다. 서로소인 두 수의 소인자 집합은 겹치지 않으므로 모든 $0\le z\le1$에서 $g_z(n)=f(n)z^{k(n)}$가 다시 실수값 1-유계 곱셈적 함수다. 이에 보정된 Lemma 1과 거리 하계를 적용하면
+$k(n)=\#\lbrace p\mid n:P\le p\le Q\rbrace$이면 $1/(1+k(n))=\int_0^1 z^{k(n)}\,dz$이다. 서로소인 두 수의 소인자 집합은 겹치지 않으므로 모든 $0\le z\le1$에서 $g_z(n)=f(n)z^{k(n)}$가 다시 실수값 1-유계 곱셈적 함수다. 이에 보정된 Lemma 1과 거리 하계를 적용하면
 
 $$
 |R(1+it)|\le C_A L^{-1/16}

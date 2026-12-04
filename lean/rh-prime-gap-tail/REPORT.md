@@ -6,13 +6,13 @@ This directory contains **97 Lean 4.36.0 modules** (`src/`) independently compil
 
 ### 1. Layer 1 — Unconditional Two-Sided Fourier Extremal Theorem (`PrimeTail.M_two_sided`)
 
-Let $b = (\log 2)/2$, $F_W(t) = \int_{\mathbb{R}} W(u)e^{-itu}\,du$, and $J(W) = \sup_{t \in \mathbb{R}} (6 + t^2)|F_W(t)|$. Over the full admissible class `PrimeTail.Admissible` of continuous, integrable real functions $W \ge \mathbf{1}_{[-b,b]}$ with $J(W) < \infty$ (no support, evenness, or extra smoothness assumptions), let $M = \inf_{W} J(W)$.
+Let $b = (\log 2)/2$, $F_W(t) = \int_{\mathbb{R}} W(u)e^{-itu}\,du$, and $J(W) = \sup_{t \in \mathbb{R}} (6 + t^2)|F_W(t)|$. Over the full admissible class `PrimeTail.Admissible` of continuous, integrable real functions $`W \ge \mathbf{1}_{[-b,b]}`$ with $J(W) < \infty$ (no support, evenness, or extra smoothness assumptions), let $`M = \inf_{W} J(W)`$.
 
 With **zero external hypotheses and zero free parameters**:
 
-$$
+```math
 7.402109216 \;<\; M \;\le\; 7.44969616587 \;<\; 7.449696166
-$$
+```
 
 (interval width $< 0.047587$).
 
@@ -25,14 +25,14 @@ Under `RiemannHypothesis` and the explicit literature interface `PrimeTail.RHPri
 
 - **Uniform Large Prime-Gap Tail (`PrimeTail.uniform_tail`)**: For all real $x \ge 2$ and $N > 0$,
 
-$$
+```math
 \sum_{x \le p_n \le 2x,\; d_n \ge N} d_n \;<\; \frac{24\,x(\log x)^2}{N},
-$$
+```
 
   improving the unoptimized constant **163** in Erdős et al. Theorem 1.8 to **24**. The range $2 \le x \le 10^4$ is proved directly in Lean via a verified finite prime chain (`TailSmall.lean`); for $x > 10^{18}$, the $(x/y)^2$ Haar-weight substitution $u = \log(y/x)$ cancels the $y$-dependence in the zero-sum amplitude and connects directly to the certified Fourier bound $M \le 7.44969616587$.
 - **Prime-Gap Second Moment (`PrimeTail.second_moment_limsup`, `PrimeTail.second_moment_lt`)**:
 
-$$
+```math
 \limsup_{X \to \infty} \frac{1}{X(\log X)^3} \sum_{p_n \le X} (p_{n+1} - p_n)^2 \;\le\; 4.5395 \;<\; 4.54.
-$$
+```
 

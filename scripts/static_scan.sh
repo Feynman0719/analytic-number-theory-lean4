@@ -3,7 +3,7 @@ set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
 
-python3 - "$ROOT/lean" <<'PY'
+python3 - "$ROOT" <<'PY'
 import re, sys
 from pathlib import Path
 
@@ -44,7 +44,7 @@ def strip_lean_comments_and_strings(text: str) -> str:
                 out.append(text[i]); i += 1
     return "".join(out)
 
-lean_files = sorted(root.rglob("*.lean"))
+lean_files = [root / "Statements.lean", *sorted((root / "lean").rglob("*.lean"))]
 hits = []
 for f in lean_files:
     cleaned = strip_lean_comments_and_strings(f.read_text(encoding="utf-8", errors="ignore"))

@@ -6,7 +6,7 @@
 
 - 신규 파일은 [Mass.lean](Mass.lean), [Powers.lean](Powers.lean), [Interior.lean](Interior.lean), [JensenCount.lean](JensenCount.lean), [TotalCount.lean](TotalCount.lean), [Closure.lean](Closure.lean), [TargetDraft.lean](TargetDraft.lean), [Signature.lean](Signature.lean)과 검증 기록이다.
 - 범위는 $T\ge8,\ \sigma\ge1/2+2/\log T$의 내부 상계, $T\ge2$의 임계선 총계, $2\le T<8$의 균등 상계 및 $T\ge2,\ 1/2\le\sigma\le1$의 최종 정리다.
-- 재현 명령은 LeanProve 루트에서 `sh .runs/control-stage6.9mTAxi/replay.sh`다. 새 로컬 폴더에서 신규 모듈만 엄격 빌드한 후 증명 객체를 내보내고 nanoda를 실행한다.
+- 공개 저장소 루트에서 Mathlib 캐시를 받은 뒤 `python3 scripts/verify_all.py ingham`을 실행한다. 이 명령은 해당 Lean 소스와 의존 대상을 빌드하고 대표 선언의 공리를 검사한다. 이 보고서의 독립 커널 수치와 영수증은 당시 로컬 실행 기록이다.
 
 ## 내부 구간
 

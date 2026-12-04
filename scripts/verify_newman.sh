@@ -2,40 +2,51 @@
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
-SRC="$ROOT/lean/newman-conjecture"
-BUILD=$(mktemp -d)
-trap 'rm -rf "$BUILD"' EXIT
+cd "$ROOT"
 
-echo "Building Strong Newman's Conjecture (34 modules) in $BUILD ..."
-cp "$SRC"/*.lean "$SRC/kernel.json" "$BUILD/"
+if ! command -v nanoda_bin >/dev/null 2>&1; then
+  echo 'nanoda_bin is required. See the pinned installation command in README.md.' >&2
+  exit 1
+fi
 
-BASE_LEAN_PATH=$(cd "$ROOT" && lake env printenv LEAN_PATH)
-export LEAN_PATH="$BUILD:$BASE_LEAN_PATH"
-cd "$BUILD"
+python3 -u scripts/verify_all.py newman
+lake build lean4export/lean4export
 
-for m in NewmanDef KernelBounds GammaAvg HeatBridge ThetaDifferential ThetaReflection MellinBridge ThetaSum ThetaDecay TimeZero DirichletAverage GaussianShift GammaSeries PrefactorDerivative HeatEntire ZeroCount ZeroCriterion DigammaLimit DigammaBound GammaSlope GammaTail SaddleScale GaussianLine XiLine LineRecurrence LineSlope RelativeLimit Profile FiniteOrderZero ProfileZero MovingProfile ZeroTransfer NewmanMain Audit; do
-  echo "  Building $m"
-  lean -DwarningAsError=true -DautoImplicit=false -o "$m.olean" "$m.lean" > "$m.log" 2>&1 || { cat "$m.log"; exit 1; }
-done
+OUT=$(mktemp -d "$ROOT/.lake/newman-kernel.XXXXXX")
+echo "Independent kernel artifacts: $OUT"
+BASE_LEAN_PATH=$(lake env printenv LEAN_PATH)
+export LEAN_PATH="$ROOT/.lake/verify_build/newman:$BASE_LEAN_PATH"
 
-python3 - <<'PY'
+python3 - "$OUT" <<'PY'
+import json
 import re
+import subprocess
+import sys
 from pathlib import Path
-src = Path("Audit.lean").read_text()
-decls = re.findall(r"^#print axioms (\S+)", src, re.M)
-log = Path("Audit.log").read_text()
-assert len(decls) == len(set(decls))
-for name in decls:
-    found = re.search(re.escape("'" + name + "' depends on axioms: [") + r"([^\]]*)\]", log)
-    assert found and set(found[1].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}, name
-print(f"PASS: Allowed axiom lists checked for {len(decls)} declarations.")
+
+out = Path(sys.argv[1])
+source = Path("lean/newman-conjecture")
+roots = re.findall(r"^#print axioms (\S+)$", (source / "Audit.lean").read_text(), re.M)
+if not roots or len(set(roots)) != len(roots):
+    raise SystemExit("Expected a nonempty list of distinct Newman audit declarations")
+exporter = Path(".lake/packages/lean4export/.lake/build/bin/lean4export").resolve()
+(out / "roots.txt").write_text("\n".join(roots) + "\n")
+with (out / "proofs.ndjson").open("wb") as proof, (out / "export.log").open("wb") as log:
+    subprocess.run([str(exporter), "Audit", "--", *roots], stdout=proof, stderr=log, check=True)
+config = json.loads((source / "kernel.json").read_text())
+config.update(export_file_path="proofs.ndjson", num_threads=1)
+(out / "kernel.json").write_text(json.dumps(config, indent=2) + "\n")
 PY
 
-if command -v nanoda_bin >/dev/null 2>&1 && [ -x "$ROOT/.lake/packages/lean4export/.lake/build/bin/lean4export" ]; then
-  decls=$(sed -n 's/^#print axioms //p' Audit.lean)
-  "$ROOT/.lake/packages/lean4export/.lake/build/bin/lean4export" Audit -- $decls > proofs.ndjson
-  nanoda_bin kernel.json
-  echo "PASS: Independent nanoda_bin kernel check succeeded."
+cd "$OUT"
+if ! nanoda_bin kernel.json > kernel.log 2>&1; then
+  cat kernel.log
+  exit 1
+fi
+cat kernel.log
+grep -Eq '^Checked [1-9][0-9]* declarations with no errors$' kernel.log
+if command -v sha256sum >/dev/null 2>&1; then
+  sha256sum proofs.ndjson kernel.json roots.txt > SHA256SUMS
 else
-  echo "NOTE: nanoda_bin or lean4export not found in PATH/.lake; skipping independent kernel export."
+  shasum -a 256 proofs.ndjson kernel.json roots.txt > SHA256SUMS
 fi

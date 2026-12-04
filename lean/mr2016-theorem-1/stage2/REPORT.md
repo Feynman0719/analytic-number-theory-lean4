@@ -2,7 +2,7 @@
 
 **[신규 파일]** 핵심 증명은 [Mellin.lean](Mellin.lean), 두 응용은 [MRApplications.lean](MRApplications.lean)과 [DistanceLink.lean](DistanceLink.lean)에 있다. [빌드 순서](modules.txt) · [검증 루트](roots.txt) · `타입 및 공리` · `nanoda 결과`  
 **[범위]** 고정 로그 가우스 가중치의 균등 Mellin 이동, §3의 두 날카로운 소수 조화합과 실수 계수 거리 하계, §8.3의 매개변수에서 소수 지지 Halász 제곱합을 증명했다. 13개 루트에 대해 nanoda가 전이 의존 선언 **67,893개**를 통과했다.  
-**[재현 명령]** 프로젝트 루트에서 `sh .runs/mr2016-stage2.9SlUDb/verify.sh`를 실행한다. 새 로컬 실행 폴더를 만들고 17개 Lean 파일을 경고 오류 모드로 빌드한 뒤 같은 루트를 export하여 nanoda로 검사한다.
+**[공개 재현]** 공개 저장소 루트에서 Mathlib 캐시를 받은 뒤 `python3 scripts/verify_all.py mr2016`을 실행한다. 이 명령은 해당 Lean 소스와 의존 대상을 빌드하고 대표 선언의 공리를 검사한다. 이 보고서의 독립 커널 수치와 영수증은 당시 로컬 실행 기록이다.
 
 ## 평활합에서 실제로 증명한 부등식
 

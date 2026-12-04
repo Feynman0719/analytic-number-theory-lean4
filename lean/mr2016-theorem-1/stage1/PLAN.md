@@ -2,7 +2,7 @@
 
 **[신규 파일]** `TargetDraft.lean`, [Ramare.lean](Ramare.lean), [RamareMean.lean](RamareMean.lean), [Distance.lean](Distance.lean), [Audit.lean](Audit.lean), 검증 설정·로그 및 이 계획.  
 **[범위]** Theorem 1 전체 시그니처와 첫 마일스톤. §5의 Ramaré 항등식 및 소수 제곱 보정항의 적분 평균제곱, §3 거리 하계에 쓸 두 조화항 부등식을 형식화했다. 공개 정리 6개의 의존 선언 54,459개가 nanoda를 통과했다. 본정리의 증명은 열려 있다.  
-**[재현 명령]** 프로젝트 루트에서 `sh .runs/mr2016-stage1.okFdnk/check.sh`. 새 로컬 실행 폴더에서 컴파일, 의존 선언 export, nanoda 검사를 순서대로 수행한다.
+**[공개 재현]** 공개 저장소 루트에서 Mathlib 캐시를 받은 뒤 `python3 scripts/verify_all.py mr2016`을 실행한다. 이 명령은 해당 Lean 소스와 의존 대상을 빌드하고 대표 선언의 공리를 검사한다. 이 보고서의 독립 커널 수치와 영수증은 당시 로컬 실행 기록이다.
 
 ## 고정한 명제
 
@@ -44,7 +44,7 @@ $$
 
 ## 첫 핵심 엔진과 원문 식 (16)의 보정
 
-$P$를 유한 소수 집합, $d(n)=\#\lbrace p\in P:p\mid n\rbrace $라 두면 $d(n)>0$인 정수 하나에 대응하는 정확한 가중치의 합은 $\sum_{p\in P,\,p\mid n}1/d(n)=1$이다. §5 식 (16)에 인쇄된 $1/(d(n/p)+1)$은 $p^2\nmid n$에서 이 가중치와 같다. $P=\lbrace 2\rbrace ,n=4$에서 인쇄된 항은 $1/2$이고 누락된 무소인수 항은 0이다. 이 예는 **중간 등식**의 문제다. Theorem 1의 명제에는 수정을 가하지 않았다. [원문 식 (16), p. 1033](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=19)
+$P$를 유한 소수 집합, $d(n)=\#\lbrace p\in P:p\mid n\rbrace$라 두면 $d(n)>0$인 정수 하나에 대응하는 정확한 가중치의 합은 $\sum_{p\in P,\,p\mid n}1/d(n)=1$이다. §5 식 (16)에 인쇄된 $1/(d(n/p)+1)$은 $p^2\nmid n$에서 이 가중치와 같다. $P=\lbrace 2\rbrace ,n=4$에서 인쇄된 항은 $1/2$이고 누락된 무소인수 항은 0이다. 이 예는 **중간 등식**의 문제다. Theorem 1의 명제에는 수정을 가하지 않았다. [원문 식 (16), p. 1033](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf#page=19)
 
 * `ramare_window`는 임의 유한 창 $S$와 복소 가중치 $w$에 대해 무소인수 항, 소수 우선 이중합, 반복 소수 보정항으로 정확하게 분해한다. $n=pm$일 때 보정항의 한 계수는 $p\mid m$에서 $a_n/d(n)-c_pb_m/(d(m)+1)$이고 나머지에서 0이다. $p\nmid m$에서만 $a_{pm}=c_pb_m$를 요구하므로 완전곱셈성을 가정하지 않는다. `correction_sum_eq`는 이중합을 $\sum_n w_n E(n)$으로 되돌린다.
 * $p^2\nmid n$이 모든 블록 소수에 성립하면 $E(n)=0$. 세 계수열이 1 이하이면 $|E(n)|\le2$이다. 반복 소수가 많더라도 각 항을 $2/d(n)$으로 제어하기 때문이다. [Ramare.lean](Ramare.lean)
