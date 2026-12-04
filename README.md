@@ -15,7 +15,20 @@ This repository organizes Lean 4 formalizations, quantitative improvements, and 
 
 ## Category A — New Results (Open Problems & Explicit Improvements)
 
-### 1. Two-Sided Unconditional CMQR Fourier Extremal Records for GRH Non-Residues & Least Primes in AP
+### 1. RH Large Prime Gaps Tail Constant (`163 → 24`), Second Moment ($\le 4.5395$), & Fourier Extremal $M$
+- **Status**: **100% Unconditional Lean 4 + `nanoda_bin` two-sided theorem for $M$ (zero external inputs) + RH-conditional prime-gap tail & second moment (explicit `RHPrimeGapInput`) · Publication priority unconfirmed**
+- **Directory**: [`lean/rh-prime-gap-tail/`](./lean/rh-prime-gap-tail/) ([`REPORT.md`](./lean/rh-prime-gap-tail/REPORT.md))
+- **Mathematical Statement**:
+  - **Unconditional two-sided Fourier extremal bound** (`PrimeTail.M_two_sided`): For $b=(\log 2)/2$, $F_W(t)=\int_{\mathbb R} W(u)e^{-itu}\,du$, and $M=\inf_{W\ge \mathbf{1}_{[-b,b]}} \sup_t (6+t^2)|F_W(t)|$ over all continuous $W \in L^1(\mathbb{R})$ with finite cost (no support/evenness assumptions),
+    $$7.402109216 \;<\; M \;\le\; 7.44969616587 \;<\; 7.449696166.$$
+  - **RH-conditional large prime-gap tail** (`PrimeTail.uniform_tail`): Under `RiemannHypothesis` and `RHPrimeGapInput`, for all real $x \ge 2$ and $N > 0$,
+    $$\sum_{\substack{x \le p_n \le 2x \\ d_n \ge N}} d_n \;<\; \frac{24\,x(\log x)^2}{N},$$
+    improving the constant **163** in Erdős et al. (*Math. Ann.* 388, Theorem 1.8) to **24** (**85.3% reduction**) via a Haar-weighted $(x/y)^2$ substitution $u=\log(y/x)$ and verified finite prime chain for $2 \le x \le 10^4$.
+  - **RH-conditional second moment** (`PrimeTail.second_moment_limsup`): $\limsup_{X\to\infty} \frac{1}{X(\log X)^3}\sum_{p_n \le X} d_n^2 \le 4.5395 < 4.54$.
+- **Exact Lean 4 + `nanoda_bin` Scope**:
+  - **97 Lean 4 modules** (`src/`) compiled with `-DwarningAsError=true -DautoImplicit=false`, 0 forbidden constructs, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`, **56,080 decls, 0 `nanoda_bin` errors** (311 public theorems).
+
+### 2. Two-Sided Unconditional CMQR Fourier Extremal Records for GRH Non-Residues & Least Primes in AP
 - **Status**: **100% Unconditional Lean 4 + `nanoda_bin` two-sided theorems (zero external inputs for $D(k)$) + GRH-conditional arithmetic bridge (explicit interfaces) · Publication priority unconfirmed**
 - **Directory**: [`lean/cmqr-extremal-series/`](./lean/cmqr-extremal-series/) ([`REPORT.md`](./lean/cmqr-extremal-series/REPORT.md))
 - **Mathematical Statement**:
@@ -28,7 +41,7 @@ This repository organizes Lean 4 formalizations, quantitative improvements, and 
   - **84 Lean 4 modules** (46 in `half/`, 38 incremental in `series/`) compiled with `-DwarningAsError=true -DautoImplicit=false`, 0 forbidden constructs, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`.
   - `half/` (**52,551 / 52,271 decls, 0 `nanoda_bin` errors**, 143 public theorems), `series/` (**52,866 decls, 0 `nanoda_bin` errors**, 146 public theorems).
 
-### 2. Global Dual Lower Bound & Two-Sided Theorem for the RH Simple-Zeros Pair Correlation Constant $C_1$
+### 3. Global Dual Lower Bound & Two-Sided Theorem for the RH Simple-Zeros Pair Correlation Constant $C_1$
 - **Status**: **100% Unconditional Lean 4 + `nanoda_bin` two-sided theorem (zero external inputs for $C_1$) + RH-conditional transfer (explicit `MontgomeryInput`) · Publication priority unconfirmed**
 - **Directory**: [`lean/pair-correlation-c1/`](./lean/pair-correlation-c1/) ([`REPORT.md`](./lean/pair-correlation-c1/REPORT.md))
 - **Mathematical Statement**:
@@ -39,7 +52,7 @@ This repository organizes Lean 4 formalizations, quantitative improvements, and 
 - **Exact Lean 4 + `nanoda_bin` Scope**:
   - **232 Lean 4 modules** (`src/`) compiled with `-DwarningAsError=true -DautoImplicit=false`, 0 forbidden constructs, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`, **60,296 decls, 0 `nanoda_bin` errors** (903 public theorems).
 
-### 3. Two-Sided Unconditional Fourier Extremal Bounds for $1/\mathcal{C}^+(4)$ & RH Short-Interval Primes
+### 4. Two-Sided Unconditional Fourier Extremal Bounds for $1/\mathcal{C}^+(4)$ & RH Short-Interval Primes
 - **Status**: **100% Unconditional Lean 4 + `nanoda_bin` two-sided theorem (zero external inputs for $1/\mathcal{C}^+(4)$) + RH-conditional prime-interval bridge (explicit hypotheses) · Publication priority unconfirmed**
 - **Directory**: [`lean/fourier-extremal-cplus4/`](./lean/fourier-extremal-cplus4/) ([`REPORT.md`](./lean/fourier-extremal-cplus4/REPORT.md))
 - **Mathematical Statement**:
@@ -51,7 +64,7 @@ This repository organizes Lean 4 formalizations, quantitative improvements, and 
   - **289 Lean 4 modules** (83 in `upper/`, 206 in `dual/`) compiled with `-DwarningAsError=true -DautoImplicit=false`, 0 forbidden constructs, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`.
   - `upper/` (**59,518 decls, 0 `nanoda_bin` errors**, 557 public theorems), `dual/` (**88,548 decls, 0 `nanoda_bin` errors**, 241 public theorems).
 
-### 4. Optimal Short-Interval Cubefree Theorem & Large-$x$ Threshold Improvements (Kumchev et al. Theorems 2 & 3)
+### 5. Optimal Short-Interval Cubefree Theorem & Large-$x$ Threshold Improvements (Kumchev et al. Theorems 2 & 3)
 - **Status**: **100% Unconditional Lean 4 + `nanoda_bin` formalization (zero unformalized inputs) · Publication priority unconfirmed**
 - **Directory**: [`lean/cubefree-short-intervals/`](./lean/cubefree-short-intervals/) ([`REPORT.md`](./lean/cubefree-short-intervals/REPORT.md))
 - **Mathematical Statement**:
@@ -63,7 +76,7 @@ This repository organizes Lean 4 formalizations, quantitative improvements, and 
   - **148 Lean 4 modules** compiled with `-DwarningAsError=true -DautoImplicit=false`, 0 forbidden constructs, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`.
   - `OptimalCubefree` (**52,293 decls, 0 `nanoda_bin` errors**), `ImprovedCubefree` / `TailCases` (**47,482 decls, 0 `nanoda_bin` errors**).
 
-### 5. Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
+### 6. Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
 - **Status**: **Hand proof complete · Partial Lean 4 + `nanoda_bin` formalization (analytic inputs explicit) · Publication priority unconfirmed**
 - **Directory**: [`lean/pritsker-problem-1-4/`](./lean/pritsker-problem-1-4/) ([`REPORT.md`](./lean/pritsker-problem-1-4/REPORT.md))
 - **Mathematical Statement**: For all integer polynomial-type weights $w(x) = \prod_{i=1}^k |Q_i(x)|^{a_i}$ on $[0,1]$ ($0 \ne Q_i \in \mathbb{Z}[x]$, $\deg Q_i \le m_i$, $a_i > 0$, $\alpha = \sum a_i m_i$) and weighted capacity $c_w = \exp(-V_w)$,

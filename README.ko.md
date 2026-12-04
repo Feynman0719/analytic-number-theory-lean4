@@ -15,7 +15,20 @@
 
 ## A. 새 증명 및 정량 개선
 
-### 1. GRH 최소 비잉여·등차수열 최소 소수 CMQR 푸리에 극값 시리즈 양면 신기록
+### 1. RH 큰 소수 간격 꼬리 상수 (`163 → 24`), 2차 모멘트 ($\le 4.5395$), 및 푸리에 극값 $M$ 양면 정리
+- **상태**: **100% 무조건 Lean 4 + `nanoda_bin` 양면 완증($M$ 외부 가정 0건) + RH 조건부 소수 간격 꼬리·2차 모멘트 연결(명시적 `RHPrimeGapInput`) · 출판 우선성 미확정**
+- **경로**: [`lean/rh-prime-gap-tail/`](./lean/rh-prime-gap-tail/) ([`REPORT.md`](./lean/rh-prime-gap-tail/REPORT.md))
+- **수학적 명제**:
+  - **무조건 양면 푸리에 극값 정리** (`PrimeTail.M_two_sided`): $b=(\log 2)/2$, $F_W(t)=\int_{\mathbb R} W(u)e^{-itu}\,du$에 대해 전체 허용 공간(`PrimeTail.Admissible`, 지지·짝성 제한 없음)에서
+    $$7.402109216 \;<\; M \;\le\; 7.44969616587 \;<\; 7.449696166.$$
+  - **RH 조건부 큰 소수 간격 꼬리 상수** (`PrimeTail.uniform_tail`): `RiemannHypothesis` 및 명시적 `RHPrimeGapInput` 하에서 모든 실수 $x\ge 2, N>0$에 대해
+    $$\sum_{\substack{x\le p_n\le 2x\\ d_n\ge N}} d_n \;<\; \frac{24\,x(\log x)^2}{N}$$
+    (Erdős 등 2023 *Math. Ann.* 정리 1.8 상수 **163 → 24, 85.3% 개선**; $2\le x\le 10^4$ 유한 소수 사슬 Lean 완증 + $(x/y)^2$ Haar 치환 $u=\log(y/x)$).
+  - **RH 조건부 2차 모멘트** (`PrimeTail.second_moment_limsup`): $\limsup_{X\to\infty}\frac{1}{X(\log X)^3}\sum_{p_n\le X} d_n^2 \le 4.5395 < 4.54$.
+- **Lean 4 + `nanoda_bin` 인증 범위**:
+  - **97개 Lean 4 모듈**(`src/`) `-DwarningAsError=true -DautoImplicit=false` 컴파일, 금지 구문 0건, 표준 3대 공리 전용, **56,080 decls, `nanoda_bin` 오류 0** (311공개정리).
+
+### 2. GRH 최소 비잉여·등차수열 최소 소수 CMQR 푸리에 극값 시리즈 양면 신기록
 - **상태**: **100% 무조건 Lean 4 + `nanoda_bin` 양면 완증($D(k)$ 외부 가정 0건) + GRH 조건부 산술 연결(명시적 인터페이스) · 출판 우선성 미확정**
 - **경로**: [`lean/cmqr-extremal-series/`](./lean/cmqr-extremal-series/) ([`REPORT.md`](./lean/cmqr-extremal-series/REPORT.md))
 - **수학적 명제**:
@@ -28,7 +41,7 @@
   - **84개 Lean 4 모듈**(`half/` 46개, `series/` 38개) `-DwarningAsError=true -DautoImplicit=false` 컴파일, 금지 구문 0건, 표준 3대 공리 전용.
   - `half/` (**52,551 / 52,271 decls, `nanoda_bin` 오류 0**, 143공개정리), `series/` (**52,866 decls, `nanoda_bin` 오류 0**, 146공개정리).
 
-### 2. RH 단순 영점 쌍상관 상수 $C_1$ 전역 쌍대 하계 개선 및 양면 정리
+### 3. RH 단순 영점 쌍상관 상수 $C_1$ 전역 쌍대 하계 개선 및 양면 정리
 - **상태**: **100% 무조건 Lean 4 + `nanoda_bin` 양면 완증($C_1$ 외부 가정 0건) + RH 조건부 연결(명시적 `MontgomeryInput`) · 출판 우선성 미확정**
 - **경로**: [`lean/pair-correlation-c1/`](./lean/pair-correlation-c1/) ([`REPORT.md`](./lean/pair-correlation-c1/REPORT.md))
 - **수학적 명제**:
@@ -39,7 +52,7 @@
 - **Lean 4 + `nanoda_bin` 인증 범위**:
   - **232개 Lean 4 모듈**(`src/`) `-DwarningAsError=true -DautoImplicit=false` 컴파일, 금지 구문 0건, 표준 3대 공리 전용, **60,296 decls, `nanoda_bin` 오류 0** (903공개정리).
 
-### 3. 푸리에 극값 상수 $1/\mathcal{C}^+(4)$ 완전 무조건 양면 정리 및 RH 조건부 짧은 구간 소수
+### 4. 푸리에 극값 상수 $1/\mathcal{C}^+(4)$ 완전 무조건 양면 정리 및 RH 조건부 짧은 구간 소수
 - **상태**: **100% 무조건 Lean 4 + `nanoda_bin` 양면 완증($1/\mathcal{C}^+(4)$ 외부 가정 0건) + RH 조건부 소수 구간 연결(명시적 가설) · 출판 우선성 미확정**
 - **경로**: [`lean/fourier-extremal-cplus4/`](./lean/fourier-extremal-cplus4/) ([`REPORT.md`](./lean/fourier-extremal-cplus4/REPORT.md))
 - **수학적 명제**:
@@ -51,7 +64,7 @@
   - **289개 Lean 4 모듈**(`upper/` 83개, `dual/` 206개) `-DwarningAsError=true -DautoImplicit=false` 컴파일, 금지 구문 0건, 표준 3대 공리 전용.
   - `upper/` (**59,518 decls, `nanoda_bin` 오류 0**, 557공개정리), `dual/` (**88,548 decls, `nanoda_bin` 오류 0**, 241공개정리).
 
-### 4. 세제곱자유 정수 최적 단구간 정리 및 큰 $x$ 상수 개선 (Kumchev 외 정리 2·3)
+### 5. 세제곱자유 정수 최적 단구간 정리 및 큰 $x$ 상수 개선 (Kumchev 외 정리 2·3)
 - **상태**: **100% 무조건 Lean 4 + `nanoda_bin` 완증(미형식화 입력 0건) · 출판 우선성 미확정**
 - **경로**: [`lean/cubefree-short-intervals/`](./lean/cubefree-short-intervals/) ([`REPORT.md`](./lean/cubefree-short-intervals/REPORT.md))
 - **수학적 명제**:
@@ -63,7 +76,7 @@
   - **148개 Lean 4 모듈** `-DwarningAsError=true -DautoImplicit=false` 컴파일, 금지 구문 0건, 표준 3대 공리 전용.
   - `OptimalCubefree` (**52,293 decls, `nanoda_bin` 오류 0**), `ImprovedCubefree` / `TailCases` (**47,482 decls, `nanoda_bin` 오류 0**).
 
-### 5. Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
+### 6. Pritsker (2005) Problem 1.4 / Baratchart et al. (2006) Question 8.1
 - **상태**: **손증명 완료 · 부분 Lean 4 + `nanoda_bin` 형식화(해석적 입력 명시) · 출판 우선성 미확정**
 - **경로**: [`lean/pritsker-problem-1-4/`](./lean/pritsker-problem-1-4/) ([`REPORT.md`](./lean/pritsker-problem-1-4/REPORT.md))
 - **수학적 명제**: $[0,1]$ 위의 모든 정수 다항식형 가중치 $w(x) = \prod_{i=1}^k |Q_i(x)|^{a_i}$ ($0 \ne Q_i \in \mathbb{Z}[x]$, $\deg Q_i \le m_i$, $a_i > 0$, $\alpha = \sum a_i m_i$)와 가중 용량 $c_w = \exp(-V_w)$에 대해
