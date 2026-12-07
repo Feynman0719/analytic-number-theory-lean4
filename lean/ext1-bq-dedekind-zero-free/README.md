@@ -1,4 +1,4 @@
-# EXT-1-BQ: Dedekind Zeta Zero-Free Half-Plane $\operatorname{Re} s > 1162199/1200000$
+# EXT-1-BQ: Dedekind Zeta Zero-Free Half-Plane $\Re s > 1162199/1200000$
 
 - **Headline Declaration**: `DedekindZetaZeroFree.main` (and `DedekindZetaZeroFree.dedekindZeta_ne_zero` in its dependency closure)
 - **Upstream Baseline**: [`AxiomMath/DedekindZetaZeroFree`](https://github.com/AxiomMath/DedekindZetaZeroFree/tree/15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4) (`15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4`, Cureton–Thorner `31/32`)
