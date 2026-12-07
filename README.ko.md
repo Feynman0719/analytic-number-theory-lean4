@@ -39,6 +39,7 @@ Newman을 빌드하고 대표 선언 네 개의 공리를 검사합니다. 독�
 | `ingham-zero-density` | **PNT+** (`PrimeNumberTheoremAnd`) | 일부 명시공식·해석 보조정리 활용. |
 | `pair-correlation-c1` | **Cheolmin Kim** (`cheolminkimresearch86/ep1-upper-bound`, `ep1-lower-bound`, Apache-2.0) | **Chirre–Gonçalves–de Laat (2020)** 40차 프라이멀 증인(**Carneiro–Milinovich–Ramos 2023** 상단 `1.3208`)에 대한 Kim의 Lean 4 형식화와 주기 측도 근사 프레임워크 재사용(Apache-2.0 `LICENSE`/`NOTICE`는 [`notices/`](./lean/pair-correlation-c1/notices/)에 보존). |
 | `grh-lean-improvements` | **`lsernau/grh-lean`** (Apache-2.0) | 상위 저장소 내부 보조정리 인터페이스를 겨냥한 독립 대체·상수 강화. |
+| `ext1-bq-dedekind-zero-free` | **`AxiomMath/DedekindZetaZeroFree`** (`15f9d0d3`) | `PATCH.diff` (128개 파일) 적용으로 척도 매개변수를 재조정해 `31/32`를 `1162199/1200000`으로 개선. |
 
 ---
 
@@ -50,6 +51,7 @@ Newman을 빌드하고 대표 선언 네 개의 공리를 검사합니다. 독�
 | **세제곱자유 정수 짧은 구간** | `Cubefree.cubefree_short_interval_iff`, `one_from_200`, `half_from_675` | $x\ge 2$ 필요충분 문턱 $C\ge (2^{1/7}\log 2)^{-1}$($x=2$에서 결정); 큰 $x$ 문턱 $\log x \ge 200, 675$ (Kumchev 외 정리 4의 비최적 $2300, 75000$ 개선). | 7,020 | [`lean/cubefree-short-intervals/`](./lean/cubefree-short-intervals/) |
 | **해석적 반례 형식화** | `RMap.f2_zero`, `B2.continuous_beurling_counterexample`, `RLang.continuous_beurling_weil_witness` | 홀수 함수방정식 급수 $f_{\kappa_-}$의 $\Re \rho>2$ 영점, 연속 양 Beurling 소수 측도($\rho=3/4$), 음수 Weil 증인 $Q_{B2.F}(g)=-9/4096<0$. | 1,612 | [`lean/rmap-barriers/`](./lean/rmap-barriers/) |
 | **`grh-lean` 보조정리 개선** | `PositiveTypeBypass.card_mul_sum_det_eq_zero_le`, `FewTranslatesBypass.isSpread_tight_of_second_moment`, `FewTranslatesBypass.IsTightSpread.exists_few_two_stage_master` | 유한 Fourier/`AddChar` 의존성 제거 및 탐욕 덮개 상수 `5/2 → 3/2` (Poincaré 구간 `5/2 → 1`) 강화. | 458 | [`lean/grh-lean-improvements/`](./lean/grh-lean-improvements/) |
+| **Dedekind $\zeta_K(s)$ 무영점 영역 (`EXT-1-BQ`)** | `DedekindZetaZeroFree.main` | 모든 수체 $K$에서 $\operatorname{Re} s > 1162199/1200000$ ($s \ne 1$) $\zeta_K(s) \ne 0$ 무조건 인증. Cureton–Thorner `31/32` Lean 기준선 대비 `301/1200000` 개선 (`nanoda_bin` 210,363선언 오류 0; 문헌 최선은 아님, Liu `arXiv:2610.26835` 미형식화). | 패치 (128파일) | [`lean/ext1-bq-dedekind-zero-free/`](./lean/ext1-bq-dedekind-zero-free/) |
 
 ---
 

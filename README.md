@@ -39,6 +39,7 @@ This compiles Newman and audits its four headline declarations. For the independ
 | `ingham-zero-density` | **PNT+** (`PrimeNumberTheoremAnd`) | Uses selected explicit-formula / analytic helpers. |
 | `pair-correlation-c1` | **Cheolmin Kim** (`cheolminkimresearch86/ep1-upper-bound`, `ep1-lower-bound`, Apache-2.0) | Reuses Kim's Lean 4 formalization of the degree-40 primal witness of **Chirre–Gonçalves–de Laat (2020)** (rigorous endpoint `1.3208` by **Carneiro–Milinovich–Ramos 2023**) and periodic-measure density framework (full Apache-2.0 `LICENSE`/`NOTICE` in [`notices/`](./lean/pair-correlation-c1/notices/)). |
 | `grh-lean-improvements` | **`lsernau/grh-lean`** (Apache-2.0) | Independent replacements and constant strengthenings targeting upstream helper interfaces. |
+| `ext1-bq-dedekind-zero-free` | **`AxiomMath/DedekindZetaZeroFree`** (`15f9d0d3`) | Applies `PATCH.diff` (128 files) retuning scale parameters to lower `31/32` to `1162199/1200000`. |
 
 ---
 
@@ -50,6 +51,7 @@ This compiles Newman and audits its four headline declarations. For the independ
 | **Short-interval cubefree integers** | `Cubefree.cubefree_short_interval_iff`, `one_from_200`, `half_from_675` | Exact threshold for every $x \ge 2$ $C \ge (2^{1/7}\log 2)^{-1}$ (necessity at $x=2$); thresholds for large $x$ $\log x \ge 200, 675$ vs. Kumchev et al. Thm 4's unoptimized $2300, 75000$. | 7,020 | [`lean/cubefree-short-intervals/`](./lean/cubefree-short-intervals/) |
 | **Analytic counterexamples** | `RMap.f2_zero`, `B2.continuous_beurling_counterexample`, `RLang.continuous_beurling_weil_witness` | Off-line zero ($\Re \rho>2$) of odd-FE series $f_{\kappa_-}$, continuous positive Beurling prime measure ($\rho=3/4$), and negative Weil witness $Q_{B2.F}(g)=-9/4096<0$. | 1,612 | [`lean/rmap-barriers/`](./lean/rmap-barriers/) |
 | **`grh-lean` helper improvements** | `PositiveTypeBypass.card_mul_sum_det_eq_zero_le`, `FewTranslatesBypass.isSpread_tight_of_second_moment`, `FewTranslatesBypass.IsTightSpread.exists_few_two_stage_master` | Removes finite Fourier/`AddChar` dependencies and tightens greedy covering constants `5/2 → 3/2` (and `5/2 → 1` in Poincaré regime). | 458 | [`lean/grh-lean-improvements/`](./lean/grh-lean-improvements/) |
+| **Dedekind $\zeta_K(s)$ zero-free region (`EXT-1-BQ`)** | `DedekindZetaZeroFree.main` | Unconditional $\zeta_K(s) \ne 0$ for $\operatorname{Re} s > 1162199/1200000$ ($s \ne 1$) over every number field $K$, lowering Cureton–Thorner's `31/32` Lean baseline by `301/1200000` (`nanoda_bin`: 210,363 decls, 0 errors; not claimed as literature best vs. unformalized Liu `arXiv:2610.26835`). | Patch (128 files) | [`lean/ext1-bq-dedekind-zero-free/`](./lean/ext1-bq-dedekind-zero-free/) |
 
 ---
 

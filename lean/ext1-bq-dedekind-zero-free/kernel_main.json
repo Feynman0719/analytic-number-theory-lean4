@@ -1,0 +1,13 @@
+{
+  "export_file_path": "bq_main.ndjson",
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "num_threads": 1,
+  "stack_size_bytes": 134217728,
+  "print_success_message": true,
+  "pp_to_stdout": true,
+  "unknown_pp_declar_hard_error": true,
+  "pp_declars": ["DedekindZetaZeroFree.main"]
+}
