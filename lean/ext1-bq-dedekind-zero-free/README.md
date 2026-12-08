@@ -11,7 +11,7 @@ By retuning the 7 Poisson/contour scale parameters in `Scales.lean` to
 (`PATCH.diff`, 128 files), the unconditional zero-free half-plane for $\zeta_K(s)$ ($s \ne 1$) over every number field `K` improves from Cureton–Thorner's `31/32 = 0.96875` to **`1162199/1200000 ≈ 0.9684991667`** (a strict reduction of `301/1200000`).
 
 > **Scope & Calibration**:
-> - This improves the **Lean-certified `31/32` baseline**; it is **not** claimed as the unconditional literature best (e.g. Liu, `arXiv:2610.26835`, claims `Re s > ~0.874887` unformalized).
+> - This improves the **Lean-certified `31/32` baseline**; it is **not** claimed as the unconditional literature best (Boyang Hu, `hexagon:2610.00216v2` / `Rogerhu12/hecke-seven-eighths`, claims `7/8` with Lean 4 formalization [not independently rebuilt/audited here], and Baiying Liu, `arXiv:2610.26835v2`, claims `Re s > ~0.874887` unformalized).
 > - `DedekindZetaZeroFree.heckeCorollary` is **not** included in this release directory (not replayed through `nanoda_bin`; `RayClassCharacter` semantic audit pending).
 
 ## Verification Receipt
